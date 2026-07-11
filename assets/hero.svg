@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Fondo científico molecular">
+  <defs>
+    <linearGradient id="hbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#083344"/>
+      <stop offset="0.55" stop-color="#0e7490"/>
+      <stop offset="1" stop-color="#0f766e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.7" cy="0.25" r="0.8">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#hbg)"/>
+  <rect width="800" height="600" fill="url(#glow)"/>
+  <!-- Retícula de puntos -->
+  <g fill="#5eead4" opacity="0.18">
+    <circle cx="80" cy="90" r="2"/><circle cx="160" cy="140" r="2"/><circle cx="240" cy="80" r="2"/>
+    <circle cx="330" cy="160" r="2"/><circle cx="420" cy="90" r="2"/><circle cx="520" cy="150" r="2"/>
+    <circle cx="620" cy="90" r="2"/><circle cx="710" cy="150" r="2"/>
+    <circle cx="120" cy="260" r="2"/><circle cx="220" cy="320" r="2"/><circle cx="360" cy="280" r="2"/>
+    <circle cx="480" cy="330" r="2"/><circle cx="600" cy="280" r="2"/><circle cx="700" cy="330" r="2"/>
+  </g>
+  <!-- Estructura molecular abstracta -->
+  <g stroke="#a5f3fc" stroke-width="2.5" opacity="0.85" fill="none">
+    <path d="M120 430 L 210 380 L 300 430 L 390 380 L 480 430 L 570 380 L 660 430"/>
+    <path d="M210 380 L 210 300 M 390 380 L 390 300 M 570 380 L 570 300"/>
+  </g>
+  <g fill="#e0fbfc">
+    <circle cx="120" cy="430" r="9"/><circle cx="210" cy="380" r="9"/><circle cx="300" cy="430" r="9"/>
+    <circle cx="390" cy="380" r="9"/><circle cx="480" cy="430" r="9"/><circle cx="570" cy="380" r="9"/>
+    <circle cx="660" cy="430" r="9"/>
+    <circle cx="210" cy="300" r="7" fill="#22d3ee"/><circle cx="390" cy="300" r="7" fill="#22d3ee"/>
+    <circle cx="570" cy="300" r="7" fill="#22d3ee"/>
+  </g>
+  <!-- Doble hélice suave -->
+  <g stroke="#67e8f9" stroke-width="3" opacity="0.35" fill="none" stroke-linecap="round">
+    <path d="M650 40 C 720 120, 620 200, 690 280 C 760 360, 660 440, 730 520"/>
+    <path d="M710 40 C 640 120, 740 200, 670 280 C 600 360, 700 440, 630 520"/>
+  </g>
+</svg>

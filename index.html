@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peptivia · Péptidos de grado investigación en México</title>
+  <meta name="description" content="Peptivia — péptidos de grado investigación con envíos a todo México. Sistema premium por líneas. Productos exclusivamente para investigación científica.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <div class="topbar">
+    ⚠️ <strong>SOLO PARA INVESTIGACIÓN</strong> — Uso exclusivo en laboratorio. No aptos para consumo humano ni uso terapéutico.
+  </div>
+
+  <header class="header">
+    <div class="wrap header__row">
+      <a class="brand" href="index.html"><img src="assets/logo.svg" alt="Peptivia"></a>
+      <nav class="nav" aria-label="Principal">
+        <a href="#lineas">Líneas</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#coas">COA</a>
+        <a href="#herramientas">Calculadora</a>
+        <a href="#rastreo">Rastreo</a>
+        <a href="legal.html">Legal</a>
+      </nav>
+      <div class="header__actions">
+        <span id="modo-badge" class="modo modo--demo">Modo demostración</span>
+        <button class="iconbtn" id="theme-btn" aria-label="Cambiar a modo oscuro">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+        </button>
+        <button class="iconbtn" id="login-btn" aria-label="Iniciar sesión">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </button>
+        <button class="iconbtn" id="cart-btn" aria-label="Ver carrito">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span id="cart-count">0</span>
+        </button>
+        <button class="iconbtn" id="menu-btn" aria-label="Menú">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero__deco" aria-hidden="true">
+      <div class="hero__blob" style="width:280px;height:280px;background:#00B8C4;top:-40px;right:8%"></div>
+      <div class="hero__blob" style="width:200px;height:200px;background:#2F80ED;bottom:-30px;right:26%;animation-delay:2s"></div>
+      <div class="hero__blob" style="width:160px;height:160px;background:#7be0ff;top:40%;right:2%;animation-delay:4s"></div>
+    </div>
+    <div class="wrap">
+      <div class="hero__inner">
+        <p class="eyebrow" style="color:#8affea">Grado investigación · México</p>
+        <h1 data-marca-h>Péptidos premium para <span class="grad">investigación científica</span></h1>
+        <p data-eslogan>Péptidos de grado investigación · Envíos a todo México</p>
+        <div class="hero__cta">
+          <a href="#catalogo" class="btn">Ver catálogo</a>
+          <a href="#sistema" class="btn btn--ghost" style="color:#fff;border-color:rgba(255,255,255,.5)">Sistema visual</a>
+        </div>
+        <div class="hero__badges">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg> Pureza ≥ 98% (HPLC)</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg> Envíos a todo México</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Pago 100% seguro</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Confianza -->
+  <section class="trust">
+    <div class="wrap trust__grid">
+      <div class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 2v6l-4 8a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-4-8V2"/><line x1="8" y1="2" x2="16" y2="2"/></svg><div><strong>Grado laboratorio</strong><span>Reactivos para investigación in vitro</span></div></div>
+      <div class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><div><strong>Certificado (COA)</strong><span>Pureza por lote (HPLC)</span></div></div>
+      <div class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><div><strong>Envío discreto</strong><span>Paquetería nacional con guía</span></div></div>
+      <div class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><div><strong>Compra protegida</strong><span>Pago seguro y cifrado</span></div></div>
+    </div>
+  </section>
+
+  <!-- Líneas de producto -->
+  <section class="section section--alt" id="lineas">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <p class="eyebrow">Sistema por color</p>
+        <h2>Líneas de producto</h2>
+        <p>Cada línea tiene su color. Todo el catálogo comparte el mismo diseño; solo cambia el nombre, la concentración y el color de la categoría.</p>
+      </div>
+      <div class="lineas" id="lineas-grid"></div>
+    </div>
+  </section>
+
+  <!-- Catálogo -->
+  <section class="section" id="catalogo">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <p class="eyebrow">Catálogo</p>
+        <h2>Todos los péptidos</h2>
+        <p>Elige la concentración en cada producto. Uso exclusivo para investigación científica.</p>
+      </div>
+      <div class="tools">
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="buscar" type="search" placeholder="Buscar péptido…" aria-label="Buscar">
+        </div>
+        <button class="chip chip--frio" id="filtro-frio" type="button">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M4.2 7l15.6 10M19.8 7L4.2 17M2 12h20M6 4.5l3 3M18 4.5l-3 3M6 19.5l3-3M18 19.5l-3-3"/></svg>
+          Cadena de frío
+        </button>
+      </div>
+      <div class="filtros" id="objetivos"></div>
+      <div class="filtros" id="filtros"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- Sistema visual (showcase) -->
+  <section class="section section--alt" id="sistema">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <p class="eyebrow">Sistema visual</p>
+        <h2>Un formato, catálogo infinito</h2>
+        <p>Diseño consistente estilo farmacéutico premium. Así se lee cada etiqueta:</p>
+      </div>
+      <div class="showcase">
+        <div class="showcase__art reveal" id="anatomy"></div>
+        <div class="reveal">
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span><strong>Iniciales + nombre</strong> del péptido, grandes y legibles.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span><strong>Concentración</strong> destacada en el color de la categoría.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span><strong>Presentación</strong> — "Sterile Lyophilized Vials".</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span><strong>Franja de categoría</strong> para identificar la línea de un vistazo.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span>Variantes por <strong>concentración</strong> (mg) con precio propio.</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mock-row">
+        <div class="mock reveal"><div id="mock-vial"></div><h4>Vial de producto</h4></div>
+        <div class="mock reveal"><div id="mock-box"></div><h4>Empaque / caja</h4></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ¿Qué son los péptidos? -->
+  <section class="section" id="que-son">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <p class="eyebrow">Educación científica</p>
+        <h2>¿Qué son los péptidos?</h2>
+        <p>Lo esencial antes de manejarlos en el laboratorio.</p>
+      </div>
+      <div class="showcase">
+        <div class="showcase__art reveal">
+          <svg viewBox="0 0 480 260" role="img" aria-label="Cadena peptídica">
+            <g fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round">
+              <path d="M40 150 L100 90 L160 150 L220 90 L280 150 L340 90 L400 150"/>
+            </g>
+            <g font-family="Segoe UI, Arial" font-size="12.5" fill="#6B7280" font-weight="700">
+              <text x="40" y="182" text-anchor="middle">H₂N—</text>
+              <text x="400" y="182" text-anchor="middle">—COOH</text>
+            </g>
+            <g font-family="Segoe UI, Arial" font-size="10.5" fill="#9aa6b4" text-anchor="middle">
+              <text x="100" y="72">aa₁</text><text x="220" y="72">aa₃</text><text x="340" y="72">aa₅</text>
+              <text x="160" y="168">aa₂</text><text x="280" y="168">aa₄</text>
+            </g>
+            <circle cx="40" cy="150" r="10" fill="#00C389"/>
+            <circle cx="100" cy="90" r="12" fill="#2563EB"/>
+            <circle cx="160" cy="150" r="12" fill="#7C3AED"/>
+            <circle cx="220" cy="90" r="12" fill="#EC4899"/>
+            <circle cx="280" cy="150" r="12" fill="#F59E0B"/>
+            <circle cx="340" cy="90" r="12" fill="#14B8A6"/>
+            <circle cx="400" cy="150" r="10" fill="#111827"/>
+            <text x="240" y="230" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" fill="#143D73" font-weight="700">Cadena de aminoácidos unidos por enlaces peptídicos</text>
+          </svg>
+        </div>
+        <div class="reveal">
+          <p style="color:var(--ink-2);font-size:15.5px;margin:0 0 14px">
+            Un <strong>péptido</strong> es una cadena corta de <strong>aminoácidos</strong> unidos entre sí por
+            enlaces peptídicos — la misma química que forma las proteínas, pero en cadenas más cortas
+            (normalmente menos de 50 aminoácidos). Por su tamaño y especificidad, los péptidos sintéticos se
+            usan ampliamente como <strong>reactivos de referencia en investigación in vitro</strong>: estudios
+            de señalización celular, biología molecular y desarrollo analítico.
+          </p>
+          <p style="color:var(--ink-2);font-size:15.5px;margin:0">
+            En este catálogo agrupamos los péptidos por <strong>línea</strong> según el proceso biológico que
+            estudian (metabólico, recuperación celular, longevidad, hormonal…). Cada línea comparte un color
+            para identificar la categoría de un vistazo — <a href="#lineas" style="color:var(--blue);font-weight:600">ver líneas ↑</a>.
+          </p>
+        </div>
+      </div>
+      <div class="proto" style="margin-top:30px">
+        <div class="proto__card reveal">
+          <div class="proto__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 2v6l-4 8a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-4-8V2"/><line x1="8" y1="2" x2="16" y2="2"/></svg></div>
+          <h3>Reconstitución</h3>
+          <p>Llegan liofilizados (polvo estable). Se reconstituyen añadiendo un solvente estéril —agua bacteriostática— para obtener una solución de trabajo.</p>
+          <a href="#manejo">Ver protocolo completo →</a>
+        </div>
+        <div class="proto__card reveal">
+          <div class="proto__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="9"/></svg></div>
+          <h3>Almacenamiento</h3>
+          <p>Antes de reconstituir: refrigerado o congelado según el lote. Ya reconstituido: 2–8 °C y proteger de la luz.</p>
+          <a href="#manejo">Ver protocolo completo →</a>
+        </div>
+        <div class="proto__card reveal">
+          <div class="proto__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+          <h3>Certificado (COA)</h3>
+          <p>Cada lote cuenta con un certificado de pureza (HPLC), aspecto y fechas de fabricación/vencimiento.</p>
+          <a href="#coas">Ver certificados →</a>
+        </div>
+        <div class="proto__card reveal">
+          <div class="proto__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5"/></svg></div>
+          <h3>Calculadora</h3>
+          <p>Calcula concentración, volumen por medida y duración estimada del vial a partir de tus datos.</p>
+          <a href="#herramientas">Abrir calculadora →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Herramientas: calculadora de reconstitución -->
+  <section class="section" id="herramientas">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <p class="eyebrow">Herramienta de laboratorio</p>
+        <h2>Calculadora de reconstitución</h2>
+        <p>Calcula la concentración y el volumen a partir de los valores que ingreses. Solo aritmética de laboratorio — no es una recomendación de dosis ni una guía de uso.</p>
+      </div>
+      <div class="calc reveal">
+        <div class="calc__form">
+          <label>Cantidad en el vial (mg)
+            <input id="calc-mg" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Ej. 10">
+          </label>
+          <label>Agua bacteriostática añadida (mL)
+            <input id="calc-ml" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Ej. 2">
+          </label>
+          <label>Objetivo (mcg) <span class="opt">opcional</span>
+            <input id="calc-dose" type="number" min="0" step="1" inputmode="decimal" placeholder="Ej. 250">
+          </label>
+          <label>Frecuencia (veces por semana) <span class="opt">opcional</span>
+            <input id="calc-freq" type="number" min="0" step="1" inputmode="decimal" placeholder="Ej. 7">
+          </label>
+          <p class="calc__legal">⚠️ Uso exclusivo para investigación / manejo de laboratorio. No constituye asesoría médica ni recomendación de dosificación en humanos o animales.</p>
+        </div>
+        <div class="calc__panel">
+          <h3>Resultado</h3>
+          <div id="calc-out"><p class="calc__hint">Ingresa los mg del vial y el agua (mL) para calcular.</p></div>
+        </div>
+      </div>
+      <div class="syringe-card reveal">
+        <div class="syringe-card__head">
+          <h4>Vista de la jeringa</h4>
+          <span id="syringe-units">0 U</span>
+        </div>
+        <div class="syringe" id="syringe"></div>
+        <p class="syringe__hint">Se llena automáticamente según tu objetivo (mcg). Escala U-100 (100 unidades = 1 mL).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Manejo y almacenamiento -->
+  <section class="section section--alt" id="manejo">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <p class="eyebrow">Buenas prácticas</p>
+        <h2>Manejo y almacenamiento</h2>
+        <p>Referencia general para el manejo de reactivos liofilizados en laboratorio.</p>
+      </div>
+      <div class="proto">
+        <div class="proto__card reveal">
+          <div class="proto__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 2v6l-4 8a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-4-8V2"/><line x1="8" y1="2" x2="16" y2="2"/></svg></div>
+          <h3>Reconstitución</h3>
+          <p>Añade el solvente estéril (agua bacteriostática) por la pared del vial, sin agitar. Deja disolver girando suavemente. No expongas a calor.</p>
+        </div>
+        <div class="proto__card reveal">
+          <div class="proto__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="9"/></svg></div>
+          <h3>Temperatura</h3>
+          <p>Liofilizado: refrigerar 2–8 °C; para largo plazo, −20 °C. Ya reconstituido: 2–8 °C y proteger de la luz. Consulta el COA de cada lote.</p>
+        </div>
+        <div class="proto__card reveal">
+          <div class="proto__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <h3>Técnica estéril</h3>
+          <p>Trabaja con material limpio, desinfecta el tapón antes de cada punción y usa consumibles nuevos. Evita ciclos repetidos de congelado/descongelado.</p>
+        </div>
+        <div class="proto__card reveal">
+          <div class="proto__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+          <h3>Solo investigación</h3>
+          <p>Estos materiales no son medicamentos ni aptos para uso humano/animal. El manejo es responsabilidad de personal capacitado. <a href="legal.html">Ver aviso legal</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Centro de certificados (COA) -->
+  <section class="section section--alt" id="coas">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <p class="eyebrow">Control de calidad</p>
+        <h2>Centro de certificados (COA)</h2>
+        <p>Busca el certificado de análisis de un producto por nombre o número de lote.</p>
+      </div>
+      <div class="coa reveal">
+        <div class="coa__search">
+          <label for="coa-select">Producto y concentración</label>
+          <select id="coa-select"></select>
+          <div class="coa__or">— o busca por número de lote —</div>
+          <label for="coa-lote">Número de lote</label>
+          <input id="coa-lote" type="text" placeholder="Ej. PMX-TR-1234" autocomplete="off">
+          <button class="btn btn--sm" id="coa-buscar-lote">Buscar por lote</button>
+        </div>
+        <div id="coa-result"><p class="coa-hint">Selecciona un producto o escribe un número de lote para ver su certificado.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rastrear pedido -->
+  <section class="section" id="rastreo">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <p class="eyebrow">Después de tu compra</p>
+        <h2>Rastrea tu pedido</h2>
+        <p>Al confirmar tu compra recibirás un correo con tu número de guía. Aquí puedes rastrearlo directamente con la paquetería.</p>
+      </div>
+      <div class="track reveal">
+        <div class="track__form">
+          <label for="track-carrier">Paquetería</label>
+          <select id="track-carrier">
+            <option value="dhl">DHL</option>
+            <option value="fedex">FedEx</option>
+            <option value="ups">UPS</option>
+            <option value="estafeta">Estafeta</option>
+            <option value="correos">Correos de México</option>
+            <option value="redpack">Redpack</option>
+            <option value="paquetexpress">Paquetexpress</option>
+          </select>
+          <label for="track-num">Número de guía</label>
+          <input id="track-num" type="text" placeholder="Ej. 1234567890" autocomplete="off">
+          <button class="btn" id="track-btn">Rastrear envío</button>
+          <p id="track-result"></p>
+        </div>
+        <div class="track__info">
+          <h3>¿Dónde encuentro mi número de guía?</h3>
+          <p>Te lo enviamos automáticamente por correo (el mismo que usaste al pagar) en cuanto tu pedido sale de nuestro almacén.</p>
+          <ul>
+            <li>Revisa tu bandeja de entrada y spam.</li>
+            <li>El correo viene a nombre de la tienda, con tu número de pedido.</li>
+            <li>Incluye el enlace directo de rastreo de la paquetería.</li>
+          </ul>
+          <button class="btn btn--ghost" id="track-account" style="margin-top:14px;color:#fff;border-color:rgba(255,255,255,.5)">Ver mis pedidos</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Envíos + CTA -->
+  <section class="section" id="envios">
+    <div class="wrap">
+      <div class="band reveal">
+        <h2>Envíos a todo México</h2>
+        <p>Paquetería nacional con número de guía. Costo y tiempo se calculan en el checkout según tu código postal.</p>
+        <a href="#catalogo" class="btn btn--ghost" style="color:#fff;border-color:rgba(255,255,255,.6)">Explorar productos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" id="contacto">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div>
+          <img src="assets/logo-dark.svg" alt="Peptivia">
+          <p style="color:#93a7bf;font-size:14px;max-width:320px" data-aviso></p>
+        </div>
+        <div>
+          <h4>Tienda</h4>
+          <a href="#lineas">Líneas</a>
+          <a href="#catalogo">Catálogo</a>
+          <a href="#que-son">¿Qué son los péptidos?</a>
+          <a href="#coas">Certificados (COA)</a>
+          <a href="#herramientas">Calculadora</a>
+          <a href="#manejo">Manejo y almacenamiento</a>
+          <a href="#rastreo">Rastrear pedido</a>
+          <a href="legal.html">Aviso legal</a>
+        </div>
+        <div>
+          <h4>Contacto</h4>
+          <a data-email href="#">correo</a>
+          <a data-wa href="#" target="_blank" rel="noopener">WhatsApp</a>
+          <a data-ciudad href="#" style="pointer-events:none">Ciudad</a>
+        </div>
+      </div>
+      <div class="footer__legal" data-aviso></div>
+      <div class="footer__bottom">
+        <span>© <span data-year>2026</span> <span data-marca>Peptivia</span>. Todos los derechos reservados.</span>
+        <span>Hecho en México 🇲🇽 · Solo para investigación</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Carrito -->
+  <div id="cart-overlay"></div>
+  <aside class="cart" aria-label="Carrito de compras">
+    <div class="cart__head"><h3>Tu carrito</h3><button class="cart__close" id="cart-close" aria-label="Cerrar">&times;</button></div>
+    <div class="cart__body" id="carrito-items"></div>
+    <div class="cart__foot">
+      <p id="carrito-ahorro"></p>
+      <div class="cart__total"><span>Total</span><span id="carrito-total">$0</span></div>
+      <p class="cart__note">Envío e impuestos se calculan en el pago seguro.</p>
+      <button class="btn btn--block" id="btn-pagar" disabled>Pagar ahora</button>
+    </div>
+  </aside>
+
+  <!-- Modal aviso -->
+  <div class="modal" id="ack" role="dialog" aria-modal="true" aria-labelledby="ack-title">
+    <div class="modal__card">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <h2 id="ack-title">Verificación de edad e investigación</h2>
+      <p>Los productos de este sitio se venden <strong>exclusivamente con fines de investigación científica y de laboratorio</strong>.</p>
+      <div class="fine" data-aviso></div>
+      <div class="check-group">
+        <label class="check">
+          <input type="checkbox" id="ack-age">
+          <span>Confirmo que soy <strong>mayor de edad</strong> (18 años o más).</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="ack-research">
+          <span>Confirmo que uso este sitio <strong>únicamente con fines de investigación</strong> científica, no para consumo humano ni animal.</span>
+        </label>
+      </div>
+      <div class="modal__btns">
+        <button class="btn btn--ghost" id="ack-no">Salir</button>
+        <button class="btn" id="ack-yes" disabled>Confirmo y acepto</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/vial.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/tools.js"></script>
+  <script src="js/coa.js"></script>
+  <script src="js/tracking.js"></script>
+</body>
+</html>
