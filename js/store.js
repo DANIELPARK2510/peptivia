@@ -1,5 +1,5 @@
 /* ============================================================================
-   MOTOR DE LA TIENDA  ·  Peptivia
+   MOTOR DE LA TIENDA  ·  BioSíntesis MX
    (líneas + concentraciones + objetivo + cadena de frío + mayoreo + tema)
    ========================================================================== */
 (function () {
@@ -336,7 +336,7 @@
           "sku": p.sku,
           "category": li.nombre,
           "description": p.descripcion || (CFG.avisoInvestigacion || ""),
-          "brand": { "@type": "Brand", "name": CFG.marca || "Peptivia" },
+          "brand": { "@type": "Brand", "name": CFG.marca || "BioSíntesis MX" },
           "url": base + "#catalogo",
           "offers": {
             "@type": "AggregateOffer",
@@ -412,7 +412,7 @@
     clearTimeout(toastTimer); toastTimer=setTimeout(function(){ t.className="toast"; },2600);
   }
   function pintarNegocio() {
-    $all("[data-marca]").forEach(function(e){ e.textContent=CFG.marca||"Peptivia"; });
+    $all("[data-marca]").forEach(function(e){ e.textContent=CFG.marca||"BioSíntesis MX"; });
     $all("[data-eslogan]").forEach(function(e){ e.textContent=CFG.eslogan||""; });
     $all("[data-email]").forEach(function(e){ e.textContent=CFG.email||""; if(e.tagName==="A") e.href="mailto:"+(CFG.email||""); });
     $all("[data-ciudad]").forEach(function(e){ e.textContent=CFG.ciudad||""; });

@@ -1,5 +1,5 @@
 /* ============================================================================
-   GENERADORES DE IMAGEN (SVG paramétrico)  ·  Peptivia
+   GENERADORES DE IMAGEN (SVG paramétrico)  ·  BioSíntesis MX
    ----------------------------------------------------------------------------
    Sistema visual consistente: cambia nombre, iniciales, concentración y color
    de categoría; el diseño se mantiene. Estilo farmacéutico premium.

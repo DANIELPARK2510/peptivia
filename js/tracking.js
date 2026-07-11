@@ -1,5 +1,5 @@
 /* ============================================================================
-   RASTREO DE PEDIDO  ·  Peptivia
+   RASTREO DE PEDIDO  ·  BioSíntesis MX
    ----------------------------------------------------------------------------
    Este sitio no tiene backend propio: el rastreo real llega por correo desde
    Shopify en cuanto se genera la guía. Esta herramienta solo abre la página

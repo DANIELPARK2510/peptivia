@@ -7,7 +7,7 @@
 
 window.CONFIG = {
   /* --- Datos del negocio (aparecen en toda la página) --- */
-  marca: "Peptivia",
+  marca: "BioSíntesis MX",
   eslogan: "Péptidos de grado investigación · Envíos a todo México",
   whatsapp: "521000000000",              // Sin +, ni espacios. Ej: 5215512345678
   email: "contacto@tudominio.com",

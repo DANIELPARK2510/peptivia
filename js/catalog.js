@@ -1,5 +1,5 @@
 /* ============================================================================
-   SISTEMA DE CATÁLOGO POR LÍNEAS  ·  Peptivia
+   SISTEMA DE CATÁLOGO POR LÍNEAS  ·  BioSíntesis MX
    ----------------------------------------------------------------------------
    Productos cargados desde tu "Product Catalog" (solo péptidos liofilizados).
    Formato del proveedor: "Xmg * 10 vials"  →  mg = dosis por vial, vials = 10.
@@ -25,7 +25,7 @@ window.LINEAS = {
     icon:'<circle cx="28" cy="28" r="13"/><path d="M38 38l10 10"/><circle cx="24" cy="26" r="1.6"/><circle cx="31" cy="31" r="1.6"/><path d="M24 26l7 5"/>' },
   premium:      { nombre:"Premium",       en:"Blends",      color:"#111827",
     icon:'<path d="M14 46l6-24 12 10 12-10 6 24H14z"/><path d="M20 22l12-10 12 10"/>' },
-  laboratorio:  { nombre:"Laboratorio",   en:"Lab",         color:"#64748B",
+  laboratorio:  { nombre:"Suministro",    en:"Supplies",    color:"#64748B",
     icon:'<path d="M26 12v14l-8 16a8 8 0 008 10h12a8 8 0 008-10l-8-16V12"/><path d="M24 34h16"/><circle cx="30" cy="38" r="1"/><circle cx="36" cy="42" r="1"/>' }
 };
 

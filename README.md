@@ -1,4 +1,4 @@
-# Peptivia — Tienda de péptidos de investigación 🇲🇽
+# BioSíntesis MX — Tienda de péptidos de investigación 🇲🇽
 
 Tienda de péptidos **de grado investigación** para México: catálogo, carrito, filtros,
 búsqueda, cuenta de cliente y avisos legales de **"solo para investigación"**. El pago se
@@ -24,7 +24,7 @@ publicar gratis en Netlify, Vercel, GitHub Pages, o dentro de una página de Sho
 - **Modo oscuro** con botón en el encabezado (recuerda tu preferencia).
 - **Centro de certificados (COA)** — busca por producto o número de lote.
 - **Rastrear pedido** — abre el rastreo de la paquetería con tu número de guía.
-- **Marca "Peptivia"** — nombre y logo nuevos (antes "Péptidos MX").
+- **Marca "BioSíntesis MX"** — nombre y logo (antes "Péptidos MX", luego "Peptivia").
 - **Inicio de sesión** — ícono de perfil en el encabezado (cuenta de cliente).
 - **Verificación de edad** — checkboxes obligatorios (18+ e investigación) antes de entrar.
 - **Sección "¿Qué son los péptidos?"** — educativa, con ilustración de cadena de aminoácidos.
@@ -136,7 +136,7 @@ window.LINEAS = {
   vitaminas:    { nombre:"Vitaminas",     color:"#F59E0B", icon:'...svg...' },
   investigacion:{ nombre:"Investigación", color:"#14B8A6", icon:'...svg...' },
   premium:      { nombre:"Premium",       color:"#111827", icon:'...svg...' },
-  laboratorio:  { nombre:"Laboratorio",   color:"#64748B", icon:'...svg...' }
+  laboratorio:  { nombre:"Suministro",    color:"#64748B", icon:'...svg...' }
 };
 ```
 

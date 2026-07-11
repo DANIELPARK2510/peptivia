@@ -1,5 +1,5 @@
 /* ============================================================================
-   HERRAMIENTAS DE LABORATORIO  ·  Peptivia
+   HERRAMIENTAS DE LABORATORIO  ·  BioSíntesis MX
    ----------------------------------------------------------------------------
    Calculadora de RECONSTITUCIÓN (aritmética de laboratorio) + vista animada
    de jeringa U-100. NO es una recomendación de dosis ni una guía de uso en

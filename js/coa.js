@@ -1,5 +1,5 @@
 /* ============================================================================
-   CENTRO DE CERTIFICADOS (COA)  ·  Peptivia
+   CENTRO DE CERTIFICADOS (COA)  ·  BioSíntesis MX
    ----------------------------------------------------------------------------
    Genera un certificado de análisis DE EJEMPLO por producto/concentración,
    de forma determinista (mismo producto = mismo folio siempre).
