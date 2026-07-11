@@ -28,10 +28,29 @@ window.CONFIG = {
      3) Copia el "Storefront API access token" y el dominio .myshopify.com.
      4) Pégalos abajo. Mientras estén vacíos, la tienda funciona en MODO DEMO
         (se ve todo, pero el botón de pago queda desactivado).
+
+     ⚠️⚠️⚠️ IMPORTANTE — LEE ESTO ANTES DE PEGAR UN TOKEN ⚠️⚠️⚠️
+     Este archivo se publica tal cual en tu sitio web: cualquiera que visite tu
+     página puede ver este token en el código fuente. Eso es NORMAL y SEGURO
+     para el token correcto:
+
+     ✅ SÍ va aquí: el "Storefront API access token" (pestaña "Storefront API").
+        Shopify lo diseñó para ser público — solo puede leer productos y crear
+        un carrito de compra, nada más.
+
+     ❌ NUNCA pegues aquí un "Admin API access token" (pestaña "Admin API" o
+        cualquier token que empiece distinto). Ese token SÍ es secreto: puede
+        leer y modificar pedidos, clientes e inventario. Si lo pegas aquí y
+        subes el cambio a GitHub, quedará expuesto para siempre en el
+        historial del repositorio — aunque lo borres después.
+
+     Si alguna vez agregas una función que necesite un token de Admin API,
+     esa función necesita un servidor por detrás (este sitio no tiene uno);
+     jamás la pongas directamente en un archivo que se publique como este.
      ========================================================================== */
   shopify: {
     dominio: "",            // Ej: "mi-tienda.myshopify.com"
-    storefrontToken: "",    // Ej: "a1b2c3d4e5f6....."
+    storefrontToken: "",    // Storefront API token (ver aviso arriba). Ej: "a1b2c3d4e5f6....."
     // Opcional: mostrar solo los productos de una colección (deja "" para todos)
     coleccion: ""           // Ej: "peptidos" (el "handle" de la colección)
   },

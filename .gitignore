@@ -1,0 +1,18 @@
+# Basura del sistema operativo / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Si en el futuro agregas una función con un token SECRETO de verdad
+# (por ejemplo, un Admin API token de Shopify, que necesita un servidor
+# por detrás), guárdalo en un archivo con alguno de estos nombres y
+# nunca lo subas a git:
+*.secret.js
+*.local.js
+.env
+.env.*
+
+# NOTA: js/config.js SÍ se sube a propósito (no está aquí). Su token de
+# Storefront API está diseñado por Shopify para ser público — ver el aviso
+# dentro de ese archivo antes de pegar cualquier credencial.

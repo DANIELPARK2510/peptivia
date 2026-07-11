@@ -316,6 +316,48 @@
     });
   }
 
+  /* ---------- Datos estructurados (SEO: schema.org/Product) ---------- */
+  function injectStructuredData() {
+    if (!state.products.length || !$("#grid")) return;
+    var old = document.getElementById("ld-products");
+    if (old) old.remove();
+    var base = (window.location.href.split("#")[0]).split("?")[0];
+    var items = state.products.map(function (p, i) {
+      var li = lineaInfo(p.linea);
+      var precios = (p.variantes || []).map(function (v) { return v.precio; }).filter(function (n) { return typeof n === "number" && n > 0; });
+      var lowPrice = precios.length ? Math.min.apply(null, precios) : 0;
+      var highPrice = precios.length ? Math.max.apply(null, precios) : 0;
+      return {
+        "@type": "ListItem",
+        "position": i + 1,
+        "item": {
+          "@type": "Product",
+          "name": p.nombre,
+          "sku": p.sku,
+          "category": li.nombre,
+          "description": p.descripcion || (CFG.avisoInvestigacion || ""),
+          "brand": { "@type": "Brand", "name": CFG.marca || "Peptivia" },
+          "url": base + "#catalogo",
+          "offers": {
+            "@type": "AggregateOffer",
+            "priceCurrency": CFG.moneda || "MXN",
+            "lowPrice": lowPrice,
+            "highPrice": highPrice,
+            "offerCount": precios.length,
+            "availability": "https://schema.org/InStock",
+            "url": base + "#catalogo"
+          }
+        }
+      };
+    });
+    var data = { "@context": "https://schema.org", "@type": "ItemList", "itemListElement": items };
+    var script = document.createElement("script");
+    script.type = "application/ld+json";
+    script.id = "ld-products";
+    script.textContent = JSON.stringify(data);
+    document.head.appendChild(script);
+  }
+
   /* ---------- Modo oscuro ---------- */
   function sunIcon() { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>'; }
   function moonIcon() { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>'; }
@@ -397,6 +439,7 @@
 
     cargarProductos().then(function () {
       pintarNegocio(); renderLineas(); renderFiltros(); renderObjetivos(); renderProductos(); renderCarrito();
+      injectStructuredData();
       document.dispatchEvent(new CustomEvent("pmx:ready"));
     });
   }

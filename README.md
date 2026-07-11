@@ -86,6 +86,14 @@ se ve todo y el carrito funciona, pero el botón de pago está desactivado hasta
    }
    ```
 
+   > ⚠️ **Este repositorio es público.** Ese token quedará visible para cualquiera
+   > (en el código fuente del sitio y en el historial de git) — eso es normal y
+   > seguro **solo si es el token de "Storefront API"** (diseñado para ser público:
+   > solo lee productos y crea carritos). **Nunca** pegues aquí un token de
+   > **"Admin API"** — ese sí es secreto (puede leer/modificar pedidos, clientes e
+   > inventario) y no debe vivir en un sitio estático como este. `js/config.js`
+   > trae el mismo aviso, más detallado.
+
 6. Da de alta tus productos **dentro de Shopify** (con nombre, precio en MXN, fotos, inventario).
    La tienda los mostrará automáticamente y el botón **"Pagar ahora"** llevará al checkout
    seguro de tu pasarela (ahí se procesan tarjeta, OXXO, envío e impuestos — este sitio nunca toca datos de pago).
