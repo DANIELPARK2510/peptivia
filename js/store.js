@@ -36,6 +36,11 @@
   }
   function esc(s) { return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
   function lineaInfo(k) { return LINEAS[k] || { nombre:"General", en:"", color:"#00B8C4" }; }
+  function esDark() { return document.documentElement.getAttribute("data-theme") === "dark"; }
+  // Color de acento para bordes/iconos (no para fondos con texto blanco encima):
+  // "premium" es casi negro y se pierde en modo oscuro, así que se vuelve blanco.
+  function lineaUIColor(key, li) { return (esDark() && key === "premium") ? "#FFFFFF" : li.color; }
+  function lineaStyle(key, li) { return "--c:" + li.color + ";--c-ui:" + lineaUIColor(key, li); }
   function lineIcon(li) { return '<svg class="ico" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (li.icon || "") + '</svg>'; }
   function safeUid(s) { return String(s).replace(/[^a-zA-Z0-9]/g, ""); }
   function coldSVG() { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M4.2 7l15.6 10M19.8 7L4.2 17M2 12h20M6 4.5l3 3M18 4.5l-3 3M6 19.5l3-3M18 19.5l-3-3"/></svg>'; }
@@ -162,7 +167,7 @@
     var html = ['<button class="chip'+(state.linea==="todas"?" chip--on":"")+'" data-l="todas">Todas</button>'];
     lineasPresentes().forEach(function (k) {
       var li = lineaInfo(k);
-      html.push('<button class="chip'+(state.linea===k?" chip--on":"")+'" data-l="'+esc(k)+'" style="--c:'+li.color+'">'+lineIcon(li)+esc(li.nombre)+'</button>');
+      html.push('<button class="chip'+(state.linea===k?" chip--on":"")+'" data-l="'+esc(k)+'" style="'+lineaStyle(k, li)+'">'+lineIcon(li)+esc(li.nombre)+'</button>');
     });
     cont.innerHTML = html.join("");
     $all(".chip", cont).forEach(function (b) { b.addEventListener("click", function(){ state.linea=b.getAttribute("data-l"); renderFiltros(); renderProductos(); }); });
@@ -217,7 +222,7 @@
       var src = p.imagen ? esc(p.imagen) : svgURI(imgProducto(p, vi));
       var coldBadge = p.frio ? '<span class="card__cold">'+coldSVG()+'Cadena de frío</span>' : '';
       return '' +
-      '<article class="card reveal" style="--c:'+li.color+'">' +
+      '<article class="card" style="'+lineaStyle(p.linea, li)+'">' +
         '<span class="card__badge">Investigación</span>' +
         '<span class="card__line">'+lineIcon(li)+esc(li.nombre)+'</span>' +
         '<div class="card__img"><img loading="lazy" id="img-'+esc(p.sku)+'" src="'+src+'" alt="'+esc(p.nombre)+' '+esc(v.mg||"")+'"></div>' +
@@ -237,7 +242,6 @@
 
     $all("[data-add]", grid).forEach(function (b){ b.addEventListener("click", function(){ agregar(b.getAttribute("data-add")); }); });
     $all("[data-conc]", grid).forEach(function (b){ b.addEventListener("click", function(){ elegirConc(b.getAttribute("data-conc"), parseInt(b.getAttribute("data-i"),10)); }); });
-    observeReveals();
   }
 
   function elegirConc(sku, i) {
@@ -297,7 +301,7 @@
     cont.innerHTML = Object.keys(LINEAS).map(function (k) {
       var li = LINEAS[k];
       var n = (window.CATALOGO||[]).filter(function(p){ return p.linea===k; }).length;
-      return '<div class="linea reveal" style="--c:'+li.color+'" data-goto="'+esc(k)+'">' +
+      return '<div class="linea" style="'+lineaStyle(k, li)+'" data-goto="'+esc(k)+'">' +
           '<div class="linea__bar"></div>' +
           '<div class="linea__dot">'+lineIcon(li)+'</div>' +
           '<h3>'+esc(li.nombre)+'</h3><span>'+esc(li.en)+'</span>' +
@@ -310,25 +314,6 @@
         var t = $("#catalogo"); if (t) t.scrollIntoView({ behavior:"smooth" });
       });
     });
-    observeReveals();
-  }
-
-  /* ---------- Showcase (sistema visual) ---------- */
-  function renderShowcase() {
-    var a = $("#anatomy"); if (a && window.renderLabelAnatomy) a.innerHTML = window.renderLabelAnatomy();
-    var s = $("#showcase-vial"); if (s) s.innerHTML = window.renderVial({ name:"Tirzepatide", initials:"TR", mg:"10 mg", vials:10, color:"#00B8C4", catName:"Metabólicos", uid:"showA" });
-    var b1 = $("#mock-vial"); if (b1) b1.innerHTML = window.renderVial({ name:"BPC-157", initials:"BP", mg:"5 mg", vials:1, color:"#0EA5E9", catName:"Recuperación", uid:"showB" });
-    var b2 = $("#mock-box"); if (b2 && window.renderBox) b2.innerHTML = window.renderBox({ name:"Epitalon", initials:"EP", mg:"10 mg", color:"#7B61FF", catName:"Antienvejecimiento", uid:"boxA" });
-  }
-
-  /* ---------- Reveal on scroll ---------- */
-  var io = null;
-  function observeReveals() {
-    if (!("IntersectionObserver" in window)) { $all(".reveal").forEach(function(e){ e.classList.add("in"); }); return; }
-    if (!io) io = new IntersectionObserver(function (ents) {
-      ents.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-    }, { threshold:0.12 });
-    $all(".reveal:not(.in)").forEach(function (e){ io.observe(e); });
   }
 
   /* ---------- Modo oscuro ---------- */
@@ -342,6 +327,10 @@
       btn.innerHTML = theme === "dark" ? sunIcon() : moonIcon();
       btn.setAttribute("aria-label", theme === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro");
     }
+    // El logo claro (texto oscuro) se pierde sobre el encabezado en modo oscuro; se cambia por la versión clara.
+    $all(".header .brand img").forEach(function (img) {
+      img.src = theme === "dark" ? "assets/logo-dark.svg" : "assets/logo.svg";
+    });
   }
   function initTheme() {
     var saved = null; try { saved = localStorage.getItem(STORAGE_THEME); } catch (e) {}
@@ -351,6 +340,8 @@
   function toggleTheme() {
     var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
     applyTheme(cur === "dark" ? "light" : "dark");
+    // Recalcula los colores de línea (p. ej. "premium" cambia de negro a blanco).
+    renderLineas(); renderFiltros(); renderProductos();
   }
 
   /* ---------- Gate (mayoría de edad + investigación) ---------- */
@@ -386,7 +377,6 @@
     $all("[data-year]").forEach(function(e){ e.textContent="2026"; });
     $all("[data-aviso]").forEach(function(e){ e.textContent=CFG.avisoInvestigacion||""; });
     $all("[data-wa]").forEach(function(e){ if(CFG.whatsapp){ e.href="https://wa.me/"+CFG.whatsapp; e.style.display=""; } else e.style.display="none"; });
-    var modo=$("#modo-badge"); if(modo){ modo.textContent = state.shopifyOn?"Pagos activos":"Modo demostración"; modo.className="modo "+(state.shopifyOn?"modo--live":"modo--demo"); }
   }
 
   function init() {
@@ -403,8 +393,6 @@
     var lb=$("#login-btn"); if(lb) lb.addEventListener("click", iniciarSesion);
     $all(".nav a").forEach(function(a){ a.addEventListener("click", function(){ document.body.classList.remove("nav-open"); }); });
 
-    renderShowcase();
-    observeReveals();
     var grid=$("#grid"); if(grid) grid.innerHTML='<p class="vacio">Cargando catálogo…</p>';
 
     cargarProductos().then(function () {
