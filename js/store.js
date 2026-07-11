@@ -216,21 +216,24 @@
       if (state.selected[p.sku]==null) state.selected[p.sku]=0;
       var vi = state.selected[p.sku];
       var v = p.variantes[vi] || {};
-      var conc = p.variantes.map(function (vv, i) {
-        return '<button class="'+(i===vi?"on":"")+'" data-conc="'+esc(p.sku)+'" data-i="'+i+'">'+esc(vv.mg||"—")+'</button>';
-      }).join("");
+      var conc = p.variantes.length>1
+        ? '<div class="conc"><select class="conc__select" data-conc="'+esc(p.sku)+'" aria-label="Elegir concentración">' +
+            p.variantes.map(function (vv, i) {
+              return '<option value="'+i+'"'+(i===vi?' selected':'')+'>'+esc(vv.mg||"—")+'</option>';
+            }).join("") +
+          '</select></div>'
+        : (v.mg ? '<div class="conc"><span class="conc__single">'+esc(v.mg)+'</span></div>' : '');
       var src = p.imagen ? esc(p.imagen) : svgURI(imgProducto(p, vi));
       var coldBadge = p.frio ? '<span class="card__cold">'+coldSVG()+'Cadena de frío</span>' : '';
       return '' +
       '<article class="card" style="'+lineaStyle(p.linea, li)+'">' +
-        '<span class="card__badge">Investigación</span>' +
         '<span class="card__line">'+lineIcon(li)+esc(li.nombre)+'</span>' +
         '<div class="card__img"><img loading="lazy" id="img-'+esc(p.sku)+'" src="'+src+'" alt="'+esc(p.nombre)+' '+esc(v.mg||"")+'"></div>' +
         '<div class="card__body">' +
           '<h3 class="card__title">'+esc(p.nombre)+'</h3>' +
           coldBadge +
           '<p class="card__desc">'+esc(p.descripcion||"")+'</p>' +
-          (p.variantes.length>1 ? '<div class="conc">'+conc+'</div>' : (v.mg?'<div class="conc"><button class="on" disabled>'+esc(v.mg)+'</button></div>':'')) +
+          conc +
           mayoreoHTML(p.sku, v.precio) +
           '<div class="card__foot">' +
             '<span class="card__price" id="price-'+esc(p.sku)+'">'+money(v.precio)+' <small>MXN</small></span>' +
@@ -241,7 +244,7 @@
     }).join("");
 
     $all("[data-add]", grid).forEach(function (b){ b.addEventListener("click", function(){ agregar(b.getAttribute("data-add")); }); });
-    $all("[data-conc]", grid).forEach(function (b){ b.addEventListener("click", function(){ elegirConc(b.getAttribute("data-conc"), parseInt(b.getAttribute("data-i"),10)); }); });
+    $all("[data-conc]", grid).forEach(function (s){ s.addEventListener("change", function(){ elegirConc(s.getAttribute("data-conc"), parseInt(s.value,10)); }); });
   }
 
   function elegirConc(sku, i) {
@@ -251,9 +254,7 @@
     var price = $("#price-"+cssId(sku)); if (price) price.innerHTML = money(v.precio) + ' <small>MXN</small>';
     var img = $("#img-"+cssId(sku)); if (img && !p.imagen) img.src = svgURI(imgProducto(p, i));
     var mEl = $("#mayoreo-"+cssId(sku)); if (mEl) mEl.outerHTML = mayoreoHTML(sku, v.precio);
-    $all('[data-conc="'+cssAttr(sku)+'"]').forEach(function (b) {
-      b.classList.toggle("on", parseInt(b.getAttribute("data-i"),10)===i);
-    });
+    var sel = $('select[data-conc="'+cssAttr(sku)+'"]'); if (sel) sel.value = String(i);
   }
   function cssId(s){ return (window.CSS && CSS.escape) ? CSS.escape(s) : String(s).replace(/[^a-zA-Z0-9_-]/g,"\\$&"); }
   function cssAttr(s){ return String(s).replace(/"/g,'\\"'); }
