@@ -112,6 +112,96 @@
     '</svg>';
   };
 
+  /* --------- VIAL GENÉRICO por categoría (previsualización) ---------
+     Frasco de vidrio con tapa plateada y banda de color de la línea + logo.
+     No lleva el nombre/dosis del producto: eso se revela en la tarjeta que
+     aparece detrás al pasar el cursor (ver .card__reveal en styles.css).
+     o = { color, catName, en, uid } */
+  window.renderVialGenerico = function (o) {
+    o = o || {};
+    var uid = esc(o.uid == null ? "g" : ("g" + o.uid));
+    var craw = String(o.color == null ? "" : o.color).trim();
+    var color;
+    if (/^#[0-9a-fA-F]{3,8}$/.test(craw)) color = craw;
+    else if (/^[a-zA-Z]{3,20}$/.test(craw)) color = craw;
+    else color = "#2F80ED";
+    color = esc(color);
+    var catRaw = String(o.catName || "");
+    var cat = esc(catRaw.toUpperCase());
+    var catFs = catRaw.length > 12 ? 15 : (catRaw.length > 9 ? 18 : 21);
+    var en = esc(String(o.en || "").toUpperCase());
+    var pillW = en ? Math.min(150, en.length * 7 + 24) : 0;
+    var pillX = 210 - pillW / 2;
+    var NAVY = "#143D73", SUB = "#6B7280";
+    var BODY = "M176 122 L176 140 C176 168 128 170 123 184 L123 438 Q123 452 137 452 L283 452 Q297 452 297 438 L297 184 C292 170 244 168 244 140 L244 122 Z";
+
+    return '' +
+    '<svg viewBox="0 0 420 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + cat + '" font-family="Segoe UI, Arial, sans-serif">' +
+      '<defs>' +
+        '<radialGradient id="studio-'+uid+'" cx="50%" cy="40%" r="78%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.7" stop-color="#F6F8FC"/><stop offset="1" stop-color="#EBEFF5"/></radialGradient>' +
+        '<linearGradient id="glass-'+uid+'" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D6DEE9"/><stop offset="0.12" stop-color="#FBFDFF"/><stop offset="0.32" stop-color="#E9F0F8"/><stop offset="0.5" stop-color="#FFFFFF"/><stop offset="0.68" stop-color="#E6EDF6"/><stop offset="0.88" stop-color="#F6F9FC"/><stop offset="1" stop-color="#D2DBE7"/></linearGradient>' +
+        '<linearGradient id="liquid-'+uid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0FBFC" stop-opacity="0.5"/><stop offset="1" stop-color="#DCE7F0" stop-opacity="0.65"/></linearGradient>' +
+        '<linearGradient id="metal-'+uid+'" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B4B9C2"/><stop offset="0.1" stop-color="#EDEFF3"/><stop offset="0.24" stop-color="#C2C7D0"/><stop offset="0.42" stop-color="#F7F9FB"/><stop offset="0.56" stop-color="#ABB1BB"/><stop offset="0.74" stop-color="#E6E9EE"/><stop offset="0.9" stop-color="#BEC3CC"/><stop offset="1" stop-color="#969CA6"/></linearGradient>' +
+        '<linearGradient id="label-'+uid+'" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E7EBF1"/><stop offset="0.08" stop-color="#FFFFFF"/><stop offset="0.92" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E2E7EE"/></linearGradient>' +
+        '<linearGradient id="capgloss-'+uid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.6"/><stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity="0.14"/></linearGradient>' +
+        '<radialGradient id="sh-'+uid+'" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#25324A" stop-opacity="0.30"/><stop offset="0.55" stop-color="#25324A" stop-opacity="0.16"/><stop offset="1" stop-color="#25324A" stop-opacity="0"/></radialGradient>' +
+        '<clipPath id="body-'+uid+'"><path d="'+BODY+'"/></clipPath>' +
+        '<clipPath id="lbl-'+uid+'"><rect x="126" y="198" width="168" height="216" rx="7"/></clipPath>' +
+      '</defs>' +
+
+      /* fondo transparente (para que la tarjeta de color se vea detrás al hover) */
+      '<ellipse cx="211" cy="472" rx="120" ry="22" fill="url(#sh-'+uid+')"/>' +
+
+      '<path d="'+BODY+'" fill="url(#glass-'+uid+')"/>' +
+      '<g clip-path="url(#body-'+uid+')">' +
+        '<rect x="118" y="196" width="184" height="262" fill="url(#liquid-'+uid+')"/>' +
+        '<ellipse cx="210" cy="196" rx="90" ry="7" fill="#FFFFFF" opacity="0.5"/>' +
+        '<rect x="124" y="150" width="5" height="300" fill="#FFFFFF" opacity="0.55"/>' +
+        '<rect x="132" y="150" width="10" height="300" rx="5" fill="#FFFFFF" opacity="0.3"/>' +
+        '<ellipse cx="172" cy="166" rx="19" ry="8" fill="#FFFFFF" opacity="0.5"/>' +
+        '<rect x="290" y="150" width="6" height="300" fill="#143D73" opacity="0.06"/>' +
+      '</g>' +
+      '<path d="'+BODY+'" fill="none" stroke="#143D73" stroke-opacity="0.16" stroke-width="1"/>' +
+
+      /* tapa plateada (crimp + domo) */
+      '<g>' +
+        '<rect x="167" y="103" width="86" height="34" rx="3" fill="url(#metal-'+uid+')"/>' +
+        '<rect x="167" y="109" width="86" height="1.4" fill="#FFFFFF" opacity="0.55"/>' +
+        '<rect x="167" y="118" width="86" height="1.4" fill="#5B6270" opacity="0.35"/>' +
+        '<rect x="167" y="127" width="86" height="1.4" fill="#5B6270" opacity="0.35"/>' +
+        '<rect x="165" y="99" width="90" height="7" rx="3" fill="url(#metal-'+uid+')"/>' +
+        '<rect x="165" y="99" width="90" height="2" rx="1" fill="#FFFFFF" opacity="0.5"/>' +
+      '</g>' +
+      '<g>' +
+        '<path d="M178 105 L178 80 C178 63 242 63 242 80 L242 105 Z" fill="url(#metal-'+uid+')"/>' +
+        '<path d="M178 105 L178 80 C178 63 242 63 242 80 L242 105 Z" fill="url(#capgloss-'+uid+')"/>' +
+        '<ellipse cx="210" cy="80" rx="32" ry="10" fill="#D9DEE6"/>' +
+        '<ellipse cx="210" cy="79" rx="15" ry="5" fill="#000000" opacity="0.10"/>' +
+        '<ellipse cx="199" cy="76" rx="12" ry="4" fill="#FFFFFF" opacity="0.55"/>' +
+      '</g>' +
+
+      /* etiqueta: banda de color + logo, categoría, pureza, RUO */
+      '<g clip-path="url(#lbl-'+uid+')">' +
+        '<rect x="126" y="198" width="168" height="216" fill="url(#label-'+uid+')"/>' +
+        '<rect x="126" y="198" width="168" height="54" fill="'+color+'"/>' +
+        '<rect x="126" y="198" width="168" height="1.5" fill="#FFFFFF" opacity="0.22"/>' +
+        '<g transform="translate(159 215)">' +
+          '<g fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round">' +
+            '<path d="M0 14 C5 4 9 4 14 14"/><path d="M0 4 C5 14 9 14 14 4"/>' +
+            '<line x1="2.5" y1="7" x2="11.5" y2="7"/><line x1="1.5" y1="9.5" x2="12.5" y2="9.5"/><line x1="3.5" y1="12" x2="10.5" y2="12"/>' +
+          '</g>' +
+          '<text x="22" y="13" fill="#FFFFFF" font-size="10.5" font-weight="700" letter-spacing="0.2">BioSíntesis MX</text>' +
+        '</g>' +
+        '<text x="210" y="291" text-anchor="middle" font-size="'+catFs+'" font-weight="800" fill="'+NAVY+'">'+cat+'</text>' +
+        (en ? '<rect x="'+pillX+'" y="303" width="'+pillW+'" height="22" rx="11" fill="none" stroke="#D4DAE3" stroke-width="1.4"/>' +
+              '<text x="210" y="318" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="1" fill="'+SUB+'">'+en+'</text>' : '') +
+        '<line x1="150" y1="344" x2="270" y2="344" stroke="#E4E7EC" stroke-width="1"/>' +
+        '<text x="210" y="364" text-anchor="middle" font-size="11" font-weight="600" fill="'+SUB+'">PUREZA ≥ 99% · HPLC</text>' +
+        '<text x="210" y="384" text-anchor="middle" font-size="10" letter-spacing="0.5" fill="'+SUB+'">RUO · Solo investigación</text>' +
+      '</g>' +
+    '</svg>';
+  };
+
   /* --------- caja de empaque --------- */
   window.renderBox = function (o) {
     o = o || {};

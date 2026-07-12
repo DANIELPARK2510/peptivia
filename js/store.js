@@ -55,6 +55,30 @@
   }
   function svgURI(svg) { return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); }
 
+  // Vial genérico por línea (mismo para todos los productos de una categoría).
+  // Se cachea: solo hay 8 líneas, así se evita recalcular el SVG en cada
+  // búsqueda/filtro. El nombre y la concentración se muestran en .card__reveal.
+  var _vialCache = {};
+  function imgProductoGenerico(p) {
+    if (p.imagen) return esc(p.imagen);              // imagen específica del producto
+    var li = lineaInfo(p.linea);
+    if (li.img) return esc(li.img);                  // foto genérica de la línea
+    var key = p.linea || "_";                        // si no hay foto: frasco SVG generado
+    if (_vialCache[key]) return _vialCache[key];
+    var svg = svgURI(window.renderVialGenerico({ color: li.color, catName: li.nombre, en: li.en, uid: safeUid(key) }));
+    return (_vialCache[key] = svg);
+  }
+  // Logo (marca + texto) en blanco para la tarjeta de color que se revela.
+  function logoMarkHTML() {
+    return '<svg viewBox="0 0 150 26" fill="none" aria-hidden="true">' +
+        '<g fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round">' +
+          '<path d="M6 20 C12 7 16 7 22 20"/><path d="M6 8 C12 21 16 21 22 8"/>' +
+          '<line x1="9" y1="11" x2="19" y2="11"/><line x1="8" y1="14" x2="20" y2="14"/><line x1="10" y1="17" x2="18" y2="17"/>' +
+        '</g>' +
+        '<text x="32" y="18" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="0.3">BioSíntesis MX</text>' +
+      '</svg>';
+  }
+
   /* ---------- Mayoreo (precios por cantidad) ---------- */
   function tierOff(qty) {
     var off = 0;
@@ -244,12 +268,21 @@
             }).join("") +
           '</select></div>'
         : (v.mg ? '<div class="conc"><span class="conc__single">'+esc(v.mg)+'</span></div>' : '');
-      var src = p.imagen ? esc(p.imagen) : svgURI(imgProducto(p, vi));
+      var src = imgProductoGenerico(p);
       var coldBadge = p.frio ? '<span class="card__cold">'+coldSVG()+'Cadena de frío</span>' : '';
       return '' +
       '<article class="card" style="'+lineaStyle(p.linea, li)+'">' +
         '<span class="card__line">'+lineIcon(li)+esc(li.nombre)+'</span>' +
-        '<div class="card__img"><img loading="lazy" id="img-'+esc(p.sku)+'" src="'+src+'" alt="'+esc(p.nombre)+' '+esc(v.mg||"")+'"></div>' +
+        '<div class="card__img">' +
+          '<div class="card__reveal" aria-hidden="true">' +
+            '<div class="card__reveal-logo">'+logoMarkHTML()+'</div>' +
+            '<div class="card__reveal-info">' +
+              '<span class="card__reveal-name">'+esc(p.nombre)+'</span>' +
+              '<span class="card__reveal-conc" id="reveal-'+esc(p.sku)+'">'+esc(v.mg||"")+'</span>' +
+            '</div>' +
+          '</div>' +
+          '<img loading="lazy" id="img-'+esc(p.sku)+'" src="'+src+'" alt="'+esc(li.nombre)+' — '+esc(p.nombre)+'">' +
+        '</div>' +
         '<div class="card__body">' +
           '<h3 class="card__title">'+esc(p.nombre)+'</h3>' +
           coldBadge +
@@ -273,7 +306,7 @@
     var p = state.products.filter(function(x){ return String(x.sku)===String(sku); })[0]; if (!p) return;
     var v = p.variantes[i] || {};
     var price = $("#price-"+cssId(sku)); if (price) price.innerHTML = money(v.precio) + ' <small>MXN</small>';
-    var img = $("#img-"+cssId(sku)); if (img && !p.imagen) img.src = svgURI(imgProducto(p, i));
+    var rv = $("#reveal-"+cssId(sku)); if (rv) rv.textContent = v.mg || "";
     var mEl = $("#mayoreo-"+cssId(sku)); if (mEl) mEl.outerHTML = mayoreoHTML(sku, v.precio);
     var sel = $('select[data-conc="'+cssAttr(sku)+'"]'); if (sel) sel.value = String(i);
   }
