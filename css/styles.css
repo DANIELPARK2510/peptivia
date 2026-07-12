@@ -58,6 +58,7 @@ input::placeholder{color:var(--ink-2);opacity:.7}
 .nav a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--turq);transition:width .2s}
 .nav a:hover::after{width:100%}
 .nav__extra{display:none}      /* "Iniciar sesión": solo dentro del menú móvil */
+.nav-host{display:contents}    /* en escritorio no afecta el layout; en móvil recorta el drawer */
 .header__actions{display:flex;align-items:center;gap:10px}
 .iconbtn{position:relative;background:var(--white);border:1px solid var(--line);border-radius:12px;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink)}
 .iconbtn:hover{border-color:var(--blue)}
@@ -141,6 +142,13 @@ input::placeholder{color:var(--ink-2);opacity:.7}
   .card:hover .card__reveal{opacity:1;transform:scale(1)}
   .card:hover .card__img img{transform:translateY(-2%) scale(.5)}
   .card:hover .card__line{opacity:0}
+}
+/* En táctil (sin cursor) se revela al tocar la imagen (clase .card--peek desde JS) */
+@media (hover:none){
+  .card__img{cursor:pointer}
+  .card--peek .card__reveal{opacity:1;transform:scale(1)}
+  .card--peek .card__img img{transform:translateY(-2%) scale(.5)}
+  .card--peek .card__line{opacity:0}
 }
 .card__body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card__title{font-size:18px;margin:0;font-weight:700;color:var(--heading)}
@@ -262,7 +270,10 @@ input::placeholder{color:var(--ink-2);opacity:.7}
 #cart-overlay,#nav-overlay{position:fixed;inset:0;background:rgba(13,36,68,.55);opacity:0;visibility:hidden;transition:.24s;z-index:60}
 #nav-overlay{display:none}
 .cart-open #cart-overlay{opacity:1;visibility:visible}
-.cart{position:fixed;top:0;right:0;height:100%;width:410px;max-width:92vw;background:var(--white);z-index:70;transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;box-shadow:var(--shadow-lg)}
+/* Host fijo que recorta el drawer para que NO genere scroll horizontal fantasma
+   (los elementos position:fixed escapan a overflow-x del root en móvil). */
+.cart-host{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:70}
+.cart{position:absolute;top:0;right:0;height:100%;width:410px;max-width:92vw;background:var(--white);transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;box-shadow:var(--shadow-lg);pointer-events:auto}
 .cart-open .cart{transform:translateX(0)}
 .cart__head{display:flex;align-items:center;justify-content:space-between;padding:20px;border-bottom:1px solid var(--line)}
 .cart__head h3{margin:0;font-size:19px;color:var(--heading)}
@@ -345,8 +356,9 @@ input::placeholder{color:var(--ink-2);opacity:.7}
   .header__actions{gap:8px}
   .iconbtn{width:42px;height:42px;border-radius:11px}
   #login-btn{display:none}
-  /* Menú lateral (drawer) con overlay para cerrar tocando afuera */
-  .nav{position:fixed;top:0;right:0;height:100%;width:min(80vw,300px);background:var(--white);flex-direction:column;align-items:stretch;padding:74px 22px 24px;gap:2px;transform:translateX(100%);transition:transform .28s;box-shadow:var(--shadow-lg);z-index:65;overflow-y:auto}
+  /* Menú lateral (drawer): host fijo que recorta + drawer absoluto que desliza */
+  .nav-host{display:block;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:65}
+  .nav{position:absolute;top:0;right:0;height:100%;width:min(80vw,300px);background:var(--white);flex-direction:column;align-items:stretch;padding:74px 22px 24px;gap:2px;transform:translateX(100%);transition:transform .28s;box-shadow:var(--shadow-lg);overflow-y:auto;pointer-events:auto}
   .nav a{padding:14px 2px;width:100%;border-bottom:1px solid var(--line);font-size:16px}
   .nav a::after{display:none}
   .nav__extra{display:block;color:var(--blue);font-weight:700;border-bottom:0;cursor:pointer}

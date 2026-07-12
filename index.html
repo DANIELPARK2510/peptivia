@@ -13,15 +13,17 @@
   <header class="header">
     <div class="wrap header__row">
       <a class="brand" href="index.html"><img src="assets/logo.svg" alt="BioSíntesis MX"></a>
-      <nav class="nav" aria-label="Principal">
-        <a href="#lineas">Líneas</a>
-        <a href="#catalogo">Catálogo</a>
-        <a href="#coas">COA</a>
-        <a href="#herramientas">Calculadora</a>
-        <a href="#rastreo">Rastreo</a>
-        <a href="legal.html">Legal</a>
-        <a href="#" id="nav-login" class="nav__extra" role="button">Iniciar sesión</a>
-      </nav>
+      <div class="nav-host">
+        <nav class="nav" aria-label="Principal">
+          <a href="#lineas">Líneas</a>
+          <a href="#catalogo">Catálogo</a>
+          <a href="#coas">COA</a>
+          <a href="#herramientas">Calculadora</a>
+          <a href="#rastreo">Rastreo</a>
+          <a href="legal.html">Legal</a>
+          <a href="#" id="nav-login" class="nav__extra" role="button">Iniciar sesión</a>
+        </nav>
+      </div>
       <div class="header__actions">
         <button class="iconbtn" id="theme-btn" aria-label="Cambiar a modo oscuro">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
@@ -371,16 +373,18 @@
 
   <!-- Carrito -->
   <div id="cart-overlay"></div>
-  <aside class="cart" aria-label="Carrito de compras">
-    <div class="cart__head"><h3>Tu carrito</h3><button class="cart__close" id="cart-close" aria-label="Cerrar">&times;</button></div>
-    <div class="cart__body" id="carrito-items"></div>
-    <div class="cart__foot">
-      <p id="carrito-ahorro"></p>
-      <div class="cart__total"><span>Total</span><span id="carrito-total">$0</span></div>
-      <p class="cart__note">Envío e impuestos se calculan en el pago seguro.</p>
-      <button class="btn btn--block" id="btn-pagar" disabled>Pagar ahora</button>
-    </div>
-  </aside>
+  <div class="cart-host">
+    <aside class="cart" aria-label="Carrito de compras">
+      <div class="cart__head"><h3>Tu carrito</h3><button class="cart__close" id="cart-close" aria-label="Cerrar">&times;</button></div>
+      <div class="cart__body" id="carrito-items"></div>
+      <div class="cart__foot">
+        <p id="carrito-ahorro"></p>
+        <div class="cart__total"><span>Total</span><span id="carrito-total">$0</span></div>
+        <p class="cart__note">Envío e impuestos se calculan en el pago seguro.</p>
+        <button class="btn btn--block" id="btn-pagar" disabled>Pagar ahora</button>
+      </div>
+    </aside>
+  </div>
 
   <!-- Modal aviso -->
   <div class="modal" id="ack" role="dialog" aria-modal="true" aria-labelledby="ack-title">

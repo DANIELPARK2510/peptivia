@@ -299,6 +299,16 @@
 
     $all("[data-add]", grid).forEach(function (b){ b.addEventListener("click", function(){ agregar(b.getAttribute("data-add")); }); });
     $all("[data-conc]", grid).forEach(function (s){ s.addEventListener("change", function(){ elegirConc(s.getAttribute("data-conc"), parseInt(s.value,10)); }); });
+    // En táctil (sin hover) la tarjeta de color se muestra al tocar la imagen del producto.
+    if (window.matchMedia && window.matchMedia("(hover:none)").matches) {
+      $all(".card__img", grid).forEach(function (el){
+        el.addEventListener("click", function(){
+          var card = el.parentElement, on = card.classList.contains("card--peek");
+          $all(".card--peek", grid).forEach(function(c){ c.classList.remove("card--peek"); });
+          if (!on) card.classList.add("card--peek");
+        });
+      });
+    }
   }
 
   function elegirConc(sku, i) {
