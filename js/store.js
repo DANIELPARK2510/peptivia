@@ -484,11 +484,14 @@
     var cc=$("#cart-close"); if(cc) cc.addEventListener("click", cerrarCarrito);
     var ov=$("#cart-overlay"); if(ov) ov.addEventListener("click", cerrarCarrito);
     var pg=$("#btn-pagar"); if(pg) pg.addEventListener("click", pagar);
-    var mb=$("#menu-btn"); if(mb) mb.addEventListener("click", function(){ document.body.classList.toggle("nav-open"); });
+    function setNav(open){ document.body.classList.toggle("nav-open", open); document.body.classList.toggle("no-scroll", open); }
+    var mb=$("#menu-btn"); if(mb) mb.addEventListener("click", function(){ setNav(!document.body.classList.contains("nav-open")); });
+    var no=$("#nav-overlay"); if(no) no.addEventListener("click", function(){ setNav(false); });
     var tb=$("#theme-btn"); if(tb) tb.addEventListener("click", toggleTheme);
     var fb=$("#filtro-frio"); if(fb) fb.addEventListener("click", toggleFrio);
     var lb=$("#login-btn"); if(lb) lb.addEventListener("click", iniciarSesion);
-    $all(".nav a").forEach(function(a){ a.addEventListener("click", function(){ document.body.classList.remove("nav-open"); }); });
+    var nl=$("#nav-login"); if(nl) nl.addEventListener("click", function(e){ e.preventDefault(); setNav(false); iniciarSesion(); });
+    $all(".nav a").forEach(function(a){ a.addEventListener("click", function(){ setNav(false); }); });
 
     var grid=$("#grid"); if(grid) grid.innerHTML='<p class="vacio">Cargando catálogo…</p>';
 
