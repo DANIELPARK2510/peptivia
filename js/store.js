@@ -72,7 +72,12 @@
     return '<div class="mayoreo" id="mayoreo-' + esc(sku) + '"><span>Mayoreo</span>' + items + '</div>';
   }
 
-  /* ---------- Shopify (opcional) ---------- */
+  /* ---------- Shopify (opcional) ----------
+     El catálogo mostrado SIEMPRE es window.CATALOGO (el curado, con líneas,
+     colores, descripciones y precios en MXN). Shopify solo se usa por detrás
+     para: (1) resolver el variantId de cada concentración, vía su SKU
+     "<sku>-<MGSLUG>" (ver shopify-import/catalogo-curado.csv), y (2) crear el
+     checkout real. Nunca reemplaza el catálogo que se ve en pantalla. */
   function cargarSDK() {
     return new Promise(function (res, rej) {
       if (window.ShopifyBuy) return res(window.ShopifyBuy);
@@ -82,29 +87,47 @@
       document.head.appendChild(s);
     });
   }
-  function normalizarShopify(p) {
-    var img = (p.images && p.images[0] && (p.images[0].src || p.images[0].url)) || null;
-    var variantes = (p.variants || []).map(function (v) {
-      return { mg: (v.title && v.title !== "Default Title") ? v.title : "", vials:1,
-               precio: Number(v.price && (v.price.amount || v.price)) || 0, variantId: v.id || null };
+  function mgSlug(mg) { return String(mg == null ? "" : mg).toUpperCase().replace(/[^A-Z0-9]/g, ""); }
+  function obtenerSkuVariantMap() {
+    var url = "https://" + SHOP.dominio + "/api/2023-10/graphql.json";
+    var query = "query($cursor:String){ products(first:50, after:$cursor){ pageInfo{ hasNextPage endCursor } edges{ node{ variants(first:50){ edges{ node{ id sku } } } } } } }";
+    var bySku = {};
+    function pagina(cursor) {
+      return fetch(url, {
+        method: "POST",
+        headers: { "Content-Type":"application/json", "X-Shopify-Storefront-Access-Token": SHOP.storefrontToken },
+        body: JSON.stringify({ query: query, variables: { cursor: cursor || null } })
+      }).then(function (r) { return r.json(); }).then(function (json) {
+        if (json && json.errors) throw new Error(JSON.stringify(json.errors));
+        var data = json && json.data && json.data.products;
+        if (!data) return;
+        (data.edges || []).forEach(function (pe) {
+          (pe.node.variants.edges || []).forEach(function (ve) {
+            if (ve.node.sku) bySku[ve.node.sku] = ve.node.id;
+          });
+        });
+        if (data.pageInfo && data.pageInfo.hasNextPage) return pagina(data.pageInfo.endCursor);
+      });
+    }
+    return pagina(null).then(function () { return bySku; });
+  }
+  function vincularVariantIds() {
+    return obtenerSkuVariantMap().then(function (bySku) {
+      (window.CATALOGO || []).forEach(function (p) {
+        (p.variantes || []).forEach(function (v) {
+          v.variantId = bySku[p.sku + "-" + mgSlug(v.mg)] || null;
+        });
+      });
     });
-    if (!variantes.length) variantes = [{ mg:"", vials:1, precio:0, variantId:null }];
-    var lineaKey = (p.productType || "").toLowerCase();
-    if (!LINEAS[lineaKey]) lineaKey = "recuperacion";
-    return { sku:p.handle || p.id, nombre:p.title, initials:(p.title||"").slice(0,2).toUpperCase(),
-             linea:lineaKey, obj:[], frio:false, descripcion:(p.description||"").slice(0,160), imagen:img, variantes:variantes };
   }
   function cargarProductos() {
-    if (!(SHOP.dominio && SHOP.storefrontToken)) {
-      state.products = window.CATALOGO || []; state.shopifyOn = false; return Promise.resolve();
-    }
+    state.products = window.CATALOGO || [];
+    if (!(SHOP.dominio && SHOP.storefrontToken)) { state.shopifyOn = false; return Promise.resolve(); }
     return cargarSDK().then(function (SB) {
       state.client = SB.buildClient({ domain:SHOP.dominio, storefrontAccessToken:SHOP.storefrontToken });
-      var q = SHOP.coleccion
-        ? state.client.collection.fetchByHandle(SHOP.coleccion).then(function (c) { return c ? c.products : []; })
-        : state.client.product.fetchAll(60);
-      return q.then(function (ps) { state.products = (ps||[]).map(normalizarShopify); state.shopifyOn = true; });
-    }).catch(function (e) { console.warn("Shopify off:", e); state.products = window.CATALOGO || []; state.shopifyOn = false; });
+      return vincularVariantIds();
+    }).then(function () { state.shopifyOn = true; })
+      .catch(function (e) { console.warn("Shopify off:", e); state.shopifyOn = false; });
   }
 
   /* ---------- Carrito ---------- */

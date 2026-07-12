@@ -48,11 +48,16 @@ window.CONFIG = {
      esa función necesita un servidor por detrás (este sitio no tiene uno);
      jamás la pongas directamente en un archivo que se publique como este.
      ========================================================================== */
+  /* El catálogo que se VE en la página siempre es el de js/catalog.js (curado,
+     con precios en MXN). Esta conexión con Shopify solo sirve por detrás para
+     encontrar el variantId de cada concentración y poder cobrar de verdad.
+     Los variantId se emparejan por SKU: cada variante en Shopify debe tener
+     el SKU "<sku del producto>-<concentración sin espacios>" en mayúsculas,
+     ej. "TR-5MG" para Tirzepatide 5 mg. Usa shopify-import/catalogo-curado.csv
+     para crear/actualizar tus productos en Shopify con esos SKU ya listos. */
   shopify: {
-    dominio: "",            // Ej: "mi-tienda.myshopify.com"
-    storefrontToken: "",    // Storefront API token (ver aviso arriba). Ej: "a1b2c3d4e5f6....."
-    // Opcional: mostrar solo los productos de una colección (deja "" para todos)
-    coleccion: ""           // Ej: "peptidos" (el "handle" de la colección)
+    dominio: "peptivia.myshopify.com",            // Ej: "mi-tienda.myshopify.com"
+    storefrontToken: "f7df3b72b82a52d7df3cdbbf8d7154ec"    // Storefront API token (ver aviso arriba). Ej: "a1b2c3d4e5f6....."
   },
 
   /* --- Textos legales/obligatorios (edítalos con tu asesor legal) --- */
