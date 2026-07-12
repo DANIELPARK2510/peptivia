@@ -10,7 +10,6 @@
   var LINEAS = window.LINEAS || {};
   var OBJETIVOS = window.OBJETIVOS || {};
   var MAYOREO = window.MAYOREO || [];
-  var SDK_URL = "https://sdks.shopifycdn.com/js-buy-sdk/v2/latest/index.umd.min.js";
   var STORAGE_CART = "pmx_cart_v2";
   var STORAGE_ACK = "pmx_ack_v1";
   var STORAGE_THEME = "pmx_theme";
@@ -18,7 +17,6 @@
   var state = {
     products: [],
     cart: [],
-    client: null,
     shopifyOn: false,
     linea: "todas",
     objetivo: "todos",
@@ -77,36 +75,34 @@
      colores, descripciones y precios en MXN). Shopify solo se usa por detrás
      para: (1) resolver el variantId de cada concentración, vía su SKU
      "<sku>-<MGSLUG>" (ver shopify-import/catalogo-curado.csv), y (2) crear el
-     checkout real. Nunca reemplaza el catálogo que se ve en pantalla. */
-  function cargarSDK() {
-    return new Promise(function (res, rej) {
-      if (window.ShopifyBuy) return res(window.ShopifyBuy);
-      var s = document.createElement("script"); s.src = SDK_URL;
-      s.onload = function () { res(window.ShopifyBuy); };
-      s.onerror = function () { rej(new Error("SDK Shopify no disponible")); };
-      document.head.appendChild(s);
+     checkout real (API de Cart). Nunca reemplaza el catálogo que se ve en
+     pantalla. Se usa fetch() directo a la Storefront API en vez del SDK
+     "js-buy-sdk": ese SDK solo sabe hablar la API de Checkout clásica, que
+     Shopify ya quitó de las tiendas nuevas (solo queda la API de Cart). */
+  function shopifyGQL(query, variables) {
+    return fetch("https://" + SHOP.dominio + "/api/2023-10/graphql.json", {
+      method: "POST",
+      headers: { "Content-Type":"application/json", "X-Shopify-Storefront-Access-Token": SHOP.storefrontToken },
+      body: JSON.stringify({ query: query, variables: variables || {} })
+    }).then(function (r) { return r.json(); }).then(function (json) {
+      if (json && json.errors) throw new Error(JSON.stringify(json.errors));
+      return json.data;
     });
   }
   function mgSlug(mg) { return String(mg == null ? "" : mg).toUpperCase().replace(/[^A-Z0-9]/g, ""); }
   function obtenerSkuVariantMap() {
-    var url = "https://" + SHOP.dominio + "/api/2023-10/graphql.json";
     var query = "query($cursor:String){ products(first:50, after:$cursor){ pageInfo{ hasNextPage endCursor } edges{ node{ variants(first:50){ edges{ node{ id sku } } } } } } }";
     var bySku = {};
     function pagina(cursor) {
-      return fetch(url, {
-        method: "POST",
-        headers: { "Content-Type":"application/json", "X-Shopify-Storefront-Access-Token": SHOP.storefrontToken },
-        body: JSON.stringify({ query: query, variables: { cursor: cursor || null } })
-      }).then(function (r) { return r.json(); }).then(function (json) {
-        if (json && json.errors) throw new Error(JSON.stringify(json.errors));
-        var data = json && json.data && json.data.products;
-        if (!data) return;
-        (data.edges || []).forEach(function (pe) {
+      return shopifyGQL(query, { cursor: cursor || null }).then(function (data) {
+        var d = data && data.products;
+        if (!d) return;
+        (d.edges || []).forEach(function (pe) {
           (pe.node.variants.edges || []).forEach(function (ve) {
             if (ve.node.sku) bySku[ve.node.sku] = ve.node.id;
           });
         });
-        if (data.pageInfo && data.pageInfo.hasNextPage) return pagina(data.pageInfo.endCursor);
+        if (d.pageInfo && d.pageInfo.hasNextPage) return pagina(d.pageInfo.endCursor);
       });
     }
     return pagina(null).then(function () { return bySku; });
@@ -123,10 +119,7 @@
   function cargarProductos() {
     state.products = window.CATALOGO || [];
     if (!(SHOP.dominio && SHOP.storefrontToken)) { state.shopifyOn = false; return Promise.resolve(); }
-    return cargarSDK().then(function (SB) {
-      state.client = SB.buildClient({ domain:SHOP.dominio, storefrontAccessToken:SHOP.storefrontToken });
-      return vincularVariantIds();
-    }).then(function () { state.shopifyOn = true; })
+    return vincularVariantIds().then(function () { state.shopifyOn = true; })
       .catch(function (e) { console.warn("Shopify off:", e); state.shopifyOn = false; });
   }
 
@@ -163,13 +156,18 @@
 
   function pagar() {
     if (!state.cart.length) return;
-    if (!state.shopifyOn || !state.client) { flash("Configura tu método de pago en js/config.js", true); return; }
+    if (!state.shopifyOn) { flash("Configura tu método de pago en js/config.js", true); return; }
     if (state.cart.some(function(x){ return !x.variantId; })) { flash("Hay productos sin vincular a tu catálogo de pago", true); return; }
     var b = $("#btn-pagar"); if (b){ b.disabled=true; b.textContent="Redirigiendo…"; }
-    state.client.checkout.create().then(function (ck) {
-      return state.client.checkout.addLineItems(ck.id, state.cart.map(function(x){ return { variantId:x.variantId, quantity:x.qty }; }));
-    }).then(function (ck) { window.location.href = ck.webUrl; })
-      .catch(function (e) { console.error(e); flash("No se pudo iniciar el pago.", true); if(b){ b.disabled=false; b.textContent="Pagar ahora"; } });
+    var lines = state.cart.map(function(x){ return { merchandiseId:x.variantId, quantity:x.qty }; });
+    var query = "mutation($lines:[CartLineInput!]!){ cartCreate(input:{lines:$lines}){ cart{ checkoutUrl } userErrors{ message } } }";
+    shopifyGQL(query, { lines: lines }).then(function (data) {
+      var res = data && data.cartCreate;
+      if (res && res.userErrors && res.userErrors.length) throw new Error(JSON.stringify(res.userErrors));
+      var url = res && res.cart && res.cart.checkoutUrl;
+      if (!url) throw new Error("Shopify no devolvió checkoutUrl");
+      window.location.href = url;
+    }).catch(function (e) { console.error(e); flash("No se pudo iniciar el pago.", true); if(b){ b.disabled=false; b.textContent="Pagar ahora"; } });
   }
 
   /* ---------- Cuenta de cliente ---------- */
