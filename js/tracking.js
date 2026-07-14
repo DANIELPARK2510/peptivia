@@ -40,11 +40,11 @@
     if (!num) { if (out) out.textContent = "Escribe tu número de guía."; return; }
     var carrier = CARRIERS[sel.value]; if (!carrier) return;
     if (carrier.url) {
-      window.open(carrier.url(num), "_blank", "noopener");
+      window.open(carrier.url(num), "_blank", "noopener,noreferrer");
       if (out) out.textContent = "Abriendo el rastreo de " + carrier.label + " en una nueva pestaña…";
     } else {
       copiar(num);
-      window.open(HOMEPAGE[sel.value], "_blank", "noopener");
+      window.open(HOMEPAGE[sel.value], "_blank", "noopener,noreferrer");
       if (out) out.textContent = "Copiamos tu número de guía (" + num + "). Pégalo en la página de " + carrier.label + " que se abrió en una nueva pestaña.";
     }
   }
@@ -53,7 +53,7 @@
     var SHOP = CFG.shopify || {};
     var out = $("track-result");
     if (SHOP.dominio) {
-      window.open("https://" + SHOP.dominio + "/account", "_blank", "noopener");
+      window.open("https://" + SHOP.dominio + "/account", "_blank", "noopener,noreferrer");
     } else if (out) {
       out.textContent = "Aún no hay un método de pago conectado. Revisa el correo de confirmación de tu pedido para ver el enlace de rastreo.";
     }

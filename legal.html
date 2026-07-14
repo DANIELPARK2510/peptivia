@@ -5,22 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aviso legal y de investigación · BioSíntesis MX</title>
   <meta name="description" content="Aviso legal, uso exclusivo para investigación, términos, privacidad y envíos.">
+  <link rel="canonical" href="https://danielpark2510.github.io/peptivia/legal.html">
+  <meta name="robots" content="noindex,follow">
+  <meta name="theme-color" content="#143D73">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="css/styles.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.shopify.com https://*.myshopify.com; connect-src 'self' https://peptivia.myshopify.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
 </head>
 <body>
+
+  <a class="skip-link" href="#main-legal">Saltar al contenido</a>
 
   <header class="header">
     <div class="wrap header__row">
       <a class="brand" href="index.html"><img src="assets/logo.svg" alt="BioSíntesis MX"></a>
-      <nav class="nav" aria-label="Principal">
-        <a href="index.html#lineas">Líneas</a>
-        <a href="index.html#catalogo">Catálogo</a>
-        <a href="index.html#que-son">¿Qué son?</a>
-        <a href="index.html#coas">COA</a>
-        <a href="index.html#herramientas">Calculadora</a>
-        <a href="legal.html">Legal</a>
-      </nav>
+      <div class="nav-host">
+        <nav class="nav" aria-label="Principal">
+          <a href="index.html#lineas">Líneas</a>
+          <a href="index.html#catalogo">Catálogo</a>
+          <a href="index.html#que-son">¿Qué son?</a>
+          <a href="index.html#coas">COA</a>
+          <a href="index.html#herramientas">Calculadora</a>
+          <a href="legal.html">Legal</a>
+          <a href="#" id="nav-login" class="nav__extra" role="button">Iniciar sesión</a>
+          <a href="index.html" class="nav__extra">← Volver a la tienda</a>
+        </nav>
+      </div>
       <div class="header__actions">
         <button class="iconbtn" id="theme-btn" aria-label="Cambiar a modo oscuro">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
@@ -28,14 +41,17 @@
         <button class="iconbtn" id="login-btn" aria-label="Iniciar sesión">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         </button>
-        <a href="index.html" class="btn btn--sm btn--ghost">← Volver a la tienda</a>
+        <a href="index.html" class="btn btn--sm btn--ghost" id="back-btn">← Volver a la tienda</a>
+        <button class="iconbtn" id="menu-btn" aria-label="Menú">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="legal">
+  <main class="legal" id="main-legal">
     <h1>Aviso legal y de investigación</h1>
-    <p class="updated">Última actualización: 2026 · Revisa este documento con tu asesor legal antes de publicarlo.</p>
+    <p class="updated">Última actualización: julio de 2026.</p>
 
     <div class="callout">
       <strong>Uso exclusivo para investigación.</strong> Todos los productos comercializados en este sitio son
@@ -90,15 +106,10 @@
 
     <h2>5. Certificados de análisis (COA)</h2>
     <p>
-      Cuando esté disponible, se proporciona un certificado de análisis por lote que indica la pureza determinada por
-      métodos analíticos (por ejemplo, HPLC). Solicítalo a nuestro correo de contacto indicando el número de lote, o
-      consúltalo en el <a href="index.html#coas">Centro de certificados (COA)</a> del sitio.
+      Cada lote cuenta con un certificado de análisis (COA) que indica la pureza determinada por métodos analíticos
+      (por ejemplo, HPLC). Solicítalo a nuestro correo de contacto indicando el nombre del producto y, si lo tienes,
+      el número de lote — ver el <a href="index.html#coas">Centro de certificados (COA)</a> del sitio.
     </p>
-    <div class="callout" style="border-color:#F97316;background:#fff7ed;color:#1F2937">
-      <strong>Nota para el titular del sitio:</strong> los certificados que muestra hoy el Centro de COA son
-      <strong>ilustrativos</strong> (generados automáticamente para maquetar la página) y deben sustituirse por los
-      certificados reales de cada lote antes de operar comercialmente.
-    </div>
 
     <h2>6. Envíos y entregas</h2>
     <p>
@@ -209,14 +220,8 @@
 
     <h2>13. Contacto</h2>
     <p>
-      Dudas sobre este aviso: <a data-email href="#">correo</a> · <a data-wa href="#" target="_blank" rel="noopener">WhatsApp</a>.
+      Dudas sobre este aviso: <a data-email href="#">correo</a> · <a data-wa href="#" target="_blank" rel="noopener noreferrer nofollow">WhatsApp</a>.
     </p>
-
-    <div class="callout" style="margin-top:34px;border-color:#F97316;background:#fff7ed;color:#1F2937">
-      <strong>Nota para el titular del sitio:</strong> este texto es una plantilla informativa y <strong>no constituye
-      asesoría jurídica</strong>. Antes de operar comercialmente, valida con un abogado y con COFEPRIS la clasificación de
-      cada producto de tu catálogo y los requisitos aplicables en México.
-    </div>
   </main>
 
   <footer class="footer">
@@ -228,9 +233,12 @@
     </div>
   </footer>
 
-  <script src="js/config.js"></script>
-  <script src="js/catalog.js"></script>
-  <script src="js/vial.js"></script>
-  <script src="js/store.js"></script>
+  <!-- Overlay del menú móvil -->
+  <div id="nav-overlay"></div>
+
+  <script src="js/config.js" defer></script>
+  <script src="js/catalog.js" defer></script>
+  <script src="js/vial.js" defer></script>
+  <script src="js/store.js" defer></script>
 </body>
 </html>

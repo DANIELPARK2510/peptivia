@@ -11,38 +11,46 @@
 
 /* --- LÍNEAS (categorías): color + icono (trazo, hereda el color) --- */
 /* img = imagen genérica del frasco por línea (fondo transparente). Si una
-   línea no tiene img, se usa el frasco SVG generado (window.renderVialGenerico). */
+   línea no tiene img, se usa el frasco SVG generado (window.renderVialGenerico).
+   fill = variante oscurecida de "color" para fondos sólidos con TEXTO BLANCO
+   encima (chips activos, botón Agregar, insignias): el color de marca de
+   metabólicos/vitaminas/investigación/hormonales no llega a 4.5:1 de
+   contraste con blanco; su "fill" sí (≥4.5:1). Las líneas que ya cumplen
+   (recuperación, longevidad, premium, suministro) no necesitan "fill". */
 window.LINEAS = {
-  metabolicos:  { nombre:"Metabólicos",   en:"Weight Loss", color:"#00C389", img:"assets/lineas/metabolicos.png",
+  metabolicos:  { nombre:"Metabólicos",   en:"Metabolic Signaling", color:"#00C389", fill:"#047857", img:"assets/lineas/metabolicos.webp",
     icon:'<circle cx="32" cy="22" r="10"/><path d="M22 48c0-6 4-10 10-10s10 4 10 10"/><path d="M26 22h12"/><path d="M32 16v12"/>' },
-  recuperacion: { nombre:"Recuperación",  en:"Recovery",    color:"#2563EB", img:"assets/lineas/recuperacion.png",
+  recuperacion: { nombre:"Recuperación",  en:"Tissue Repair",    color:"#2563EB", img:"assets/lineas/recuperacion.webp",
     icon:'<path d="M18 40c8-16 20-20 28-20"/><path d="M18 40c6 8 18 10 28 2"/><circle cx="18" cy="40" r="2"/><circle cx="46" cy="20" r="2"/>' },
-  longevidad:   { nombre:"Longevidad",    en:"Longevity",   color:"#7C3AED", img:"assets/lineas/longevidad.png",
+  longevidad:   { nombre:"Longevidad",    en:"Cellular Senescence",   color:"#7C3AED", img:"assets/lineas/longevidad.webp",
     icon:'<circle cx="32" cy="32" r="16"/><path d="M32 20v12"/><path d="M32 32l8 6"/>' },
-  hormonal:     { nombre:"Hormonales",    en:"Hormones",    color:"#EC4899", img:"assets/lineas/hormonal.png",
+  hormonal:     { nombre:"Hormonales",    en:"Endocrine Axis",    color:"#EC4899", fill:"#BE185D", img:"assets/lineas/hormonal.webp",
     icon:'<path d="M23 19h18l9 13-9 13H23l-9-13z"/><circle cx="32" cy="32" r="4.5"/><path d="M32 14v3M32 47v3M14 32h3M47 32h3"/>' },
-  vitaminas:    { nombre:"Vitaminas",     en:"Vitamins",    color:"#F59E0B", img:"assets/lineas/vitaminas.png",
+  vitaminas:    { nombre:"Vitaminas",     en:"Antioxidants",    color:"#F59E0B", fill:"#B45309", img:"assets/lineas/vitaminas.webp",
     icon:'<rect x="22" y="18" width="20" height="28" rx="6"/><path d="M22 30h20"/><path d="M32 18v28"/>' },
-  investigacion:{ nombre:"Investigación", en:"Research",    color:"#14B8A6", img:"assets/lineas/investigacion.png",
+  investigacion:{ nombre:"Investigación", en:"Neuromodulation",    color:"#14B8A6", fill:"#0F766E", img:"assets/lineas/investigacion.webp",
     icon:'<circle cx="28" cy="28" r="13"/><path d="M38 38l10 10"/><circle cx="24" cy="26" r="1.6"/><circle cx="31" cy="31" r="1.6"/><path d="M24 26l7 5"/>' },
-  premium:      { nombre:"Premium",       en:"Blends",      color:"#111827", img:"assets/lineas/premium.png",
+  premium:      { nombre:"Premium",       en:"Blends",      color:"#111827", img:"assets/lineas/premium.webp",
     icon:'<path d="M14 46l6-24 12 10 12-10 6 24H14z"/><path d="M20 22l12-10 12 10"/>' },
-  laboratorio:  { nombre:"Suministro",    en:"Supplies",    color:"#64748B", img:"assets/lineas/laboratorio.png",
+  laboratorio:  { nombre:"Suministro",    en:"Supplies",    color:"#64748B", img:"assets/lineas/laboratorio.webp",
     icon:'<path d="M26 12v14l-8 16a8 8 0 008 10h12a8 8 0 008-10l-8-16V12"/><path d="M24 34h16"/><circle cx="30" cy="38" r="1"/><circle cx="36" cy="42" r="1"/>' }
 };
 
-/* --- OBJETIVOS: etiquetas para "buscar por objetivo" --- */
+/* --- OBJETIVOS: ejes de investigación (para el filtro "buscar por objetivo") ---
+   Las claves NO cambian (catalog.js las referencia en cada producto); solo se
+   renombraron las etiquetas visibles de beneficio corporal a ejes de estudio
+   in vitro, para no contradecir el uso exclusivo de investigación. */
 window.OBJETIVOS = {
-  "perdida-peso": "Pérdida de peso",
-  "recuperacion": "Recuperación muscular",
-  "antienvejecimiento": "Antienvejecimiento",
-  "sueno": "Sueño y relajación",
-  "piel": "Piel y colágeno",
-  "rendimiento": "Rendimiento físico",
-  "cognicion": "Cognición y enfoque",
-  "hormonal": "Balance hormonal",
-  "energia": "Energía celular",
-  "inmunidad": "Sistema inmune"
+  "perdida-peso": "Señalización GLP-1",
+  "recuperacion": "Reparación tisular in vitro",
+  "antienvejecimiento": "Senescencia celular",
+  "sueno": "Neuromodulación",
+  "piel": "Matriz extracelular",
+  "rendimiento": "Eje somatotrópico",
+  "cognicion": "Cognición (modelos in vitro)",
+  "hormonal": "Señalización endocrina",
+  "energia": "Metabolismo mitocondrial",
+  "inmunidad": "Inmunología"
 };
 
 /* --- MAYOREO: niveles de descuento por cantidad (misma concentración) --- */
@@ -100,7 +108,7 @@ window.CATALOGO = [
   { sku:"MOTS", nombre:"MOTS-c", initials:"MO", linea:"metabolicos", frio:true,
     obj:["energia","rendimiento"],
     descripcion:"Péptido mitocondrial de investigación metabólica. Estándar analítico in vitro.",
-    variantes:[ {mg:"10 mg",vials:10,precio:3084},{mg:"20 mg",vials:20,precio:4344},{mg:"40 mg",vials:10,precio:6622} ] },
+    variantes:[ {mg:"10 mg",vials:10,precio:3084},{mg:"20 mg",vials:10,precio:4344},{mg:"40 mg",vials:10,precio:6622} ] },
 
   /* ===================== RECUPERACIÓN ===================== */
   { sku:"BPC", nombre:"BPC-157", initials:"BP", linea:"recuperacion", frio:true,

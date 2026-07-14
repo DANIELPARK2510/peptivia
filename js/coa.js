@@ -1,46 +1,18 @@
 /* ============================================================================
    CENTRO DE CERTIFICADOS (COA)  ·  BioSíntesis MX
    ----------------------------------------------------------------------------
-   Genera un certificado de análisis DE EJEMPLO por producto/concentración,
-   de forma determinista (mismo producto = mismo folio siempre).
-   ⚠️ Son certificados ILUSTRATIVOS para maquetar el sitio. Sustitúyelos por
-      tus COA reales (PDF/imagen por lote) antes de operar.
+   NO genera ni muestra datos de pureza/lote/fechas inventados. Solo arma una
+   solicitud (correo/WhatsApp) con el producto y, si lo indica el cliente, el
+   número de lote — el COA real se envía por esos canales.
    ========================================================================== */
 (function () {
   "use strict";
+  var CFG = window.CONFIG || {};
   function $(id) { return document.getElementById(id); }
   function esc(s) {
     return String(s == null ? "" : s)
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-  }
-  function hash(str) {
-    var h = 0;
-    for (var i = 0; i < str.length; i++) { h = (h * 31 + str.charCodeAt(i)) >>> 0; }
-    return h;
-  }
-  function pad(n) { return n < 10 ? "0" + n : "" + n; }
-  var MESES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
-  function fmtDate(d) { return pad(d.getDate()) + " " + MESES[d.getMonth()] + " " + d.getFullYear(); }
-
-  function coaFor(sku, mg) {
-    var seed = hash(sku + "|" + mg);
-    var pureza = (98 + (seed % 190) / 100).toFixed(2);
-    var lote = "PMX-" + sku + "-" + (1000 + (seed % 8999));
-    var base = new Date(2026, 0, 1);
-    base.setDate(base.getDate() + (seed % 200));
-    var venc = new Date(base.getTime());
-    venc.setMonth(venc.getMonth() + 24);
-    return {
-      lote: lote,
-      pureza: pureza,
-      metodo: (seed % 2 === 0) ? "HPLC-UV" : "HPLC-MS",
-      fabricacion: fmtDate(base),
-      vencimiento: fmtDate(venc),
-      aspecto: "Polvo liofilizado blanco",
-      endotoxinas: "< 0.5 EU/mg",
-      solubilidad: "Soluble en agua bacteriostática"
-    };
   }
 
   function productos() { return (window.PMX && window.PMX.products()) || window.CATALOGO || []; }
@@ -64,69 +36,67 @@
     return idx;
   }
 
-  function renderResult(p, v) {
+  function renderResult(p, v, loteManual) {
     var out = $("coa-result"); if (!out) return;
-    var c = coaFor(p.sku, v.mg);
-    var li = (window.PMX && window.PMX.lineaInfo(p.linea)) || { nombre: "General", color: "#00B8C4" };
+    var li = p ? ((window.PMX && window.PMX.lineaInfo(p.linea)) || { nombre: "General" }) : null;
+    var desc = p ? (esc(p.nombre) + (v && v.mg ? " " + esc(v.mg) : "")) : "";
+    var loteTxt = loteManual ? esc(loteManual.trim()) : "";
+    var subject = "Solicitud de COA" + (desc ? " — " + desc : "");
+    var bodyLines = ["Hola, quisiera solicitar el certificado de análisis (COA):"];
+    if (desc) bodyLines.push("Producto: " + desc);
+    if (loteTxt) bodyLines.push("Número de lote: " + loteTxt);
+    var bodyTxt = bodyLines.join("\n");
+    var mailHref = CFG.email ? "mailto:" + CFG.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(bodyTxt) : "";
+    var waText = "Solicito COA" + (desc ? " de " + desc : "") + (loteTxt ? " (lote " + loteTxt + ")" : "");
+    var waHref = CFG.whatsapp ? "https://wa.me/" + CFG.whatsapp + "?text=" + encodeURIComponent(waText) : "";
+
     out.innerHTML =
-      '<div class="coa-card coa-print-area">' +
+      '<div class="coa-card">' +
         '<div class="coa-card__head">' +
-          '<div class="coa-card__brand"><img src="assets/logo.svg" alt=""><div><h3>' + esc(p.nombre) + '</h3><div class="coa-card__sub">' + esc(v.mg) + ' · ' + esc(li.nombre) + '</div></div></div>' +
-          '<span class="coa-card__status">Vigente</span>' +
+          '<div class="coa-card__brand"><img src="assets/logo.svg" alt="">' +
+            '<div><h3>' + (desc || "Solicitud de certificado") + '</h3>' +
+            (li ? '<div class="coa-card__sub">' + esc(li.nombre) + '</div>' : '') +
+            '</div>' +
+          '</div>' +
         '</div>' +
-        '<div class="coa-grid">' +
-          '<div><span>Lote</span><strong>' + esc(c.lote) + '</strong></div>' +
-          '<div><span>Pureza (' + esc(c.metodo) + ')</span><strong>' + esc(c.pureza) + '%</strong></div>' +
-          '<div><span>Fecha de fabricación</span><strong>' + esc(c.fabricacion) + '</strong></div>' +
-          '<div><span>Fecha de vencimiento</span><strong>' + esc(c.vencimiento) + '</strong></div>' +
-          '<div><span>Aspecto</span><strong>' + esc(c.aspecto) + '</strong></div>' +
-          '<div><span>Endotoxinas</span><strong>' + esc(c.endotoxinas) + '</strong></div>' +
-        '</div>' +
-        '<p class="coa-card__note">Certificado de ejemplo generado para fines de maquetación del sitio. Uso exclusivo para investigación de laboratorio — no constituye garantía de calidad farmacéutica ni es apto para uso humano.</p>' +
+        '<p class="coa-card__note">Cada lote cuenta con su certificado de análisis (pureza por HPLC, aspecto y fechas de fabricación/vencimiento). ' +
+          (loteTxt
+            ? 'Indicaste el lote <strong>' + loteTxt + '</strong> — te lo enviamos por correo o WhatsApp.'
+            : 'Solicítalo por correo o WhatsApp; si ya tienes el número de lote de tu vial, inclúyelo para agilizar la respuesta.') +
+        '</p>' +
         '<div class="coa-card__actions">' +
-          '<button class="btn btn--sm" id="coa-print">Imprimir / Guardar PDF</button>' +
-          '<button class="btn btn--sm btn--ghost" id="coa-add">Agregar al carrito</button>' +
+          (mailHref ? '<a class="btn btn--sm" href="' + mailHref + '">Solicitar por correo</a>' : '') +
+          (waHref ? '<a class="btn btn--sm btn--ghost" href="' + waHref + '" target="_blank" rel="noopener noreferrer">Solicitar por WhatsApp</a>' : '') +
+          (p ? '<button class="btn btn--sm btn--ghost" id="coa-add">Agregar al carrito</button>' : '') +
         '</div>' +
       '</div>';
-    var pb = $("coa-print"); if (pb) pb.addEventListener("click", function () {
-      document.body.classList.add("printing-coa");
-      window.print();
-      setTimeout(function () { document.body.classList.remove("printing-coa"); }, 300);
-    });
-    var ab = $("coa-add"); if (ab) ab.addEventListener("click", function () {
+    var ab = $("coa-add"); if (ab && p) ab.addEventListener("click", function () {
       if (window.PMX && window.PMX.agregarPorIndice) window.PMX.agregarPorIndice(p.sku, indexOfVariant(p, v));
     });
   }
 
-  function buscarPorSelect() {
-    var sel = $("coa-select"); if (!sel || !sel.value) return;
+  function seleccionActual() {
+    var sel = $("coa-select"); if (!sel || !sel.value) return null;
     var parts = sel.value.split("|");
     var sku = parts[0], i = parseInt(parts[1], 10);
     var p = productos().filter(function (x) { return String(x.sku) === sku; })[0];
-    if (!p) return;
-    var v = p.variantes[i]; if (!v) return;
-    renderResult(p, v);
-    var lote = $("coa-lote"); if (lote) lote.value = "";
+    if (!p) return null;
+    var v = p.variantes[i]; if (!v) return null;
+    return { p: p, v: v };
+  }
+
+  function buscarPorSelect() {
+    var sel = seleccionActual(); if (!sel) return;
+    renderResult(sel.p, sel.v, ($("coa-lote") || {}).value);
   }
 
   function buscarPorLote() {
-    var inp = $("coa-lote"); if (!inp || !inp.value.trim()) return;
-    var q = inp.value.trim().toUpperCase();
-    var lista = productos();
-    for (var pi = 0; pi < lista.length; pi++) {
-      var p = lista[pi];
-      for (var vi = 0; vi < (p.variantes || []).length; vi++) {
-        var v = p.variantes[vi];
-        var c = coaFor(p.sku, v.mg);
-        if (c.lote.toUpperCase() === q) {
-          renderResult(p, v);
-          var sel = $("coa-select"); if (sel) sel.value = p.sku + "|" + vi;
-          return;
-        }
-      }
-    }
-    var out = $("coa-result");
-    if (out) out.innerHTML = '<p class="coa-hint">No encontramos ese número de lote. Verifica que esté escrito tal como aparece en la etiqueta del vial (ej. PMX-TR-1234).</p>';
+    var inp = $("coa-lote");
+    var lote = inp ? inp.value.trim() : "";
+    var sel = seleccionActual();
+    if (!sel && !lote) return;
+    if (sel) { renderResult(sel.p, sel.v, lote); return; }
+    renderResult(null, null, lote);
   }
 
   function init() {

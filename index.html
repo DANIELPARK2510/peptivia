@@ -5,10 +5,61 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BioSíntesis MX · Péptidos de grado investigación en México</title>
   <meta name="description" content="BioSíntesis MX — péptidos de grado investigación con envíos a todo México. Sistema premium por líneas. Productos exclusivamente para investigación científica.">
+  <!-- ⚠️ URL base: hoy es la de GitHub Pages. Si más adelante configuras un
+       dominio propio en Shopify, actualiza canonical/OG/robots.txt/sitemap.xml
+       a esa URL (y agrega una redirección 301 desde esta). -->
+  <link rel="canonical" href="https://danielpark2510.github.io/peptivia/">
+  <meta name="theme-color" content="#143D73">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="css/styles.css">
+  <!-- El pago/catálogo se conecta a Shopify en cuanto carga la página: adelantar
+       la conexión ahorra el tiempo de DNS+TLS cuando de verdad se necesita. -->
+  <link rel="preconnect" href="https://peptivia.myshopify.com" crossorigin>
+  <link rel="dns-prefetch" href="https://peptivia.myshopify.com">
+  <!-- CSP vía meta: no cubre frame-ancestors/report-uri (solo funcionan por
+       cabecera HTTP; GitHub Pages no permite configurar cabeceras). style-src
+       necesita 'unsafe-inline' porque el sitio usa estilos en línea para los
+       colores por línea de producto — restringirlo requeriría mover todo eso
+       a clases CSS, un cambio mayor aparte. Aun así, bloquea script/origen de
+       conexión/imagen fuera de lo esperado. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.shopify.com https://*.myshopify.com; connect-src 'self' https://peptivia.myshopify.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+
+  <!-- Open Graph / Twitter Card (vista previa al compartir por WhatsApp, redes, etc.) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BioSíntesis MX">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="BioSíntesis MX · Péptidos de grado investigación en México">
+  <meta property="og:description" content="Péptidos de grado investigación con envíos a todo México. Sistema premium por líneas. Uso exclusivo para investigación científica.">
+  <meta property="og:url" content="https://danielpark2510.github.io/peptivia/">
+  <meta property="og:image" content="https://danielpark2510.github.io/peptivia/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="BioSíntesis MX — Péptidos premium para investigación científica">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BioSíntesis MX · Péptidos de grado investigación en México">
+  <meta name="twitter:description" content="Péptidos de grado investigación con envíos a todo México. Uso exclusivo para investigación científica.">
+  <meta name="twitter:image" content="https://danielpark2510.github.io/peptivia/assets/og-image.png">
+
+  <!-- Datos estructurados de la marca (estático, para que los lea cualquier
+       rastreador aunque no ejecute JavaScript; los productos se inyectan
+       aparte por JS en store.js) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "BioSíntesis MX",
+    "url": "https://danielpark2510.github.io/peptivia/",
+    "logo": "https://danielpark2510.github.io/peptivia/assets/logo.svg",
+    "sameAs": []
+  }
+  </script>
 </head>
 <body>
+
+  <a class="skip-link" href="#main">Saltar al contenido</a>
 
   <header class="header">
     <div class="wrap header__row">
@@ -42,6 +93,7 @@
     </div>
   </header>
 
+  <main id="main" tabindex="-1">
   <!-- Hero -->
   <section class="hero">
     <div class="hero__deco" aria-hidden="true">
@@ -59,7 +111,7 @@
           <a href="#que-son" class="btn btn--ghost" style="color:#fff;border-color:rgba(255,255,255,.5)">¿Qué son los péptidos?</a>
         </div>
         <div class="hero__badges">
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg> Pureza ≥ 98% (HPLC)</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg> Grado investigación (HPLC)</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg> Envíos a todo México</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Pago 100% seguro</span>
         </div>
@@ -71,8 +123,8 @@
   <section class="trust">
     <div class="wrap trust__grid">
       <div class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 2v6l-4 8a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-4-8V2"/><line x1="8" y1="2" x2="16" y2="2"/></svg><div><strong>Grado laboratorio</strong><span>Reactivos para investigación in vitro</span></div></div>
-      <div class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><div><strong>Certificado (COA)</strong><span>Pureza por lote (HPLC)</span></div></div>
-      <div class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><div><strong>Envío discreto</strong><span>Paquetería nacional con guía</span></div></div>
+      <div class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><div><strong>Certificado (COA)</strong><span>Disponible por lote, bajo solicitud</span></div></div>
+      <div class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><div><strong>Envío con guía</strong><span>Paquetería nacional con seguimiento</span></div></div>
       <div class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><div><strong>Compra protegida</strong><span>Pago seguro y cifrado</span></div></div>
     </div>
   </section>
@@ -176,13 +228,13 @@
         <div class="proto__card reveal">
           <div class="proto__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
           <h3>Certificado (COA)</h3>
-          <p>Cada lote cuenta con un certificado de pureza (HPLC), aspecto y fechas de fabricación/vencimiento.</p>
-          <a href="#coas">Ver certificados →</a>
+          <p>Cada lote cuenta con un certificado de análisis (pureza HPLC, aspecto y fechas), disponible bajo solicitud.</p>
+          <a href="#coas">Solicitar certificado →</a>
         </div>
         <div class="proto__card reveal">
           <div class="proto__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5"/></svg></div>
           <h3>Calculadora</h3>
-          <p>Calcula concentración, volumen por medida y duración estimada del vial a partir de tus datos.</p>
+          <p>Calcula la concentración de tu solución reconstituida (mg/mL) a partir de tus datos.</p>
           <a href="#herramientas">Abrir calculadora →</a>
         </div>
       </div>
@@ -195,7 +247,7 @@
       <div class="section__head reveal">
         <p class="eyebrow">Herramienta de laboratorio</p>
         <h2>Calculadora de reconstitución</h2>
-        <p>Calcula la concentración y el volumen a partir de los valores que ingreses. Solo aritmética de laboratorio — no es una recomendación de dosis ni una guía de uso.</p>
+        <p>Calcula la concentración resultante a partir de los mg del vial y el agua añadida. Solo aritmética de laboratorio — no es una recomendación de dosis ni una guía de administración.</p>
       </div>
       <div class="calc reveal">
         <div class="calc__form">
@@ -205,26 +257,17 @@
           <label>Agua bacteriostática añadida (mL)
             <input id="calc-ml" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Ej. 2">
           </label>
-          <label>Objetivo (mcg) <span class="opt">opcional</span>
-            <input id="calc-dose" type="number" min="0" step="1" inputmode="decimal" placeholder="Ej. 250">
-          </label>
-          <label>Frecuencia (veces por semana) <span class="opt">opcional</span>
-            <input id="calc-freq" type="number" min="0" step="1" inputmode="decimal" placeholder="Ej. 7">
-          </label>
           <p class="calc__legal">⚠️ Uso exclusivo para investigación / manejo de laboratorio. No constituye asesoría médica ni recomendación de dosificación en humanos o animales.</p>
         </div>
         <div class="calc__panel">
           <h3>Resultado</h3>
-          <div id="calc-out"><p class="calc__hint">Ingresa los mg del vial y el agua (mL) para calcular.</p></div>
+          <div id="calc-out" role="status" aria-live="polite"><p class="calc__hint">Ingresa los mg del vial y el agua (mL) para calcular.</p></div>
         </div>
       </div>
-      <div class="syringe-card reveal">
-        <div class="syringe-card__head">
-          <h4>Vista de la jeringa</h4>
-          <span id="syringe-units">0 U</span>
-        </div>
-        <div class="syringe" id="syringe"></div>
-        <p class="syringe__hint">Se llena automáticamente según tu objetivo (mcg). Escala U-100 (100 unidades = 1 mL).</p>
+      <div class="cross-sell reveal">
+        <span>¿Te falta agua bacteriostática para reconstituir?</span>
+        <button type="button" class="btn btn--sm btn--ghost" data-add-bac="0">Agregar 3 mL</button>
+        <button type="button" class="btn btn--sm btn--ghost" data-add-bac="1">Agregar 10 mL</button>
       </div>
     </div>
   </section>
@@ -268,18 +311,18 @@
       <div class="section__head reveal">
         <p class="eyebrow">Control de calidad</p>
         <h2>Centro de certificados (COA)</h2>
-        <p>Busca el certificado de análisis de un producto por nombre o número de lote.</p>
+        <p>Solicita el certificado de análisis (COA) de un producto. Si ya tienes tu número de lote, inclúyelo para agilizar la respuesta.</p>
       </div>
       <div class="coa reveal">
         <div class="coa__search">
           <label for="coa-select">Producto y concentración</label>
           <select id="coa-select"></select>
-          <div class="coa__or">— o busca por número de lote —</div>
-          <label for="coa-lote">Número de lote</label>
-          <input id="coa-lote" type="text" placeholder="Ej. PMX-TR-1234" autocomplete="off">
-          <button class="btn btn--sm" id="coa-buscar-lote">Buscar por lote</button>
+          <div class="coa__or">— o indícanos tu número de lote —</div>
+          <label for="coa-lote">Número de lote <span class="opt">opcional</span></label>
+          <input id="coa-lote" type="text" placeholder="Ej. BSMX-2026-0143" autocomplete="off">
+          <button class="btn btn--sm" id="coa-buscar-lote">Solicitar por lote</button>
         </div>
-        <div id="coa-result"><p class="coa-hint">Selecciona un producto o escribe un número de lote para ver su certificado.</p></div>
+        <div id="coa-result" role="status" aria-live="polite"><p class="coa-hint">Selecciona un producto para solicitar su certificado de análisis.</p></div>
       </div>
     </div>
   </section>
@@ -307,7 +350,7 @@
           <label for="track-num">Número de guía</label>
           <input id="track-num" type="text" placeholder="Ej. 1234567890" autocomplete="off">
           <button class="btn" id="track-btn">Rastrear envío</button>
-          <p id="track-result"></p>
+          <p id="track-result" role="status" aria-live="polite"></p>
         </div>
         <div class="track__info">
           <h3>¿Dónde encuentro mi número de guía?</h3>
@@ -323,16 +366,118 @@
     </div>
   </section>
 
-  <!-- Envíos + CTA -->
-  <section class="section" id="envios">
+  <!-- Envíos -->
+  <section class="section section--alt" id="envios">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <p class="eyebrow">Logística</p>
+        <h2>Envíos a todo México</h2>
+        <p>Paquetería nacional con número de guía. El costo y el tiempo exactos se calculan en el pago según tu código postal.</p>
+      </div>
+      <div class="proto">
+        <div class="proto__card reveal">
+          <div class="proto__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+          <h3>Paqueterías</h3>
+          <p>Trabajamos con DHL, FedEx, UPS, Estafeta, Correos de México, Redpack y Paquetexpress, según la cobertura de tu zona.</p>
+        </div>
+        <div class="proto__card reveal">
+          <div class="proto__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <h3>Tiempos estimados</h3>
+          <p>Zona metropolitana: 1–3 días hábiles. Resto del país: 3–6 días hábiles, según la paquetería asignada a tu código postal.</p>
+        </div>
+        <div class="proto__card reveal">
+          <div class="proto__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M4.2 7l15.6 10M19.8 7L4.2 17M2 12h20M6 4.5l3 3M18 4.5l-3 3M6 19.5l3-3M18 19.5l-3-3"/></svg></div>
+          <h3>Cadena de frío</h3>
+          <p>Los productos marcados con ❄️ cadena de frío se embalan con refrigerante y empaque aislante para llegar en condiciones óptimas.</p>
+        </div>
+        <div class="proto__card reveal">
+          <div class="proto__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+          <h3>Procesamiento</h3>
+          <p>Los pedidos confirmados en día hábil se procesan para envío en 1–2 días hábiles. Tu número de guía llega por correo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Preguntas frecuentes -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <p class="eyebrow">Ayuda</p>
+        <h2>Preguntas frecuentes</h2>
+      </div>
+      <div class="faq reveal">
+        <details class="faq__item">
+          <summary>¿Cómo se paga?</summary>
+          <p>El pago se procesa de forma segura a través de nuestra pasarela de pagos certificada. Este sitio nunca ve ni guarda los datos de tu tarjeta.</p>
+        </details>
+        <details class="faq__item">
+          <summary>¿A dónde envían y cuánto tarda?</summary>
+          <p>A todo México por paquetería nacional con número de guía. Zona metropolitana: 1–3 días hábiles; resto del país: 3–6 días hábiles. Ver <a href="#envios">detalles de envío</a>.</p>
+        </details>
+        <details class="faq__item">
+          <summary>¿Qué es la cadena de frío y quién la necesita?</summary>
+          <p>Algunos péptidos requieren mantenerse refrigerados durante el envío. Esos productos llevan la insignia ❄️ y se embalan con refrigerante y empaque aislante.</p>
+        </details>
+        <details class="faq__item">
+          <summary>¿Puedo obtener el certificado de análisis (COA) de mi producto?</summary>
+          <p>Sí. Solicítalo desde el <a href="#coas">Centro de certificados</a> indicando el producto y, si lo tienes, el número de lote — te lo enviamos por correo o WhatsApp.</p>
+        </details>
+        <details class="faq__item">
+          <summary>¿Aceptan devoluciones?</summary>
+          <p>Por tratarse de reactivos de investigación, no se aceptan devoluciones una vez entregado el producto, salvo defecto de fábrica o error en el envío, reportado dentro de 48 horas. Ver <a href="legal.html">aviso legal §8</a>.</p>
+        </details>
+        <details class="faq__item">
+          <summary>¿Facturan?</summary>
+          <p>Si necesitas factura, indícalo escribiéndonos por <a data-email href="#">correo</a> con los datos fiscales de tu pedido.</p>
+        </details>
+        <details class="faq__item">
+          <summary>¿Cómo funciona el precio de mayoreo?</summary>
+          <p>Cada producto muestra niveles de referencia (3+/5+/10+ piezas de la misma concentración). Confírmalo en el paso de pago antes de completar tu compra.</p>
+        </details>
+        <details class="faq__item">
+          <summary>¿Para qué son estos productos?</summary>
+          <p>Exclusivamente para investigación científica y de laboratorio. No son medicamentos, no están aprobados por COFEPRIS para uso en humanos o animales y no son aptos para consumo. Ver <a href="legal.html">aviso legal</a>.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sobre nosotros -->
+  <section class="section section--alt" id="nosotros">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <p class="eyebrow">Quiénes somos</p>
+        <h2>Sobre BioSíntesis MX</h2>
+      </div>
+      <div class="reveal" style="max-width:720px">
+        <p style="color:var(--ink-2);font-size:15.5px;margin:0 0 14px">
+          Distribuimos péptidos y reactivos liofilizados de grado investigación para laboratorios, instituciones y
+          personal capacitado en México. Todo el catálogo se comercializa <strong>exclusivamente con fines de
+          investigación científica</strong> — ninguno de nuestros productos es un medicamento ni está destinado al
+          consumo humano o animal.
+        </p>
+        <p style="color:var(--ink-2);font-size:15.5px;margin:0">
+          Cada lote cuenta con su certificado de análisis disponible <a href="#coas">bajo solicitud</a>. Si tu pedido
+          llega con un defecto de fábrica o un error de envío, repórtalo dentro de 48 horas — ver
+          <a href="legal.html">garantía y devoluciones</a>. ¿Dudas antes de comprar? Escríbenos por
+          <a data-email href="#">correo</a> o <a data-wa href="#" target="_blank" rel="noopener noreferrer nofollow">WhatsApp</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section">
     <div class="wrap">
       <div class="band reveal">
-        <h2>Envíos a todo México</h2>
-        <p>Paquetería nacional con número de guía. Costo y tiempo se calculan en el checkout según tu código postal.</p>
+        <h2>¿Listo para tu pedido?</h2>
+        <p>Explora el catálogo completo por línea, concentración y objetivo de investigación.</p>
         <a href="#catalogo" class="btn btn--ghost" style="color:#fff;border-color:rgba(255,255,255,.6)">Explorar productos</a>
       </div>
     </div>
   </section>
+  </main>
 
   <!-- Footer -->
   <footer class="footer" id="contacto">
@@ -350,13 +495,16 @@
           <a href="#coas">Certificados (COA)</a>
           <a href="#herramientas">Calculadora</a>
           <a href="#manejo">Manejo y almacenamiento</a>
+          <a href="#envios">Envíos</a>
           <a href="#rastreo">Rastrear pedido</a>
+          <a href="#faq">Preguntas frecuentes</a>
+          <a href="#nosotros">Sobre nosotros</a>
           <a href="legal.html">Aviso legal</a>
         </div>
         <div>
           <h4>Contacto</h4>
           <a data-email href="#">correo</a>
-          <a data-wa href="#" target="_blank" rel="noopener">WhatsApp</a>
+          <a data-wa href="#" target="_blank" rel="noopener noreferrer nofollow">WhatsApp</a>
           <a data-ciudad href="#" style="pointer-events:none">Ciudad</a>
         </div>
       </div>
@@ -373,12 +521,11 @@
 
   <!-- Carrito -->
   <div id="cart-overlay"></div>
-  <div class="cart-host">
+  <div class="cart-host" inert>
     <aside class="cart" aria-label="Carrito de compras">
       <div class="cart__head"><h3>Tu carrito</h3><button class="cart__close" id="cart-close" aria-label="Cerrar">&times;</button></div>
       <div class="cart__body" id="carrito-items"></div>
       <div class="cart__foot">
-        <p id="carrito-ahorro"></p>
         <div class="cart__total"><span>Total</span><span id="carrito-total">$0</span></div>
         <p class="cart__note">Envío e impuestos se calculan en el pago seguro.</p>
         <button class="btn btn--block" id="btn-pagar" disabled>Pagar ahora</button>
@@ -413,12 +560,12 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="js/config.js"></script>
-  <script src="js/catalog.js"></script>
-  <script src="js/vial.js"></script>
-  <script src="js/store.js"></script>
-  <script src="js/tools.js"></script>
-  <script src="js/coa.js"></script>
-  <script src="js/tracking.js"></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/catalog.js" defer></script>
+  <script src="js/vial.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/tools.js" defer></script>
+  <script src="js/coa.js" defer></script>
+  <script src="js/tracking.js" defer></script>
 </body>
 </html>

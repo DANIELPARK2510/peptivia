@@ -5,37 +5,45 @@ búsqueda, cuenta de cliente y avisos legales de **"solo para investigación"**.
 procesa con Shopify por debajo, pero la marca "Shopify" no aparece en ningún texto visible
 para el cliente (ver sección de pagos más abajo).
 
-Está hecha con HTML, CSS y JavaScript puro (sin instalaciones, sin compilar). Se puede
-publicar gratis en Netlify, Vercel, GitHub Pages, o dentro de una página de Shopify.
+Está hecha con HTML, CSS y JavaScript puro (sin instalaciones, sin compilar). Se publica
+gratis en GitHub Pages (sitio actual: https://danielpark2510.github.io/peptivia/), y
+también funcionaría igual en Netlify, Vercel, o dentro de una página de Shopify.
 
-> ⚠️ **Importante:** revisa `legal.html` con un abogado antes de vender. Los **precios** en
-> `catalog.js` vienen del catálogo mayorista (costo): ajústales tu margen de venta.
+> ⚠️ **Importante:** revisa `legal.html` con un abogado antes de vender — sobre todo la
+> lista de productos (algunos llevan nombre de fármacos de prescripción) y el marco de
+> "solo investigación". Los **precios** en `catalog.js` ya llevan margen (x2 sobre el
+> costo de mayoreo original), pero no se revisaron producto por producto.
 
-### Qué se cargó (desde tu "Product Catalog.pdf")
+### Qué se cargó (desde el "Product Catalog" del proveedor)
 - **46 péptidos liofilizados** con **92 concentraciones** (Tirzepatide, Retatrutide,
   BPC-157, TB-500, GHK-Cu, CJC-1295, Ipamorelin, MOTS-c, NAD+, blends, etc.), repartidos
   en las 8 líneas de color.
-- **Calculadora de reconstitución** (aritmética de laboratorio).
+- **Calculadora de concentración** (mg del vial + mL de agua → mg/mL y mcg/mL). Es solo
+  aritmética — no calcula dosis, unidades de jeringa ni frecuencia de aplicación.
 - **Sección de manejo y almacenamiento** (buenas prácticas de laboratorio).
-- Aviso legal reforzado (declaración del comprador, jurisdicción, etc.).
-- **Buscar por objetivo** (pérdida de peso, recuperación, sueño, piel, rendimiento…).
+- Aviso legal reforzado (declaración del comprador, jurisdicción, privacidad LFPDPPP).
+- **Buscar por objetivo de investigación** (señalización GLP-1, reparación tisular,
+  senescencia celular, neuromodulación…).
 - **Badge de cadena de frío** ❄️ por producto, con filtro dedicado.
-- **Precios por mayoreo** automáticos (3+, 5+, 10+) en tarjetas y carrito.
+- **Precios por mayoreo** de referencia (3+, 5+, 10+) — ver aviso sobre Shopify más abajo.
 - **Modo oscuro** con botón en el encabezado (recuerda tu preferencia).
-- **Centro de certificados (COA)** — busca por producto o número de lote.
+- **Centro de certificados (COA)** — arma una solicitud por correo/WhatsApp (no inventa
+  datos de pureza/lote).
 - **Rastrear pedido** — abre el rastreo de la paquetería con tu número de guía.
 - **Marca "BioSíntesis MX"** — nombre y logo (antes "Péptidos MX", luego "Peptivia").
-- **Inicio de sesión** — ícono de perfil en el encabezado (cuenta de cliente).
-- **Verificación de edad** — checkboxes obligatorios (18+ e investigación) antes de entrar.
-- **Sección "¿Qué son los péptidos?"** — educativa, con ilustración de cadena de aminoácidos.
-- **Calculadora ampliada** — ahora con frecuencia, duración estimada del vial y una
-  **jeringa animada** que se llena según tu medida objetivo.
+- **Inicio de sesión** — ícono de perfil en el encabezado (cuenta de cliente de Shopify).
+- **Verificación de edad** — checkboxes obligatorios (18+ e investigación) antes de
+  entrar, con foco atrapado dentro del modal (no se puede tabular fuera de él).
+- **Sección "¿Qué son los péptidos?"** — educativa, con ilustración de cadena de
+  aminoácidos.
+- **FAQ, "Sobre nosotros" y sección de envíos** con paqueterías/tiempos/cadena de frío.
+- **Adaptada a celular**: menú y carrito en cajón lateral, catálogo en 2 columnas.
 - **Sin menciones de "Shopify"** en el texto visible del sitio (badges, botones, avisos).
 
-> **No se cargaron** los esteroides anabólicos ni las hormonas/inyectables en aceite del PDF
-> (testosterona, trembolona, nandrolona, estanozolol, boldenona, Dianabol, mezclas lipotrópicas,
-> etc.): son sustancias controladas formuladas para uso humano/veterinario. Consúltalo con un
-> abogado; no forman parte de una tienda "de grado investigación".
+> **No se cargaron** los esteroides anabólicos ni las hormonas/inyectables en aceite del
+> catálogo original del proveedor (testosterona, trembolona, nandrolona, estanozolol,
+> boldenona, Dianabol, mezclas lipotrópicas, etc.): son sustancias controladas formuladas
+> para uso humano/veterinario. No forman parte de una tienda "de grado investigación".
 
 ---
 
@@ -43,38 +51,49 @@ publicar gratis en Netlify, Vercel, GitHub Pages, o dentro de una página de Sho
 
 ```
 peptidos-mx/
-├── index.html          Página principal (hero, catálogo, carrito)
-├── legal.html          Aviso legal / solo investigación / privacidad / envíos
-├── css/styles.css      Diseño, paleta y animaciones
+├── index.html               Página principal (hero, catálogo, carrito, FAQ...)
+├── legal.html                Aviso legal / solo investigación / privacidad / envíos
+├── robots.txt / sitemap.xml  SEO básico
+├── css/styles.css             Diseño, paleta, modo oscuro
 ├── js/
-│   ├── config.js       ⭐ AQUÍ configuras negocio y Shopify
-│   ├── catalog.js      ⭐ AQUÍ pones tus productos, líneas, objetivos y mayoreo
-│   ├── vial.js         Genera las imágenes de vial/caja (SVG, sistema visual)
-│   ├── store.js        Motor de la tienda (catálogo, carrito, filtros, tema)
-│   ├── tools.js        Calculadora de reconstitución
-│   ├── coa.js           Centro de certificados (COA)
-│   └── tracking.js     Rastreo de pedido
-├── assets/             Logos, favicon, imagen del hero, iconos de línea (SVG)
-└── README.md           Este archivo
+│   ├── config.js              ⭐ AQUÍ configuras negocio y Shopify
+│   ├── catalog.js             ⭐ AQUÍ pones tus productos, líneas, objetivos y mayoreo
+│   ├── vial.js                 Genera el frasco SVG de respaldo (si una línea no tiene foto)
+│   ├── store.js                Motor de la tienda (catálogo, carrito, checkout, tema, a11y)
+│   ├── tools.js                 Calculadora de concentración
+│   ├── coa.js                   Centro de certificados (arma la solicitud, no inventa datos)
+│   └── tracking.js             Rastreo de pedido
+├── assets/                    Logos, favicons, imagen de vista previa (OG), fotos por línea
+├── shopify-import/
+│   └── catalogo-curado.csv    Para (re)crear el catálogo en Shopify con los SKU correctos
+└── README.md                  Este archivo
 ```
 
 ---
 
 ## 🚀 Cómo verla en tu computadora
 
-Solo abre `index.html` en tu navegador (doble clic). Arrancará en **modo demostración**:
-se ve todo y el carrito funciona, pero el botón de pago está desactivado hasta conectar Shopify.
+No hay build. Desde la carpeta del proyecto:
+
+```
+python -m http.server 8000
+```
+
+y abre `http://127.0.0.1:8000/index.html`. El catálogo se ve completo de inmediato aunque
+Shopify tarde en responder — solo el botón de pago espera esa conexión.
 
 ---
 
 ## 🛍️ Cómo conectar Shopify (para cobrar de verdad)
 
+**Ya está conectado en este proyecto** (`js/config.js` tiene `dominio` y
+`storefrontToken`). Estos pasos son para referencia o si algún día cambias de tienda:
+
 1. Crea tu tienda en **https://www.shopify.com** (el alta y el plan los haces tú).
 2. En el **Admin de Shopify**: *Configuración → Aplicaciones y canales de venta →
    Desarrollar aplicaciones → Crear una app*.
-3. Abre la pestaña **Storefront API** y activa los permisos de:
-   - leer productos (`unauthenticated_read_product_listings`)
-   - checkout (`unauthenticated_write_checkouts`, `unauthenticated_read_checkouts`)
+3. Abre la pestaña **Storefront API** y activa los permisos de lectura de productos y de
+   carrito/checkout.
 4. **Instala** la app y copia el **Storefront API access token**.
 5. Abre `js/config.js` y pega tus datos:
 
@@ -82,7 +101,6 @@ se ve todo y el carrito funciona, pero el botón de pago está desactivado hasta
    shopify: {
      dominio: "mi-tienda.myshopify.com",   // tu dominio .myshopify.com
      storefrontToken: "xxxxxxxxxxxxxxxx",  // el token de Storefront API
-     coleccion: ""                          // opcional: handle de una colección
    }
    ```
 
@@ -94,11 +112,21 @@ se ve todo y el carrito funciona, pero el botón de pago está desactivado hasta
    > inventario) y no debe vivir en un sitio estático como este. `js/config.js`
    > trae el mismo aviso, más detallado.
 
-6. Da de alta tus productos **dentro de Shopify** (con nombre, precio en MXN, fotos, inventario).
-   La tienda los mostrará automáticamente y el botón **"Pagar ahora"** llevará al checkout
-   seguro de tu pasarela (ahí se procesan tarjeta, OXXO, envío e impuestos — este sitio nunca toca datos de pago).
-
-> Cuando Shopify está conectado, el catálogo se toma de Shopify y `js/catalog.js` deja de usarse.
+6. Da de alta tus productos **dentro de Shopify** con el **SKU correcto** de cada
+   variante: `"<sku del producto>-<concentración sin espacios>"` en mayúsculas — ej.
+   `TR-5MG` para Tirzepatide 5 mg (los SKU de `catalog.js` están en cada bloque de
+   producto). Puedes usar `shopify-import/catalogo-curado.csv` como base para
+   importar/actualizar tu catálogo en Shopify con esos SKU ya listos (se importa como
+   **borrador**: revísalo y actívalo/publícalo en el Admin antes de que la Storefront
+   API lo pueda ver).
+7. El sitio **sigue mostrando siempre el catálogo curado de `js/catalog.js`** (nombre,
+   descripción, precio en MXN) — nunca lo reemplaza por el de Shopify. Solo usa Shopify
+   por detrás para: (a) encontrar el `variantId` de cada concentración por SKU, y (b)
+   crear el carrito/checkout real cuando el cliente da clic en "Pagar ahora".
+8. **Descuentos de mayoreo:** el sitio muestra precios de referencia (3+/5+/10+) pero
+   **no los aplica automáticamente en el cobro** — configura descuentos automáticos
+   equivalentes en el Admin de Shopify (*Descuentos → Crear descuento → Automático*) o
+   el cliente pagará el precio de lista completo.
 
 ---
 
@@ -114,31 +142,32 @@ sitio), no para tus clientes. Si conectas otra pasarela de pagos en el futuro, e
 
 **Inicio de sesión:** el ícono de perfil 👤 en el encabezado abre la página de cuentas de cliente
 de tu tienda (`https://tu-tienda.myshopify.com/account/login`) — registro, login y recuperación
-de contraseña los maneja tu pasarela de forma segura; este sitio nunca ve ni guarda contraseñas.
-En modo demostración (sin `dominio` configurado), el botón muestra un aviso pidiendo conectar el
-pago primero.
+de contraseña los maneja Shopify de forma segura; este sitio nunca ve ni guarda contraseñas.
 
 ---
 
-## ✏️ Cómo cambiar los productos de ejemplo (sin Shopify aún)
+## ✏️ Cómo cambiar los productos
 
 Edita `js/catalog.js`. El catálogo usa un **sistema por líneas** (categorías con color) y
 **variantes de concentración**. Así escala a 90+ productos sin rediseñar nada.
 
-**1) Las líneas** (arriba del archivo). Cada una tiene su color:
+**1) Las líneas** (arriba del archivo). Cada una tiene su color de marca y, si ese color
+no tiene suficiente contraste con texto blanco, una versión oscurecida (`fill`):
 
 ```js
 window.LINEAS = {
-  metabolicos:  { nombre:"Metabólicos",   color:"#00C389", icon:'...svg...' },
-  recuperacion: { nombre:"Recuperación",  color:"#2563EB", icon:'...svg...' },
-  longevidad:   { nombre:"Longevidad",    color:"#7C3AED", icon:'...svg...' },
-  hormonal:     { nombre:"Hormonales",    color:"#EC4899", icon:'...svg...' },
-  vitaminas:    { nombre:"Vitaminas",     color:"#F59E0B", icon:'...svg...' },
-  investigacion:{ nombre:"Investigación", color:"#14B8A6", icon:'...svg...' },
-  premium:      { nombre:"Premium",       color:"#111827", icon:'...svg...' },
-  laboratorio:  { nombre:"Suministro",    color:"#64748B", icon:'...svg...' }
+  metabolicos:  { nombre:"Metabólicos",   color:"#00C389", fill:"#047857", img:"assets/lineas/metabolicos.webp", icon:'...svg...' },
+  recuperacion: { nombre:"Recuperación",  color:"#2563EB", img:"assets/lineas/recuperacion.webp", icon:'...svg...' },
+  // ...
 };
 ```
+
+- `color` es el color de marca de la línea (se usa en bordes, iconos, textos).
+- `fill` es **opcional**: solo si `color` no llega a 4.5:1 de contraste con texto blanco
+  (chips activos, botón "Agregar", insignias). Si agregas una línea nueva con un color
+  claro/brillante, revisa el contraste antes de omitirlo.
+- `img` es la foto genérica del frasco de esa línea (fondo transparente, WebP). Si la
+  quitas, el sitio genera un frasco SVG de respaldo automáticamente (`js/vial.js`).
 
 Cada línea tiene un **icono** (trazo SVG) que aparece en las tarjetas de categoría, los
 filtros y el distintivo de cada producto, y hereda el color de la línea. Los archivos
@@ -146,13 +175,13 @@ originales están en `assets/icons/`. Para cambiar un icono, pega el trazo inter
 en el campo `icon`.
 
 **2) Cada producto** es un bloque así. Solo cambias nombre, iniciales, línea y las
-concentraciones; el vial, el color y la etiqueta se generan solos:
+concentraciones; el frasco, el color y la etiqueta se generan solos:
 
 ```js
 {
-  sku:"TIRZ",                 // código único
+  sku:"TIRZ",                 // código único — también define el SKU de Shopify (ver §Shopify)
   nombre:"Tirzepatide",
-  initials:"TR",              // iniciales grandes en la etiqueta
+  initials:"TR",              // iniciales grandes en el frasco de respaldo
   linea:"metabolicos",        // debe existir en LINEAS (define el color)
   descripcion:"Reactivo de investigación in vitro (sin uso humano).",
   variantes:[                 // una por concentración → cada una con su precio
@@ -163,11 +192,12 @@ concentraciones; el vial, el color y la etiqueta se generan solos:
 }
 ```
 
-Copia/pega el bloque para añadir productos o bórralos. En la tienda, cada producto muestra
-botones de **concentración** que cambian el precio y la imagen del vial. Si prefieres **fotos
-reales**, súbelas en Shopify (ahí se muestran tal cual en vez del vial generado).
+Copia/pega el bloque para añadir productos o bórralos. En la tienda, cada producto con
+más de una concentración muestra un selector que cambia el precio y la imagen. Si prefieres
+**fotos reales por producto** (en vez de la foto genérica por línea), agrega un campo
+`imagen:"ruta/a/tu/foto.jpg"` al bloque del producto — tiene prioridad sobre la foto de línea.
 
-**3) Objetivo y cadena de frío** — en el mismo bloque de producto:
+**3) Objetivo de investigación y cadena de frío** — en el mismo bloque de producto:
 
 ```js
 {
@@ -177,36 +207,41 @@ reales**, súbelas en Shopify (ahí se muestran tal cual en vez del vial generad
 }
 ```
 
-Los objetivos disponibles están en `window.OBJETIVOS` (arriba de `catalog.js`); agrega una
-clave nueva ahí y úsala en cualquier producto para que aparezca como filtro.
+Los objetivos disponibles están en `window.OBJETIVOS` (arriba de `catalog.js`) — las
+**etiquetas** ya están redactadas como ejes de investigación (no como beneficios
+corporales, a propósito: ver `HANDOFF.md` §4). Agrega una clave nueva ahí y úsala en
+cualquier producto para que aparezca como filtro; mantén el mismo tono al redactarla.
 
-**4) Precios por mayoreo** — un solo lugar controla los descuentos de todo el catálogo:
+**4) Precios por mayoreo** — un solo lugar controla los niveles de referencia de todo el catálogo:
 
 ```js
 window.MAYOREO = [
-  { min:3,  off:0.05, label:"3+"  },  // 3 o más unidades de la misma concentración: 5% off
+  { min:3,  off:0.05, label:"3+"  },  // 3 o más unidades de la misma concentración: 5% de referencia
   { min:5,  off:0.10, label:"5+"  },
   { min:10, off:0.15, label:"10+" }
 ];
 ```
 
-Se aplica automáticamente por línea del carrito (misma concentración) — no requiere código
-de cupón. Cambia los porcentajes o quita niveles editando este arreglo.
+Estos niveles se muestran en la tarjeta de producto como referencia, pero **no se cobran
+solos** — configura un descuento automático equivalente en el Admin de Shopify para que el
+cliente de verdad pague ese precio (ver paso 8 de la sección de Shopify arriba).
 
 ---
 
 ## 🎨 Cómo cambiar la marca, colores y datos de contacto
 
 - **Nombre, correo, WhatsApp, ciudad, moneda:** en `js/config.js`.
-- **Logo:** reemplaza `assets/logo.svg` y `assets/logo-dark.svg`.
+  > ⚠️ **Ahora mismo `whatsapp` y `email` siguen con valores de relleno**
+  > (`521000000000` / `contacto@tudominio.com`) — cámbialos por los reales antes de
+  > recibir clientes: el aviso de privacidad depende de un correo real para ejercer
+  > derechos ARCO, y el botón de WhatsApp del pie no funciona hasta entonces.
+- **Logo:** reemplaza `assets/logo.svg` y `assets/logo-dark.svg` (y, si cambias el nombre,
+  también `assets/favicon.svg`, y regenera `favicon.ico`/`apple-touch-icon.png`/
+  `assets/og-image.png` para que coincidan).
 - **Paleta del sitio:** en `css/styles.css`, arriba, variables `--navy`, `--blue`, `--turq`.
-- **Colores de las líneas:** en `js/catalog.js` (campo `color` de cada línea).
-- **Diseño del vial / caja:** en `js/vial.js` (SVG paramétrico; avanzado).
+- **Colores de las líneas:** en `js/catalog.js` (campos `color`/`fill` de cada línea).
+- **Diseño del frasco de respaldo:** en `js/vial.js` (SVG paramétrico; avanzado).
 - **Textos legales:** en `legal.html` y en `avisoInvestigacion` de `config.js`.
-
-Todo el sitio tiene **animaciones y transparencias** (glassmorphism en el encabezado,
-degradado animado en el hero, aparición al hacer scroll, brillo al pasar el mouse por los
-productos). Se atenúan solos si el visitante activa "reducir movimiento" en su sistema.
 
 **Modo oscuro:** botón 🌙 en el encabezado (junto al carrito). Respeta la preferencia del
 sistema operativo la primera vez, y recuerda la elección del visitante después. Los colores
@@ -214,30 +249,12 @@ oscuros se definen en `css/styles.css` bajo `:root[data-theme="dark"]`.
 
 ---
 
-## 💉 Calculadora + jeringa animada
+## 🧪 Centro de certificados (COA) — cómo funciona
 
-La calculadora (`#herramientas`) ahora tiene 4 campos: **cantidad del vial (mg)**, **agua
-bacteriostática (mL)**, **objetivo (mcg)** y **frecuencia (veces por semana)**. Con los cuatro
-llenos calcula además la **duración estimada del vial** (medidas totales ÷ frecuencia). Sigue
-siendo solo aritmética — no es una recomendación de dosis.
-
-Debajo aparece una **jeringa U-100 animada** (`js/tools.js`, funciones `renderSyringeSVG()` /
-`updateSyringe()`) que se llena hasta la marca correspondiente a tu objetivo en mcg, con una
-animación suave. Si el objetivo supera las 100 unidades, se muestra una advertencia (hay que
-dividirlo en más de una aplicación). La animación usa `setInterval` en vez de
-`requestAnimationFrame` a propósito: en pestañas en segundo plano los navegadores limitan
-mucho el `requestAnimationFrame`, y con eso la jeringa se quedaba congelada — verificado durante
-las pruebas de este cambio.
-
-## 🧪 Centro de certificados (COA) — ¡léelo antes de publicar!
-
-La sección "Centro de certificados" (`#coas`) **genera certificados de ejemplo automáticamente**
-(lote, pureza, fechas) a partir del nombre del producto, para que puedas ver cómo luce la función
-sin tener que cargar nada. **No son certificados reales.**
-
-Antes de operar: sustituye la función `coaFor()` en `js/coa.js` para que devuelva tus datos reales
-(puedes conectarla a una hoja de cálculo, un JSON con tus lotes, o a archivos PDF/imagen por lote),
-o al menos deja claro en el sitio que el certificado mostrado es ilustrativo hasta que lo conectes.
+La sección "Centro de certificados" (`#coas`) **ya no inventa datos**. El visitante elige
+un producto (y, si lo tiene, su número de lote) y el sitio arma un enlace de correo/WhatsApp
+prellenado con esa solicitud — tú respondes con el certificado real (PDF/imagen) por ese
+mismo canal. No hay ningún dato de pureza, lote o fecha generado automáticamente.
 
 ## 📦 Rastreo de pedido — cómo funciona realmente
 
@@ -254,29 +271,38 @@ Si activas cuentas de cliente en Shopify, el botón "Ver mis pedidos" enlaza a
 
 ---
 
-## ☁️ Cómo publicarla en internet (gratis)
+## ☁️ Cómo publicarla en internet
 
-**Opción rápida (Netlify Drop):** entra a https://app.netlify.com/drop y arrastra la carpeta
-`peptidos-mx` completa. Te da una URL al instante. Luego puedes conectar tu dominio.
+**Actual:** GitHub Pages, directo desde este repo (`DANIELPARK2510/peptivia`), sin paso de
+build — cualquier cambio subido a la rama principal se refleja solo.
 
-**GitHub Pages / Vercel:** sube la carpeta a un repositorio y actívalo; al ser archivos estáticos,
-funciona sin configuración.
+**Alternativas:** Netlify Drop (arrastrar la carpeta a https://app.netlify.com/drop) o
+Vercel — al ser archivos estáticos, funcionan sin configuración.
+
+Si configuras un **dominio propio** en Shopify (para que el checkout no muestre
+`peptivia.myshopify.com`), actualiza también `canonical`/Open Graph/`robots.txt`/
+`sitemap.xml` en `index.html`/`legal.html` a la nueva URL, y agrega una redirección desde
+la URL vieja de GitHub Pages.
 
 ---
 
 ## ⚖️ Cumplimiento (leer)
 
-Esta plantilla incluye, de forma intencional, medidas de cumplimiento porque lo pediste y porque
-es lo correcto para este giro:
+Este sitio incluye, de forma intencional, medidas de cumplimiento:
 
-- Aviso permanente **"Solo para investigación"** en la barra superior y el pie.
+- Aviso permanente **"Solo para investigación"** en el modal de entrada y el pie.
 - **Modal de verificación con dos checkboxes independientes** (mayoría de edad + uso de
-  investigación) — el botón "Confirmo y acepto" está deshabilitado hasta marcar ambos.
-- **Descripciones de reactivo** (sin dosis ni indicaciones de uso humano).
+  investigación) — el botón "Confirmo y acepto" está deshabilitado hasta marcar ambos, y
+  el foco queda atrapado dentro del modal (no se puede tabular hacia el resto del sitio).
+- **Descripciones de reactivo** (sin dosis ni indicaciones de uso humano) y una
+  calculadora que **solo hace aritmética de concentración** — sin jeringa, sin unidades de
+  aplicación, sin frecuencia (se quitó a propósito, ver `HANDOFF.md` §4).
 - Sección **"¿Qué son los péptidos?"** con contexto científico y enlaces a reconstitución,
   almacenamiento y certificados — refuerza que son reactivos de laboratorio, no medicamentos.
-- Página `legal.html` con referencia a **COFEPRIS** y a la Ley General de Salud.
+- Página `legal.html` con referencia a **COFEPRIS** y a la Ley General de Salud, sin notas
+  internas visibles al público.
 
 **No soy abogado.** Antes de operar comercialmente, valida con un profesional legal y con COFEPRIS
-la clasificación de cada producto y los requisitos aplicables en México. La responsabilidad legal
-del sitio y de las ventas es de quien lo publica.
+la clasificación de cada producto (varios llevan nombre de fármacos de prescripción) y los
+requisitos aplicables en México. La responsabilidad legal del sitio y de las ventas es de
+quien lo publica.

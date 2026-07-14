@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://danielpark2510.github.io/peptivia/sitemap.xml

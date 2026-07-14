@@ -8,8 +8,8 @@ otra computadora, o lo pasas a alguien más.
 ## 1. Qué es esto
 
 Tienda web estática (HTML/CSS/JS puro, **sin build, sin framework, sin backend propio**)
-para vender péptidos de grado investigación en México. Integra opcionalmente **Shopify
-Storefront API** para el checkout real y cuentas de cliente.
+para vender péptidos de grado investigación en México. El checkout real corre con
+**Shopify** por detrás (Storefront API, API de Cart) — ver §5.
 
 - **Repo:** https://github.com/DANIELPARK2510/peptivia *(el repo sigue llamándose
   "peptivia" — ver §6, "Cosas pendientes / raras")*
@@ -17,55 +17,104 @@ Storefront API** para el checkout real y cuentas de cliente.
 - **Carpeta local:** `C:\Users\leona\OneDrive\Documentos\peptidos-mx`
   (⚠️ es un repo git **separado** del proyecto BIONETSIM — no los confundas)
 - **Marca actual:** BioSíntesis MX *(antes "Péptidos MX", luego "Peptivia")*
+- **Tienda Shopify conectada:** `peptivia.myshopify.com` (el checkout del cliente pasa
+  por ese dominio — ver §6 sobre la marca vieja ahí visible)
 
 ## 2. Estado actual — qué funciona y qué no
 
-**Funciona hoy:**
+**Funciona hoy (verificado extremo a extremo):**
 - Catálogo completo: 46 productos, 92 concentraciones, 8 líneas de color, filtros
-  (línea / objetivo / cadena de frío), búsqueda.
-- Carrito con precios por mayoreo automáticos (3+/5+/10+).
-- Modal de verificación de edad + investigación — dos checkboxes obligatorios, **no se
-  puede cerrar** salvo con "Confirmo y acepto" (verificado: ni clic afuera ni Escape lo
-  cierran).
+  (línea / objetivo de investigación / cadena de frío), búsqueda con debounce.
+- El catálogo mostrado **siempre** es el curado de `js/catalog.js` (nombres, precios en
+  MXN, descripciones) — Shopify nunca lo reemplaza. Se pinta de inmediato al cargar la
+  página, sin esperar respuesta de Shopify.
+- **Checkout real con Shopify** (API de Cart, no el SDK viejo de Checkout que Shopify ya
+  retiró): cada concentración se vincula a su `variantId` de Shopify por SKU
+  (`"<sku>-<MG-SIN-ESPACIOS>"`, ej. `TR-5MG`) y el botón "Pagar ahora" lleva al checkout
+  real. Probado con una compra hasta la página de pago de Shopify.
+- **Disponibilidad real:** si Shopify está conectado, cada variante trae su
+  `availableForSale`; los productos agotados se marcan "Agotado" y no se pueden agregar.
+- Imágenes genéricas por línea (foto real de frasco por categoría, WebP, ~30 KB c/u) con
+  una tarjeta de color que se revela con el nombre/concentración del producto al pasar el
+  cursor (o al tocar, en móvil).
+- Carrito: agregar/quitar/cambiar cantidad, botón de eliminar por artículo. El total
+  **no aplica el descuento de mayoreo automáticamente** (ver nota abajo) y se limpia justo
+  al entregar la compra a Shopify (no al volver — este sitio no tiene forma confiable de
+  detectar un pago exitoso sin backend, ver `js/store.js` función `pagar()`).
+- Modal de verificación de edad + investigación con **focus-trap** y foco inicial en el
+  primer checkbox — no se puede cerrar salvo con "Confirmo y acepto" o "Salir".
+- Menú móvil y carrito con focus-trap, `inert` cuando están cerrados, y devuelven el foco
+  al botón que los abrió.
 - Modo oscuro (recuerda preferencia, respeta el sistema operativo la primera vez).
-- Calculadora de reconstitución con jeringa animada (mg / mL / mcg / frecuencia →
-  concentración, volumen, duración estimada del vial).
-- Centro de certificados (COA) — busca por producto o lote.
+- Calculadora de reconstitución — **solo aritmética de concentración** (mg del vial + mL
+  de agua → mg/mL y mcg/mL). Ya NO tiene campos de dosis/frecuencia ni la jeringa animada
+  (se quitaron: ver §4, eran una señal de uso humano inyectable).
+- Centro de certificados (COA) — ya **no genera datos falsos**. Arma una solicitud
+  (correo/WhatsApp) con el producto y el lote si lo indicas; el certificado real lo envía
+  el dueño por ese canal.
 - Rastreo de pedido (abre la paquetería con el número precargado).
-- Botón de inicio de sesión (abre `/account/login` de Shopify una vez conectado).
-- Datos estructurados (JSON-LD schema.org/Product) para buscadores.
+- Botón de inicio de sesión (abre `/account/login` de Shopify).
+- Datos estructurados JSON-LD (`Product` por catálogo + `Organization` estático) y
+  metaetiquetas Open Graph/Twitter Card con imagen de vista previa (`assets/og-image.png`).
+- `sitemap.xml` y `robots.txt` en la raíz.
+- Adaptado a celular: menú y carrito recortados dentro de un contenedor fijo (sin scroll
+  horizontal fantasma), catálogo en 2 columnas, tarjetas compactas.
+- Content-Security-Policy básica (vía `<meta>`) y `rel="noopener noreferrer nofollow"` en
+  enlaces externos/WhatsApp.
 
-**NO funciona todavía (bloqueante real):**
-- **El checkout está bloqueado de verdad.** `js/config.js` no tiene `dominio` ni
-  `storefrontToken` de Shopify (el usuario dijo que él configura esto — "ahorita lo
-  veo"). Además, **ningún producto de `catalog.js` tiene un `variantId`** — hay que
-  mapear cada uno de los 46 productos/92 variantes a un producto real de Shopify antes
-  de que el botón de pago funcione (`store.js` lo bloquea a propósito si falta uno).
-- El generador de COA **produce certificados de mentira** (deterministas: mismo
-  producto = mismo folio siempre) — ya trae un aviso de que son ilustrativos, pero no
-  son datos reales de laboratorio.
-- Cero analítica instalada (nada de GA4/Meta Pixel).
-- Todas las imágenes de producto son viales SVG generados — cero fotografía real.
+**⚠️ Nota importante sobre el mayoreo:** las tarjetas muestran precios de referencia por
+cantidad (3+/5+/10+), pero **Shopify no los aplica solo** — hay que configurar descuentos
+automáticos equivalentes en el Admin de Shopify (Descuentos → Automático). Mientras tanto
+el carrito cobra precio de lista completo (no el descontado) para no cobrar de más ni de
+menos de lo que el cliente ve.
+
+**Sigue sin resolverse (decisión o acción del dueño, no de código):**
+- **`js/config.js` sigue con WhatsApp y correo de relleno** (`521000000000` /
+  `contacto@tudominio.com`) — hay que poner los reales. Mientras tanto el aviso de
+  privacidad (LFPDPPP) no tiene un canal ARCO real, y el enlace de WhatsApp del pie no
+  funciona.
+- **Domicilio del responsable** en `ciudad` de `config.js` es genérico
+  ("Ciudad de México, México") — el aviso de privacidad debería tener un domicilio real.
+- **Descuentos de mayoreo** — configurarlos en el Admin de Shopify (ver nota arriba) o
+  aceptar que hoy son solo de referencia.
+- **Validar con la pasarela de pagos** que acepta la venta de péptidos de investigación
+  (Shopify Payments / Stripe / PayPal suelen restringir "research chemicals" / GLP-1) —
+  confírmalo por escrito antes de aceptar dinero real. Riesgo de que se congelen fondos.
+- **Riesgo regulatorio:** el catálogo vende péptidos con nombres de fármacos de
+  prescripción (Semaglutide, Tirzepatide, Retatrutide, etc.) al público. Se renombró la
+  taxonomía de objetivos a lenguaje de investigación (ver §4) pero la decisión de fondo
+  (vender o no estos productos, a quién) necesita asesoría legal + clasificación COFEPRIS
+  producto por producto.
+- Cero analítica instalada (nada de GA4/Meta Pixel) — decisión pendiente del dueño.
+- Fotos reales **por producto** (hoy es una foto genérica por línea/categoría) — mejora de
+  conversión, no bloqueante.
+- 7 archivos JS sin empaquetar/minificar (sí tienen `defer`) — mejora de rendimiento menor.
 
 ## 3. Mapa de archivos
 
 ```
 peptidos-mx/
-├── index.html          Página principal
-├── legal.html           Aviso legal + privacidad (LFPDPPP)
-├── css/styles.css        Todo el diseño — paleta, modo oscuro, sin build de CSS
+├── index.html               Página principal
+├── legal.html                Aviso legal + privacidad (LFPDPPP)
+├── robots.txt / sitemap.xml  SEO
+├── css/styles.css             Todo el diseño — paleta, modo oscuro, sin build de CSS
 ├── js/
-│   ├── config.js         ⭐ Nombre de marca, WhatsApp, correo, credenciales Shopify
-│   ├── catalog.js        ⭐ Los 46 productos + las 8 líneas (nombre/color/icono)
-│   ├── vial.js            Genera las imágenes de vial/caja (SVG paramétrico)
-│   ├── store.js           Motor: catálogo, carrito, filtros, tema, JSON-LD
-│   ├── tools.js            Calculadora de reconstitución + jeringa animada
-│   ├── coa.js              Centro de certificados (genera datos FALSOS/ilustrativos)
-│   └── tracking.js         Rastreo de pedido (abre paqueterías)
-├── assets/               Logos, favicon, iconos de línea (todo SVG, sin fotos)
-├── .gitignore             Higiene general (NO oculta config.js — ver §5)
-├── README.md              Documentación para configurar/publicar
-└── HANDOFF.md             Este archivo
+│   ├── config.js              ⭐ Nombre de marca, WhatsApp, correo, credenciales Shopify
+│   ├── catalog.js             ⭐ Los 46 productos + las 8 líneas (nombre/color/icono/fill)
+│   ├── vial.js                 Genera el frasco SVG genérico de respaldo (sin foto)
+│   ├── store.js                Motor: catálogo, carrito, checkout, filtros, tema, a11y
+│   ├── tools.js                 Calculadora de concentración (mg/mL, mcg/mL)
+│   ├── coa.js                   Centro de certificados (solicitud real, sin datos falsos)
+│   └── tracking.js              Rastreo de pedido (abre paqueterías)
+├── assets/
+│   ├── lineas/*.webp           Foto genérica de frasco por línea (8, ~30 KB c/u)
+│   ├── logo.svg / logo-dark.svg / favicon.svg / favicon.ico / apple-touch-icon.png
+│   └── og-image.png            Vista previa al compartir (Open Graph/Twitter)
+├── shopify-import/
+│   └── catalogo-curado.csv     Para (re)crear el catálogo en Shopify con los SKU correctos
+├── .gitignore                  Higiene general (NO oculta config.js — ver §5)
+├── README.md                    Documentación para configurar/publicar
+└── HANDOFF.md                   Este archivo
 ```
 
 ## 4. Decisiones de negocio ya tomadas (no las repitas/deshagas sin querer)
@@ -74,11 +123,13 @@ peptidos-mx/
   mezclas lipotrópicas del catálogo original del proveedor — solo se dejaron péptidos
   liofilizados de investigación. Decisión de cumplimiento, no un olvido.
 - **Los 92 precios se duplicaron (margen x2)** sobre el costo de mayoreo original. Es
-  un multiplicador parejo, no una optimización de margen por producto — vale la pena
-  revisarlo producto por producto más adelante.
+  un multiplicador parejo, no una optimización de margen por producto. **Ojo:** hay al
+  menos una incoherencia conocida sin resolver — algunos blends de la línea Premium
+  cuestan menos que uno de sus componentes vendido suelto (ej. TB-500 10 mg suelto vs.
+  el mismo TB-500 dentro de un blend) — vale la pena revisarlo producto por producto.
 - **No se menciona "Shopify" en ningún texto visible para el cliente** (botones,
   insignias, avisos) — sigue siendo Shopify por debajo, pero el dueño pidió quitar la
-  marca de la experiencia visible. Los comentarios de código y el README sí lo
+  marca de la experiencia visible. Los comentarios de código y este documento sí lo
   mencionan (son para el dueño, no para el cliente).
 - Se quitó la barra superior fija "SOLO PARA INVESTIGACIÓN" — su mensaje se movió
   **dentro** del modal de verificación de edad en vez de estar siempre visible.
@@ -86,6 +137,29 @@ peptidos-mx/
 - Se quitaron animaciones ambientales (degradado del hero, burbujas flotantes,
   aparecer al hacer scroll, zoom/brillo de imágenes al pasar el mouse) — pedido
   explícito de "página más estática". Se conservó el hover sutil (levantar tarjetas).
+- **Se quitó la jeringa U-100 animada y los campos de dosis/frecuencia** de la
+  calculadora — una auditoría de preventa identificó que planear una dosis + mostrar una
+  jeringa llenándose es una señal fuerte de uso humano inyectable, contradice el marco
+  "solo investigación" y es un disparador típico de suspensión de pasarela de pago. Si en
+  algún momento se quiere reintroducir algo similar, que sea SIN referencias a jeringa,
+  unidades de aplicación o frecuencia — solo concentración.
+- **Se desactivó el generador de certificados (COA) falsos.** Antes inventaba pureza,
+  lote y fechas de forma determinista y las mostraba con un sello "Vigente" — eso es
+  publicidad engañosa real (no solo un placeholder de diseño) y un riesgo legal/de
+  pasarela. Ahora el Centro de COA arma una solicitud por correo/WhatsApp; el dueño
+  responde con el certificado real del lote.
+- **Se renombraron los "objetivos" de búsqueda** (`window.OBJETIVOS` en `catalog.js`) de
+  lenguaje de beneficio corporal ("Pérdida de peso", "Antienvejecimiento"...) a lenguaje
+  de investigación ("Señalización GLP-1", "Senescencia celular"...) — mismo mecanismo de
+  filtro, mismas claves internas, solo cambia la etiqueta visible. Por la misma razón se
+  cambiaron los subtítulos en inglés de las líneas (`en:` en `LINEAS`) de términos tipo
+  "Weight Loss"/"Hormones" a términos de investigación.
+- **Se quitó "Envío discreto"** de toda la página (era una señal negativa para
+  pasarelas/aduana, sugiere ocultar el contenido) — ahora dice "Envío con guía".
+- **legal.html ya no tiene las notas dirigidas al dueño** que antes eran visibles para
+  cualquier cliente (confesando que el sitio era una plantilla / que los COA eran de
+  mentira). Esa clase de nota debe vivir solo en este documento o en comentarios de
+  código, nunca en una página pública.
 
 ## 5. Credenciales de Shopify — cómo funciona aquí (importante)
 
@@ -93,7 +167,8 @@ peptidos-mx/
 
 - El campo `shopify.storefrontToken` es para el **token de Storefront API** —
   Shopify lo diseñó para ser público (solo lee productos y crea carritos). Que quede
-  visible en el código fuente del sitio es **normal y seguro**.
+  visible en el código fuente del sitio es **normal y seguro**. Ya está configurado
+  (dominio `peptivia.myshopify.com` + token) y el checkout funciona.
 - **Nunca** debe ir ahí un token de **Admin API** (ese sí es secreto: puede leer/escribir
   pedidos, clientes e inventario).
 - Por eso **`js/config.js` sigue subiéndose a git a propósito** (no está en
@@ -102,51 +177,60 @@ peptidos-mx/
 - El repo es **público** (confirmado con `gh api repos/DANIELPARK2510/peptivia`).
 - **Yo (el asistente) no debo pegar tokens/credenciales en archivos directamente** —
   es una regla fija, aunque el usuario los proporcione. Si en una sesión futura te
-  pasan un token, pide que lo peguen ellos mismos y solo guía el proceso.
+  pasan un token nuevo (p. ej. al rotar credenciales), pide que lo peguen ellos mismos.
+- **Cómo se emparejan las variantes:** `js/store.js` consulta la Storefront API por SKU
+  (`"<sku>-<MGSLUG>"`) y guarda `variantId` + `disponible` en cada variante de
+  `window.CATALOGO`, en segundo plano (no bloquea el primer pintado del catálogo). Si
+  reimportas el catálogo a Shopify, usa `shopify-import/catalogo-curado.csv` — trae los
+  SKU correctos, pero se importa como **borrador**; hay que activarlo/publicarlo en el
+  Admin para que la Storefront API lo vea.
 
 ## 6. Cosas pendientes / raras que vale la pena resolver
 
-- **El repo y la URL en vivo siguen diciendo "peptivia"** aunque la marca ya es
-  "BioSíntesis MX". Si se quiere consistencia total, hay que renombrar el repositorio
-  en GitHub (Settings → repo name) y/o configurar un dominio propio (`CNAME`) — ojo,
-  esto cambia la URL pública y rompe la actual salvo que se configure una redirección.
-- El hallazgo de la **calculadora con jeringa animada** (riesgo de que una pasarela de
-  pago suspenda la cuenta por parecer producto de uso humano) **sigue sin resolverse**
-  — es una decisión del dueño (consultar abogado/soporte de Shopify), no se tocó.
-- Faltan (quick wins, horas): analítica (GA4/Meta Pixel), `sitemap.xml`/`robots.txt`,
-  etiquetas Open Graph/Twitter + imagen de vista previa, corregir el contraste del
-  texto "eyebrow" (falla WCAG AA), un "focus trap" en el modal de edad, convertir el
-  enlace de WhatsApp de solo-salida a captura de interés.
-- Faltan (trabajo mayor, semanas): empaquetar/minificar los 7 JS, cachear los SVG de
-  vial generados (hoy se recalculan en cada tecla de búsqueda/filtro), fotografía real
-  de producto, decidir qué hacer con el generador de COA falso antes de tráfico real,
-  un chequeo mínimo de CI antes de conectar pagos reales.
-- Oportunidades de crecimiento, en orden de retorno: captura de interés (WhatsApp/
-  correo) → ampliar descripciones de los 8-10 productos más buscados → sección de
-  FAQ/confianza → reseñas (esperar a que existan pedidos reales) → sitio bilingüe
-  (baja prioridad, el mercado y las paqueterías ya apuntan a México).
+- **El repo, la URL en vivo y el dominio de Shopify siguen diciendo "peptivia"** aunque
+  la marca ya es "BioSíntesis MX" — el cliente lo ve en el checkout y en `/account`. Si se
+  quiere consistencia total, hay que configurar un dominio propio como dominio principal
+  en Shopify (con su propio branding de checkout) y, aparte, renombrar el repo/GitHub
+  Pages con una redirección — ambos cambian URLs públicas, coordínalo con cuidado.
+- Faltan (quick wins, horas): analítica (GA4/Meta Pixel), fotografía real por producto
+  (hoy es una foto por línea/categoría), empaquetar/minificar los 7 JS.
+- Faltan (trabajo mayor): decidir softamente sobre los productos de mayor riesgo
+  regulatorio (GLP-1 con nombre de fármaco de prescripción), configurar descuentos de
+  mayoreo reales en Shopify, revisar precios de blends vs. componentes sueltos, conseguir
+  reseñas reales (no inventarlas).
+- Oportunidades de crecimiento: ampliar descripciones/ficha técnica de los 8-10 productos
+  más buscados → reseñas (esperar a que existan pedidos reales) → sitio bilingüe (baja
+  prioridad).
 
-Hay un análisis mucho más detallado (con severidad y arreglo sugerido por cada punto)
-en un Artifact publicado durante el proyecto — pídele al usuario el link si lo necesitas,
-no quedó guardado como archivo en este repo.
+Hay un análisis mucho más detallado de una auditoría de preventa (con severidad y arreglo
+sugerido por cada punto) en la conversación donde se hizo — pídele al usuario que lo
+recupere del historial de chat si lo necesitas; no quedó guardado como archivo aparte.
 
 ## 7. Sistema de diseño (para no romper la consistencia)
 
 - **Paleta:** navy `#143D73`, azul `#2F80ED`, turquesa `#00B8C4`. 8 colores de línea
   definidos en `catalog.js` → `window.LINEAS`.
-- **Modo oscuro:** variables CSS en `:root`, redefinidas bajo `:root[data-theme="dark"]`
-  y `@media (prefers-color-scheme:dark)`. Ojo con el patrón `--c` / `--c-ui`: `--c` es
-  el color de marca real de cada línea (úsalo en fondos sólidos con texto blanco
-  encima — siempre es seguro); `--c-ui` es la versión "segura para modo oscuro" (solo
-  difiere para la línea "premium", que es casi negro y se volvía invisible como borde/
-  ícono en modo oscuro). Úsalo en bordes/íconos que se ven directo contra el fondo de
-  la página/tarjeta.
+- **Contraste de texto blanco sobre color de línea:** el color de marca de 4 líneas
+  (metabólicos, vitaminas, investigación, hormonales) NO alcanza 4.5:1 de contraste con
+  texto blanco — por eso `LINEAS` tiene un campo opcional `fill` con una variante
+  oscurecida, y `lineaStyle()` en `store.js` emite `--c-fill` además de `--c`/`--c-ui`.
+  Úsalo (`var(--c-fill,var(--c))`) en cualquier fondo sólido nuevo que lleve texto blanco
+  encima (chips activos, botones, insignias). Si agregas una línea nueva, verifica el
+  contraste del color contra blanco antes de omitir `fill`.
+- **Modo oscuro:** variables CSS en `:root`, redefinidas bajo `:root[data-theme="dark"]`.
+  Ojo con el patrón `--c` / `--c-ui` / `--c-fill`: `--c` es el color de marca real de cada
+  línea (fondos sólidos con texto blanco si tiene buen contraste, o iconos/bordes);
+  `--c-ui` es la versión "segura para modo oscuro" (solo difiere para "premium", casi
+  negro, que se volvía invisible en modo oscuro); `--c-fill` es la versión "segura para
+  texto blanco" descrita arriba. También existe `--turq-text` (turquesa oscurecido para
+  texto/foco legible sobre fondo claro; en modo oscuro vuelve al turquesa normal).
 - **Tipografía:** pila de sistema (`Segoe UI`, `system-ui`, etc.) — no hay fuentes
   externas cargadas.
 - El logo (`assets/logo.svg` / `logo-dark.svg`) cambia automáticamente según el tema
   (`applyTheme()` en `store.js`) — si cambias el nombre de marca otra vez, hay que
-  editar el texto en AMBOS archivos SVG y probablemente ajustar el `viewBox` si el
-  nombre es más largo/corto.
+  editar el texto en AMBOS archivos SVG, en `assets/favicon.svg`, y regenerar
+  `favicon.ico`/`apple-touch-icon.png`/`og-image.png` (ver script usado para generarlos,
+  basado en Python + Pillow + numpy, dibuja el mismo trazo del logo a mano).
 
 ## 8. Cómo probarlo en local
 

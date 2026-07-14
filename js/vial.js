@@ -230,7 +230,7 @@
       '<rect x="120" y="96" width="14" height="360" fill="'+color+'"/>' +
       '<g transform="translate(150 128)"><g fill="none" stroke="'+color+'" stroke-width="2.4" stroke-linecap="round">' +
         '<path d="M0 22 C7 4 12 4 19 22"/><path d="M0 4 C7 22 12 22 19 4"/></g>' +
-        '<text x="30" y="12" font-family="Segoe UI, Arial" font-size="12" font-weight="700" fill="#143D73">PÉPTIDOS MX</text>' +
+        '<text x="30" y="12" font-family="Segoe UI, Arial" font-size="12" font-weight="700" fill="#143D73">BioSíntesis MX</text>' +
         '<text x="30" y="25" font-family="Segoe UI, Arial" font-size="7.5" fill="#6B7280" letter-spacing="2">'+cat.toUpperCase()+'</text>' +
       '</g>' +
       '<text x="150" y="228" font-family="Segoe UI, Arial" font-size="54" font-weight="800" fill="#1F2937" letter-spacing="1">'+initials+'</text>' +
