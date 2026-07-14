@@ -3,6 +3,11 @@
 Documento de traspaso. Léelo antes de tocar el proyecto si retomas esto en otra sesión,
 otra computadora, o lo pasas a alguien más.
 
+**Última actualización:** 2026-07-14. Último commit: `371a39a` ("Implementar auditoría de
+preventa: legal, checkout, SEO, a11y, rendimiento"), subido a `origin/master`. Ese commit
+implementó una auditoría de preventa completa (ver §4 y §10) — todo lo de este documento
+ya refleja ese estado, no una lista de pendientes de esa auditoría.
+
 ---
 
 ## 1. Qué es esto
@@ -31,7 +36,10 @@ para vender péptidos de grado investigación en México. El checkout real corre
 - **Checkout real con Shopify** (API de Cart, no el SDK viejo de Checkout que Shopify ya
   retiró): cada concentración se vincula a su `variantId` de Shopify por SKU
   (`"<sku>-<MG-SIN-ESPACIOS>"`, ej. `TR-5MG`) y el botón "Pagar ahora" lleva al checkout
-  real. Probado con una compra hasta la página de pago de Shopify.
+  real. **Probado de punta a punta el 2026-07-14:** agregar Tirzepatide 5 mg al carrito →
+  "Pagar ahora" → llegó a `peptivia.myshopify.com/checkouts/...` con el resumen correcto
+  (Tirzepatide 5 mg × 1 = **$982.00 MXN**, país México preseleccionado). No se completó
+  ninguna orden real, solo se verificó que el flujo llega bien hasta ahí.
 - **Disponibilidad real:** si Shopify está conectado, cada variante trae su
   `availableForSale`; los productos agotados se marcan "Agotado" y no se pueden agregar.
 - Imágenes genéricas por línea (foto real de frasco por categoría, WebP, ~30 KB c/u) con
@@ -202,9 +210,11 @@ peptidos-mx/
   más buscados → reseñas (esperar a que existan pedidos reales) → sitio bilingüe (baja
   prioridad).
 
-Hay un análisis mucho más detallado de una auditoría de preventa (con severidad y arreglo
-sugerido por cada punto) en la conversación donde se hizo — pídele al usuario que lo
-recupere del historial de chat si lo necesitas; no quedó guardado como archivo aparte.
+Hay un análisis mucho más detallado de la auditoría de preventa que originó todo esto (con
+severidad y arreglo sugerido por cada punto, incluyendo los puntos que quedaron pendientes
+de decisión del dueño) en la conversación donde se hizo — pídele al usuario que lo
+recupere del historial de chat si lo necesitas; no quedó guardado como archivo aparte. Lo
+que sí se implementó de esa auditoría ya está descrito en §4 y en el commit `371a39a`.
 
 ## 7. Sistema de diseño (para no romper la consistencia)
 
@@ -253,3 +263,41 @@ modal de edad), `pmx_theme` (modo claro/oscuro).
   pida explícitamente en esa misma conversación.
 - Identidad de git configurada localmente: `Leonardo Park` / `parkleonardo1@gmail.com`
   (la misma que el proyecto BIONETSIM).
+- Antes de comitear JS, `node --check js/archivo.js` (Node sí está instalado en esta
+  máquina) — barato y detecta errores de sintaxis sin necesitar el navegador.
+
+## 10. Bugs no obvios encontrados probando en navegador (2026-07-14)
+
+Se probó todo en navegador real (no solo lectura de código) después de la auditoría de
+preventa, y aparecieron 4 bugs que no eran evidentes leyendo el diff. Documentados aquí
+porque el mismo tipo de error puede repetirse si se toca código parecido:
+
+1. **Especificidad CSS silenciosa:** el arreglo de contraste de `.eyebrow` (`color:
+   var(--turq-text)`) nunca se aplicaba, porque la regla ya existente `.section__head
+   p{color:var(--ink-2)}` tiene más especificidad (una clase + un elemento vs. solo una
+   clase) y le ganaba — sin ningún error, sin ningún aviso, el navegador simplemente
+   usaba el color viejo. Se detectó comparando el color computado real
+   (`getComputedStyle`) contra lo esperado, no leyendo el CSS. **Lección:** cuando cambies
+   un color/estilo por accesibilidad, verifica el color *computado* en el navegador, no
+   solo que la regla exista en el archivo — puede haber otra regla más específica
+   ganando. Arreglado ampliando el selector a `.eyebrow,.section__head .eyebrow{...}`.
+2. **URL de imagen absoluta rota en JSON-LD:** al construir la URL absoluta de la imagen
+   del producto se usó `base` (que puede incluir `index.html`), dando URLs tipo
+   `.../index.html/assets/...` (rotas). Se corrigió derivando la base de
+   `location.origin + location.pathname` sin el nombre de archivo (`siteBase` en
+   `injectStructuredData()`, `store.js`).
+3. **Menú móvil de `legal.html` estaba roto** desde la sesión anterior (adaptación a
+   celular): esa página nunca recibió el contenedor `.nav-host` ni el botón `#menu-btn`
+   que sí se agregaron a `index.html`, así que en celular el `<nav>` quedaba con
+   `transform:translateX(100%)` **sin ninguna forma de abrirlo** — los enlaces de
+   navegación eran inalcanzables en móvil en esa página. Se replicó la misma estructura
+   de `index.html` (nav-host + menu-btn + nav-overlay) en `legal.html`.
+4. **Foco perdido tras cerrar el modal de edad:** se intentó mover el foco a `<main>`
+   añadiendo `tabindex="-1"` justo antes de `.focus()` y quitándolo justo después — el
+   navegador revierte el foco a `<body>` en cuanto se quita el `tabindex` del elemento
+   enfocado. Se corrigió dejando `tabindex="-1"` **fijo** en el `<main id="main">` del
+   HTML en vez de alternarlo por JS (también sirve para que el skip-link funcione bien).
+
+Ninguno de estos se habría detectado solo leyendo el código — si vuelves a tocar
+contraste, JSON-LD, el menú móvil o el manejo de foco, prueba en navegador de verdad
+(`getComputedStyle`, clicks reales, no solo inspección del código).
