@@ -3,10 +3,12 @@
 Documento de traspaso. Léelo antes de tocar el proyecto si retomas esto en otra sesión,
 otra computadora, o lo pasas a alguien más.
 
-**Última actualización:** 2026-07-14. Último commit: `371a39a` ("Implementar auditoría de
-preventa: legal, checkout, SEO, a11y, rendimiento"), subido a `origin/master`. Ese commit
-implementó una auditoría de preventa completa (ver §4 y §10) — todo lo de este documento
-ya refleja ese estado, no una lista de pendientes de esa auditoría.
+**Última actualización:** 2026-07-14. Commit de esta sesión: quitó el modo oscuro, movió
+"Legal" del menú al pie, agregó un banner de descuento de bienvenida (10%) y una ficha de
+producto por SKU (`producto.html`) con contenido científico para los 46 productos — ver
+§2, §4 y §11 (bugs no obvios de esta sesión). Sigue subido a `origin/master` desde
+`371a39a`/`fda2809` (auditoría de preventa anterior); todo lo de este documento ya refleja
+el estado más reciente, no una lista de pendientes.
 
 ---
 
@@ -53,7 +55,27 @@ para vender péptidos de grado investigación en México. El checkout real corre
   primer checkbox — no se puede cerrar salvo con "Confirmo y acepto" o "Salir".
 - Menú móvil y carrito con focus-trap, `inert` cuando están cerrados, y devuelven el foco
   al botón que los abrió.
-- Modo oscuro (recuerda preferencia, respeta el sistema operativo la primera vez).
+- **Solo tema claro** — se quitó el modo oscuro a propósito (ver §4, decisión de esta
+  sesión). `--c-ui` sigue existiendo en el CSS como alias de `--c` (ya no diverge nunca)
+  para no tocar cada regla que lo usa — ver nota en §7.
+- **Ficha de producto** (`producto.html?sku=<SKU>`) — cada tarjeta del catálogo (el nombre,
+  y en general cualquier parte de la tarjeta salvo el selector y el botón "Agregar") lleva
+  ahí. Es una plantilla única (`js/producto.js` lee `?sku=` y pinta desde
+  `window.CATALOGO`, no hay 46 archivos HTML): imagen, selector de concentración, botón
+  "Agregar al carrito" (respeta la concentración elegida) y la sección "Información
+  científica y técnica" (área de investigación, mecanismo de acción, especificaciones
+  técnicas, sinergias) — viene del campo `cientifico` de cada producto en `catalog.js`.
+  SKU inválido o ausente en la URL → mensaje "Producto no encontrado" con link al catálogo
+  (no crashea, no redirige solo).
+- **Banner de bienvenida (10% en la primera compra)** — invita a crear cuenta en la página
+  de registro de Shopify (`/account/register`, igual que "Iniciar sesión" abre
+  `/account/login`: este sitio no maneja contraseñas propias) y, si se acepta, envía el
+  código de descuento (`js/config.js` → `promoBienvenida.codigo`, hoy `BIENVENIDA10`)
+  dentro de `discountCodes` al crear el carrito de pago. **El código en sí hay que
+  crearlo en el Admin de Shopify** con "Limitar a un uso por cliente" — este sitio no
+  tiene backend propio para verificar "primera compra" por su cuenta, se apoya en esa
+  restricción de Shopify. Estado (ofrecido/aceptado/descartado) en `localStorage`
+  (`pmx_promo_v1`); si se descarta, no se vuelve a mostrar.
 - Calculadora de reconstitución — **solo aritmética de concentración** (mg del vial + mL
   de agua → mg/mL y mcg/mL). Ya NO tiene campos de dosis/frecuencia ni la jeringa animada
   (se quitaron: ver §4, eran una señal de uso humano inyectable).
@@ -103,14 +125,16 @@ menos de lo que el cliente ve.
 ```
 peptidos-mx/
 ├── index.html               Página principal
+├── producto.html             Ficha de producto — plantilla única, ?sku=XX
 ├── legal.html                Aviso legal + privacidad (LFPDPPP)
 ├── robots.txt / sitemap.xml  SEO
-├── css/styles.css             Todo el diseño — paleta, modo oscuro, sin build de CSS
+├── css/styles.css             Todo el diseño — paleta, sin build de CSS (solo tema claro)
 ├── js/
-│   ├── config.js              ⭐ Nombre de marca, WhatsApp, correo, credenciales Shopify
-│   ├── catalog.js             ⭐ Los 46 productos + las 8 líneas (nombre/color/icono/fill)
+│   ├── config.js              ⭐ Marca, WhatsApp, correo, credenciales Shopify, promoBienvenida
+│   ├── catalog.js             ⭐ Los 46 productos + las 8 líneas + ficha "cientifico" por producto
 │   ├── vial.js                 Genera el frasco SVG genérico de respaldo (sin foto)
-│   ├── store.js                Motor: catálogo, carrito, checkout, filtros, tema, a11y
+│   ├── store.js                Motor: catálogo, carrito, checkout, filtros, promo, a11y
+│   ├── producto.js              Pinta producto.html desde catalog.js (imagen, variantes, ficha)
 │   ├── tools.js                 Calculadora de concentración (mg/mL, mcg/mL)
 │   ├── coa.js                   Centro de certificados (solicitud real, sin datos falsos)
 │   └── tracking.js              Rastreo de pedido (abre paqueterías)
@@ -168,6 +192,34 @@ peptidos-mx/
   cualquier cliente (confesando que el sitio era una plantilla / que los COA eran de
   mentira). Esa clase de nota debe vivir solo en este documento o en comentarios de
   código, nunca en una página pública.
+- **Se quitó el modo oscuro por completo** (CSS, botón del encabezado, `applyTheme`/
+  `toggleTheme`/`initTheme` de `store.js`, `localStorage.pmx_theme`) — pedido explícito.
+  Si se quiere reintroducir, ver `--c-ui` en §7 antes de tocar los colores por línea.
+- **"Legal" salió del menú superior** (index.html y legal.html) — sigue en el pie de
+  página de index.html ("Aviso legal", ya existía ahí) y en el pie de legal.html
+  ("← Volver a la tienda"). No se quitó la página ni el acceso, solo el lugar.
+- **Descuento de bienvenida — arquitectura elegida a propósito:** el sitio NO construyó
+  un login/registro propio (habría significado manejar contraseñas de clientes en este
+  código, revirtiendo la decisión de §7.1 de legal.html). En su lugar: banner → botón que
+  abre `/account/register` de Shopify → el sitio envía un código de descuento fijo
+  (`BIENVENIDA10`) al carrito. La verificación real de "un uso por cliente" la hace
+  Shopify (hay que configurar esa restricción en el Admin, ver §6) — este sitio no puede
+  verificar "primera compra" por su cuenta al no tener backend propio.
+- **Ficha de producto — plantilla única, no 46 páginas estáticas:** consistente con la
+  arquitectura "sin build" del sitio (el catálogo ya vive todo en `catalog.js`).
+  `producto.html?sku=XX` + `producto.js` leen el mismo `window.CATALOGO` que pinta las
+  tarjetas — un solo lugar para editar cada producto.
+- **Contenido científico (`cientifico` en catalog.js) — reglas de redacción, no las
+  rompas al editar productos:** (1) nunca mencionar dosis, frecuencia o vía de
+  administración humana/animal; (2) nunca afirmar un % de pureza o dato de certificado
+  como si fuera de un lote específico — el certificado real se pide aparte, en el Centro
+  de COA (mismo motivo por el que se quitaron los COA falsos, ver arriba); (3) los
+  productos cuyo nombre coincide con un fármaco de prescripción (Semaglutide,
+  Tirzepatide, Retatrutide, Cagrilintide, Mazdutide, Survodutide, Tesamorelin,
+  Bremelanotida/PT-141) deben aclarar que el producto es un material de referencia de
+  laboratorio, distinto del medicamento aprobado; (4) todo en lenguaje "se ha reportado/
+  en modelos in vitro", nunca como beneficio garantizado en personas; (5) las sinergias
+  solo pueden mencionar productos/blends que existan de verdad en el catálogo.
 
 ## 5. Credenciales de Shopify — cómo funciona aquí (importante)
 
@@ -227,13 +279,17 @@ que sí se implementó de esa auditoría ya está descrito en §4 y en el commit
   Úsalo (`var(--c-fill,var(--c))`) en cualquier fondo sólido nuevo que lleve texto blanco
   encima (chips activos, botones, insignias). Si agregas una línea nueva, verifica el
   contraste del color contra blanco antes de omitir `fill`.
-- **Modo oscuro:** variables CSS en `:root`, redefinidas bajo `:root[data-theme="dark"]`.
-  Ojo con el patrón `--c` / `--c-ui` / `--c-fill`: `--c` es el color de marca real de cada
+- **Ya no hay modo oscuro** (se quitó en esta sesión — ver §4). El patrón `--c` / `--c-ui`
+  / `--c-fill` sigue en el código tal cual estaba: `--c` es el color de marca real de cada
   línea (fondos sólidos con texto blanco si tiene buen contraste, o iconos/bordes);
-  `--c-ui` es la versión "segura para modo oscuro" (solo difiere para "premium", casi
-  negro, que se volvía invisible en modo oscuro); `--c-fill` es la versión "segura para
-  texto blanco" descrita arriba. También existe `--turq-text` (turquesa oscurecido para
-  texto/foco legible sobre fondo claro; en modo oscuro vuelve al turquesa normal).
+  `--c-fill` es la versión "segura para texto blanco" descrita arriba. `--c-ui` **existía
+  solo para el modo oscuro** (la línea "premium", casi negro, se volvía invisible ahí y
+  pasaba a blanco) — ahora `lineaStyle()` en `store.js` lo fija siempre igual a `--c`, así
+  que es un alias inerte. Se dejó así (en vez de borrarlo de todas las reglas CSS que lo
+  usan, `var(--c-ui,var(--c))`) para no tocar decenas de líneas de CSS sin necesidad; si
+  algún día limpias el CSS a fondo, es seguro reemplazar `var(--c-ui,var(--c))` por
+  `var(--c)` en todo el archivo. `--turq-text` (turquesa oscurecido para texto/foco
+  legible sobre fondo claro) se queda igual — ya no tiene variante de modo oscuro.
 - **Tipografía:** pila de sistema (`Segoe UI`, `system-ui`, etc.) — no hay fuentes
   externas cargadas.
 - El logo (`assets/logo.svg` / `logo-dark.svg`) cambia automáticamente según el tema
@@ -251,10 +307,13 @@ python -m http.server 8000
 ```
 
 y abre `http://127.0.0.1:8000/index.html`. Para limpiar el estado (carrito, modal de
-edad, tema) durante pruebas: `localStorage.clear()` en la consola del navegador.
+edad, banner de bienvenida) durante pruebas: `localStorage.clear()` en la consola del
+navegador. Para probar la ficha de producto: `http://127.0.0.1:8000/producto.html?sku=BPC`
+(cualquier SKU de `catalog.js`).
 
 Claves de `localStorage` usadas: `pmx_cart_v2` (carrito), `pmx_ack_v1` (aceptación del
-modal de edad), `pmx_theme` (modo claro/oscuro).
+modal de edad), `pmx_promo_v1` (estado del banner de bienvenida: ofrecido/aceptado/
+descartado).
 
 ## 9. Git
 
@@ -297,6 +356,40 @@ porque el mismo tipo de error puede repetirse si se toca código parecido:
    navegador revierte el foco a `<body>` en cuanto se quita el `tabindex` del elemento
    enfocado. Se corrigió dejando `tabindex="-1"` **fijo** en el `<main id="main">` del
    HTML en vez de alternarlo por JS (también sirve para que el skip-link funcione bien).
+
+## 11. Bugs no obvios de esta sesión (2026-07-14) — modo oscuro, descuento y ficha de producto
+
+Al llegar a esta sesión ya existía en el árbol de trabajo (sin comitear) un avance parcial
+de exactamente este mismo plan, hecho por un proceso en segundo plano dentro de la misma
+sesión — no algo que yo hubiera pedido de forma consciente en la conversación visible.
+Antes de seguir se revisó `git diff` y el contenido con cuidado (no se asumió que
+funcionara solo porque ya estaba escrito), y sí apareció un bug real:
+
+1. **Banner de bienvenida "escrito pero nunca conectado":** `js/store.js` y
+   `js/config.js` ya tenían `cargarPromo()`, `renderPromoBanner()`, `promoAplicable()` y
+   el objeto `promoBienvenida` completos — pero `init()` nunca llamaba a `cargarPromo()`
+   ni a `renderPromoBanner()`, y no existía el contenedor `#promo-banner` en `index.html`
+   ni su CSS. El banner **nunca se habría mostrado** en producción a pesar de que el
+   código "parecía" completo. Se detectó leyendo el flujo completo de `init()`, no solo
+   las funciones sueltas. **Lección:** cuando encuentres código ya escrito para una
+   funcionalidad, verifica que esté *enganchado* (llamado desde `init()`, con su elemento
+   HTML y su CSS) antes de asumir que funciona — "existe la función" no es lo mismo que
+   "se ejecuta".
+2. **Contenido científico sin revisión anti-fabricación en 4 de 8 líneas:** el mismo
+   proceso en segundo plano había redactado la ficha `cientifico` de los 46 productos en
+   dos pasadas (redacción + revisión anti-publicidad-engañosa), pero la pasada de
+   revisión falló a la mitad (límite de sesión) en metabólicos, hormonales, investigación
+   y premium — quedaron con el borrador sin auditar. Se completó manualmente esa
+   revisión contra las mismas reglas que ya se habían aplicado a las otras 4 líneas
+   (quitar % de pureza "certificados" inventados, aclarar que los productos con nombre de
+   fármaco de prescripción son material de referencia distinto del medicamento aprobado —
+   ver regla 3 en §4). Verificado con `grep` que no quedara ningún "98%"/"verificado por
+   HPLC" tipo COA en `catalog.js` antes de darlo por bueno.
+
+Ninguno de los dos se habría detectado sin ejecutar el sitio en navegador (el primero) o
+sin releer el contenido campo por campo contra las reglas de cumplimiento (el segundo) —
+si en el futuro aparece código o contenido ya generado que "se ve completo", trátalo como
+un borrador a verificar, no como trabajo terminado.
 
 Ninguno de estos se habría detectado solo leyendo el código — si vuelves a tocar
 contraste, JSON-LD, el menú móvil o el manejo de foco, prueba en navegador de verdad

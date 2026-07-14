@@ -26,7 +26,12 @@ también funcionaría igual en Netlify, Vercel, o dentro de una página de Shopi
   senescencia celular, neuromodulación…).
 - **Badge de cadena de frío** ❄️ por producto, con filtro dedicado.
 - **Precios por mayoreo** de referencia (3+, 5+, 10+) — ver aviso sobre Shopify más abajo.
-- **Modo oscuro** con botón en el encabezado (recuerda tu preferencia).
+- **Ficha de producto** (`producto.html?sku=XX`) — cada tarjeta del catálogo enlaza a una
+  página dedicada con imagen, selector de concentración, botón "Agregar al carrito" y la
+  sección "Información científica y técnica" (área de investigación, mecanismo de acción,
+  especificaciones técnicas y sinergias) — ver más abajo.
+- **Banner de bienvenida (10% de descuento)** — invita a crear una cuenta y aplica un
+  código de descuento al carrito automáticamente — ver más abajo.
 - **Centro de certificados (COA)** — arma una solicitud por correo/WhatsApp (no inventa
   datos de pureza/lote).
 - **Rastrear pedido** — abre el rastreo de la paquetería con tu número de guía.
@@ -39,6 +44,9 @@ también funcionaría igual en Netlify, Vercel, o dentro de una página de Shopi
 - **FAQ, "Sobre nosotros" y sección de envíos** con paqueterías/tiempos/cadena de frío.
 - **Adaptada a celular**: menú y carrito en cajón lateral, catálogo en 2 columnas.
 - **Sin menciones de "Shopify"** en el texto visible del sitio (badges, botones, avisos).
+- **Solo tema claro** (se quitó el modo oscuro — ver §Cumplimiento/decisiones más abajo).
+- **"Legal" vive solo en el pie de página** (ya no está en el menú superior, para no
+  competir con los enlaces de compra — sigue accesible desde cualquier página).
 
 > **No se cargaron** los esteroides anabólicos ni las hormonas/inyectables en aceite del
 > catálogo original del proveedor (testosterona, trembolona, nandrolona, estanozolol,
@@ -52,14 +60,16 @@ también funcionaría igual en Netlify, Vercel, o dentro de una página de Shopi
 ```
 peptidos-mx/
 ├── index.html               Página principal (hero, catálogo, carrito, FAQ...)
+├── producto.html             Ficha de producto (plantilla única, ?sku=XX)
 ├── legal.html                Aviso legal / solo investigación / privacidad / envíos
 ├── robots.txt / sitemap.xml  SEO básico
-├── css/styles.css             Diseño, paleta, modo oscuro
+├── css/styles.css             Diseño, paleta (solo tema claro)
 ├── js/
-│   ├── config.js              ⭐ AQUÍ configuras negocio y Shopify
-│   ├── catalog.js             ⭐ AQUÍ pones tus productos, líneas, objetivos y mayoreo
+│   ├── config.js              ⭐ AQUÍ configuras negocio, Shopify y el descuento de bienvenida
+│   ├── catalog.js             ⭐ AQUÍ pones tus productos, líneas, objetivos, mayoreo y ficha científica
 │   ├── vial.js                 Genera el frasco SVG de respaldo (si una línea no tiene foto)
-│   ├── store.js                Motor de la tienda (catálogo, carrito, checkout, tema, a11y)
+│   ├── store.js                Motor de la tienda (catálogo, carrito, checkout, promo, a11y)
+│   ├── producto.js              Pinta producto.html a partir de catalog.js
 │   ├── tools.js                 Calculadora de concentración
 │   ├── coa.js                   Centro de certificados (arma la solicitud, no inventa datos)
 │   └── tracking.js             Rastreo de pedido
@@ -243,9 +253,65 @@ cliente de verdad pague ese precio (ver paso 8 de la sección de Shopify arriba)
 - **Diseño del frasco de respaldo:** en `js/vial.js` (SVG paramétrico; avanzado).
 - **Textos legales:** en `legal.html` y en `avisoInvestigacion` de `config.js`.
 
-**Modo oscuro:** botón 🌙 en el encabezado (junto al carrito). Respeta la preferencia del
-sistema operativo la primera vez, y recuerda la elección del visitante después. Los colores
-oscuros se definen en `css/styles.css` bajo `:root[data-theme="dark"]`.
+---
+
+## 🔗 Ficha de producto (`producto.html`) — cómo funciona
+
+Cada tarjeta del catálogo enlaza a `producto.html?sku=<SKU>` (clic en el nombre, o en
+cualquier parte de la tarjeta salvo el selector de concentración y el botón "Agregar").
+Es **una sola plantilla** para los 46 productos — no hay 46 archivos HTML: `js/producto.js`
+lee el `sku` de la URL, busca el producto en `window.CATALOGO` y pinta:
+
+- La misma imagen/color de línea que la tarjeta del catálogo.
+- Un selector de concentración (si el producto tiene más de una) que actualiza precio,
+  mayoreo y disponibilidad al cambiar.
+- El botón **"Agregar al carrito"**, que respeta la concentración elegida (usa
+  `window.PMX.agregarPorIndice`, el mismo mecanismo que las tarjetas del catálogo).
+- La sección **"Información científica y técnica"**: descripción, área de investigación,
+  mecanismo de acción, especificaciones técnicas y sinergias — todo viene del campo
+  `cientifico` de cada producto en `js/catalog.js`.
+
+**Para agregar/editar la ficha científica de un producto**, edita su bloque en
+`js/catalog.js` y agrega/ajusta:
+
+```js
+cientifico:{
+  area:"...",              // 1 frase: eje de investigación
+  mecanismo:"...",         // párrafo, lenguaje in vitro/preclínico ("se ha reportado...")
+  especificaciones:[ "...", "..." ],   // presentación, pureza, solubilidad, almacenamiento
+  sinergias:[ "...", "..." ]           // solo productos/blends que existan en el catálogo
+}
+```
+
+> ⚠️ **No inventes datos de pureza/lote certificados** (ese es justo el problema que tuvo
+> el generador de COA falsos que se quitó — ver `HANDOFF.md` §4): usa lenguaje genérico
+> ("grado de pureza analítico habitual...") y remite al Centro de COA para el certificado
+> real. Tampoco escribas dosis, frecuencia ni vía de administración — el sitio es
+> exclusivamente de investigación in vitro.
+
+## 🎁 Descuento de bienvenida (10% en la primera compra) — cómo funciona
+
+El banner que aparece arriba del sitio invita a **crear una cuenta** (página de registro
+de Shopify — este sitio no maneja contraseñas, igual que "Iniciar sesión") y, si el
+visitante acepta, el sitio recuerda esa elección y **envía el código de descuento dentro
+del carrito de pago** automáticamente (`discountCodes` en la mutación `cartCreate` de la
+Storefront API, ver `pagar()` en `js/store.js`).
+
+Se configura en `js/config.js` → `promoBienvenida`:
+
+```js
+promoBienvenida: {
+  activa: true,
+  codigo: "BIENVENIDA10",   // debe existir en tu Admin de Shopify (ver abajo)
+  porcentaje: 10
+}
+```
+
+> ⚠️ **El código en sí hay que crearlo tú en el Admin de Shopify** (*Descuentos → Crear
+> descuento → Código de descuento*), con **"Limitar a un uso por cliente"** activado —
+> ese ajuste es lo que de verdad garantiza que solo aplique una vez; este sitio no tiene
+> backend propio para verificar "primera compra" por su cuenta. Si el código no existe o
+> ya se usó, Shopify simplemente no lo aplica al pagar (no rompe el checkout).
 
 ---
 

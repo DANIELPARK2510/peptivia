@@ -65,5 +65,26 @@ window.CONFIG = {
     "Todos los productos se comercializan EXCLUSIVAMENTE con fines de investigación " +
     "científica y de laboratorio. NO son medicamentos, NO están aprobados por COFEPRIS " +
     "para uso en humanos o animales, y NO son aptos para consumo humano, diagnóstico ni " +
-    "tratamiento. La venta se realiza únicamente a mayores de edad e instituciones de investigación."
+    "tratamiento. La venta se realiza únicamente a mayores de edad e instituciones de investigación.",
+
+  /* ==========================================================================
+     PROMOCIÓN DE BIENVENIDA (10% en la primera compra al registrarse)
+     --------------------------------------------------------------------------
+     El banner invita a crear una cuenta en la página de registro de Shopify
+     (no hay formulario propio: este sitio no maneja contraseñas, ver §7.1 de
+     legal.html) y, si el visitante acepta, el sitio envía "codigo" dentro de
+     `discountCodes` al crear el carrito de pago (ver pagar() en store.js).
+
+     ⚠️ El código en sí NO se crea desde aquí: tienes que crearlo tú en el
+     Admin de Shopify (Descuentos → Crear descuento → Código de descuento),
+     con "Limitar a un uso por cliente" activado — así Shopify es quien
+     garantiza que de verdad solo aplique una vez por cliente. Este sitio no
+     tiene backend propio para verificar "primera compra" por su cuenta; solo
+     ofrece aplicar el código automáticamente cuando el visitante acepta el
+     banner, y Shopify es quien de verdad hace cumplir el límite de uso. */
+  promoBienvenida: {
+    activa: true,
+    codigo: "BIENVENIDA10",
+    porcentaje: 10
+  }
 };
