@@ -1,93 +1,93 @@
 ﻿Handle,Title,Body (HTML),Vendor,Type,Tags,Published,Option1 Name,Option1 Value,Variant SKU,Variant Grams,Variant Inventory Tracker,Variant Inventory Qty,Variant Inventory Policy,Variant Fulfillment Service,Variant Price,Variant Compare At Price,Variant Requires Shipping,Variant Taxable,Variant Barcode,Image Src,Image Position,Image Alt Text,Gift Card,SEO Title,SEO Description,Variant Weight Unit,Status
-tirzepatide,Tirzepatide,<p>Péptido dual GIP/GLP-1. Material de referencia para investigación metabólica in vitro.</p>,BioSíntesis MX,metabolicos,"Metabólicos, Pérdida de peso, Energía celular, Cadena de frío",FALSE,Concentración,5 mg,TR-5MG,,,,continue,manual,982,,TRUE,TRUE,,,,,FALSE,,,g,draft
-tirzepatide,,,,,,,Concentración,10 mg,TR-10MG,,,,continue,manual,1472,,TRUE,TRUE,,,,,,,,g,
-tirzepatide,,,,,,,Concentración,15 mg,TR-15MG,,,,continue,manual,1928,,TRUE,TRUE,,,,,,,,g,
-tirzepatide,,,,,,,Concentración,20 mg,TR-20MG,,,,continue,manual,2208,,TRUE,TRUE,,,,,,,,g,
-tirzepatide,,,,,,,Concentración,30 mg,TR-30MG,,,,continue,manual,2734,,TRUE,TRUE,,,,,,,,g,
-tirzepatide,,,,,,,Concentración,40 mg,TR-40MG,,,,continue,manual,3714,,TRUE,TRUE,,,,,,,,g,
-tirzepatide,,,,,,,Concentración,50 mg,TR-50MG,,,,continue,manual,4134,,TRUE,TRUE,,,,,,,,g,
-tirzepatide,,,,,,,Concentración,60 mg,TR-60MG,,,,continue,manual,4976,,TRUE,TRUE,,,,,,,,g,
-tirzepatide,,,,,,,Concentración,100 mg,TR-100MG,,,,continue,manual,7078,,TRUE,TRUE,,,,,,,,g,
-retatrutide,Retatrutide,<p>Agonista triple (GIP/GLP-1/GCG). Reactivo de investigación in vitro.</p>,BioSíntesis MX,metabolicos,"Metabólicos, Pérdida de peso, Cadena de frío",FALSE,Concentración,5 mg,RT-5MG,,,,continue,manual,1332,,TRUE,TRUE,,,,,FALSE,,,g,draft
-retatrutide,,,,,,,Concentración,10 mg,RT-10MG,,,,continue,manual,1962,,TRUE,TRUE,,,,,,,,g,
-retatrutide,,,,,,,Concentración,15 mg,RT-15MG,,,,continue,manual,3118,,TRUE,TRUE,,,,,,,,g,
-retatrutide,,,,,,,Concentración,20 mg,RT-20MG,,,,continue,manual,3468,,TRUE,TRUE,,,,,,,,g,
-retatrutide,,,,,,,Concentración,30 mg,RT-30MG,,,,continue,manual,4730,,TRUE,TRUE,,,,,,,,g,
-retatrutide,,,,,,,Concentración,40 mg,RT-40MG,,,,continue,manual,5816,,TRUE,TRUE,,,,,,,,g,
-retatrutide,,,,,,,Concentración,50 mg,RT-50MG,,,,continue,manual,6938,,TRUE,TRUE,,,,,,,,g,
-retatrutide,,,,,,,Concentración,60 mg,RT-60MG,,,,continue,manual,7464,,TRUE,TRUE,,,,,,,,g,
-retatrutide,,,,,,,Concentración,100 mg,RT-100MG,,,,continue,manual,9180,,TRUE,TRUE,,,,,,,,g,
-semaglutide,Semaglutide,<p>Análogo peptídico de GLP-1. Material de referencia analítica para estudios in vitro.</p>,BioSíntesis MX,metabolicos,"Metabólicos, Pérdida de peso, Cadena de frío",FALSE,Concentración,20 mg,SM-20MG,,,,continue,manual,2768,,TRUE,TRUE,,,,,FALSE,,,g,draft
-cagrilintide,Cagrilintide,<p>Análogo de amilina para investigación metabólica in vitro.</p>,BioSíntesis MX,metabolicos,"Metabólicos, Pérdida de peso, Cadena de frío",FALSE,Concentración,5 mg,CGL-5MG,,,,continue,manual,2664,,TRUE,TRUE,,,,,FALSE,,,g,draft
-cagrilintide,,,,,,,Concentración,10 mg,CGL-10MG,,,,continue,manual,4730,,TRUE,TRUE,,,,,,,,g,
-mazdutide,Mazdutide,<p>Agonista dual GLP-1/GCG de investigación in vitro. Estándar de laboratorio.</p>,BioSíntesis MX,metabolicos,"Metabólicos, Pérdida de peso, Cadena de frío",FALSE,Concentración,10 mg,MDT-10MG,,,,continue,manual,4836,,TRUE,TRUE,,,,,FALSE,,,g,draft
-survodutide,Survodutide,<p>Agonista dual GLP-1/GCG de investigación in vitro. Material de referencia.</p>,BioSíntesis MX,metabolicos,"Metabólicos, Pérdida de peso, Cadena de frío",FALSE,Concentración,10 mg,SUR-10MG,,,,continue,manual,6588,,TRUE,TRUE,,,,,FALSE,,,g,draft
-aod-9604,AOD-9604,<p>Fragmento peptídico de investigación metabólica in vitro. Reactivo de laboratorio.</p>,BioSíntesis MX,metabolicos,"Metabólicos, Pérdida de peso, Cadena de frío",FALSE,Concentración,5 mg,AOD-5MG,,,,continue,manual,2628,,TRUE,TRUE,,,,,FALSE,,,g,draft
-aod-9604,,,,,,,Concentración,10 mg,AOD-10MG,,,,continue,manual,4660,,TRUE,TRUE,,,,,,,,g,
-aicar,AICAR,<p>Activador de AMPK para investigación metabólica in vitro. Reactivo de laboratorio.</p>,BioSíntesis MX,metabolicos,"Metabólicos, Energía celular, Rendimiento físico, Cadena de frío",FALSE,Concentración,50 mg,AICAR-50MG,,,,continue,manual,982,,TRUE,TRUE,,,,,FALSE,,,g,draft
-adipotide,Adipotide,<p>Péptido de investigación (FTPP) para estudios in vitro. Uso de laboratorio.</p>,BioSíntesis MX,metabolicos,"Metabólicos, Pérdida de peso, Cadena de frío",FALSE,Concentración,5 mg,ADP-5MG,,,,continue,manual,4486,,TRUE,TRUE,,,,,FALSE,,,g,draft
-5-amino-1mq,5-Amino-1MQ,<p>Inhibidor de NNMT de investigación metabólica in vitro. Reactivo de laboratorio.</p>,BioSíntesis MX,metabolicos,"Metabólicos, Pérdida de peso, Energía celular, Cadena de frío",FALSE,Concentración,5 mg,5AM-5MG,,,,continue,manual,2382,,TRUE,TRUE,,,,,FALSE,,,g,draft
-5-amino-1mq,,,,,,,Concentración,10 mg,5AM-10MG,,,,continue,manual,3084,,TRUE,TRUE,,,,,,,,g,
-mots-c,MOTS-c,<p>Péptido mitocondrial de investigación metabólica. Estándar analítico in vitro.</p>,BioSíntesis MX,metabolicos,"Metabólicos, Energía celular, Rendimiento físico, Cadena de frío",FALSE,Concentración,10 mg,MOTS-10MG,,,,continue,manual,3084,,TRUE,TRUE,,,,,FALSE,,,g,draft
-mots-c,,,,,,,Concentración,20 mg,MOTS-20MG,,,,continue,manual,4344,,TRUE,TRUE,,,,,,,,g,
-mots-c,,,,,,,Concentración,40 mg,MOTS-40MG,,,,continue,manual,6622,,TRUE,TRUE,,,,,,,,g,
-bpc-157,BPC-157,<p>Pentadecapéptido estable. Referencia para estudios in vitro de migración celular.</p>,BioSíntesis MX,recuperacion,"Recuperación, Recuperación muscular, Cadena de frío",FALSE,Concentración,2 mg,BPC-2MG,,,,continue,manual,982,,TRUE,TRUE,,,,,FALSE,,,g,draft
-bpc-157,,,,,,,Concentración,5 mg,BPC-5MG,,,,continue,manual,1262,,TRUE,TRUE,,,,,,,,g,
-bpc-157,,,,,,,Concentración,10 mg,BPC-10MG,,,,continue,manual,1822,,TRUE,TRUE,,,,,,,,g,
-tb-500-timosina-b4-acetato,TB-500 (Timosina β4 acetato),<p>Fragmento de timosina beta-4. Estándar para investigación de motilidad celular in vitro.</p>,BioSíntesis MX,recuperacion,"Recuperación, Recuperación muscular, Cadena de frío",FALSE,Concentración,5 mg,TB500-5MG,,,,continue,manual,4064,,TRUE,TRUE,,,,,FALSE,,,g,draft
-tb-500-timosina-b4-acetato,,,,,,,Concentración,10 mg,TB500-10MG,,,,continue,manual,8130,,TRUE,TRUE,,,,,,,,g,
-kpv,KPV,<p>Tripéptido de investigación in vitro. Reactivo de laboratorio.</p>,BioSíntesis MX,recuperacion,"Recuperación, Recuperación muscular, Sistema inmune, Cadena de frío",FALSE,Concentración,10 mg,KPV-10MG,,,,continue,manual,1682,,TRUE,TRUE,,,,,FALSE,,,g,draft
-ara-290-cibinetida,ARA-290 (Cibinetida),<p>Péptido de investigación in vitro. Material de referencia analítica.</p>,BioSíntesis MX,recuperacion,"Recuperación, Recuperación muscular, Cadena de frío",FALSE,Concentración,10 mg,ARA-10MG,,,,continue,manual,3434,,TRUE,TRUE,,,,,FALSE,,,g,draft
-ghk-cu,GHK-Cu,<p>Tripéptido-cobre. Reactivo para estudios de matriz extracelular in vitro.</p>,BioSíntesis MX,recuperacion,"Recuperación, Recuperación muscular, Piel y colágeno, Cadena de frío",FALSE,Concentración,50 mg,GHKCU-50MG,,,,continue,manual,876,,TRUE,TRUE,,,,,FALSE,,,g,draft
-ghk-cu,,,,,,,Concentración,100 mg,GHKCU-100MG,,,,continue,manual,1262,,TRUE,TRUE,,,,,,,,g,
-ahk-cu,AHK-Cu,<p>Tripéptido-cobre de investigación in vitro. Reactivo de laboratorio.</p>,BioSíntesis MX,recuperacion,"Recuperación, Recuperación muscular, Piel y colágeno, Cadena de frío",FALSE,Concentración,20 mg,AHKCU-20MG,,,,continue,manual,1332,,TRUE,TRUE,,,,,FALSE,,,g,draft
-ahk-cu,,,,,,,Concentración,50 mg,AHKCU-50MG,,,,continue,manual,1928,,TRUE,TRUE,,,,,,,,g,
-epitalon,Epitalon,<p>Tetrapéptido para estudios in vitro de senescencia celular y telómeros.</p>,BioSíntesis MX,longevidad,"Longevidad, Antienvejecimiento, Sueño y relajación, Cadena de frío",FALSE,Concentración,10 mg,EPI-10MG,,,,continue,manual,1858,,TRUE,TRUE,,,,,FALSE,,,g,draft
-epitalon,,,,,,,Concentración,50 mg,EPI-50MG,,,,continue,manual,3714,,TRUE,TRUE,,,,,,,,g,
-nad,NAD+,<p>Dinucleótido de referencia para investigación de metabolismo celular in vitro.</p>,BioSíntesis MX,longevidad,"Longevidad, Antienvejecimiento, Energía celular, Cadena de frío",FALSE,Concentración,100 mg,NAD-100MG,,,,continue,manual,1332,,TRUE,TRUE,,,,,FALSE,,,g,draft
-nad,,,,,,,Concentración,500 mg,NAD-500MG,,,,continue,manual,1716,,TRUE,TRUE,,,,,,,,g,
-nad,,,,,,,Concentración,1000 mg,NAD-1000MG,,,,continue,manual,3468,,TRUE,TRUE,,,,,,,,g,
-ss-31-elamipretida,SS-31 (Elamipretida),<p>Péptido dirigido a mitocondria para investigación in vitro. Material de referencia.</p>,BioSíntesis MX,longevidad,"Longevidad, Antienvejecimiento, Energía celular, Cadena de frío",FALSE,Concentración,10 mg,SS31-10MG,,,,continue,manual,2664,,TRUE,TRUE,,,,,FALSE,,,g,draft
-ss-31-elamipretida,,,,,,,Concentración,50 mg,SS31-50MG,,,,continue,manual,8970,,TRUE,TRUE,,,,,,,,g,
-thymalin,Thymalin,<p>Péptido tímico de investigación in vitro. Reactivo de laboratorio.</p>,BioSíntesis MX,longevidad,"Longevidad, Antienvejecimiento, Sistema inmune, Cadena de frío",FALSE,Concentración,10 mg,THY-10MG,,,,continue,manual,2102,,TRUE,TRUE,,,,,FALSE,,,g,draft
-timosina-alfa-1,Timosina alfa-1,<p>Péptido tímico de investigación inmunológica in vitro. Material de referencia.</p>,BioSíntesis MX,longevidad,"Longevidad, Sistema inmune, Antienvejecimiento, Cadena de frío",FALSE,Concentración,5 mg,TA1-5MG,,,,continue,manual,3084,,TRUE,TRUE,,,,,FALSE,,,g,draft
-timosina-alfa-1,,,,,,,Concentración,10 mg,TA1-10MG,,,,continue,manual,4274,,TRUE,TRUE,,,,,,,,g,
-cjc-1295-sin-dac,CJC-1295 sin DAC,<p>Análogo de GHRH para investigación endocrina in vitro. Material de referencia.</p>,BioSíntesis MX,hormonal,"Hormonales, Balance hormonal, Rendimiento físico, Cadena de frío",FALSE,Concentración,5 mg,CJC-5MG,,,,continue,manual,2382,,TRUE,TRUE,,,,,FALSE,,,g,draft
-cjc-1295-sin-dac,,,,,,,Concentración,10 mg,CJC-10MG,,,,continue,manual,3434,,TRUE,TRUE,,,,,,,,g,
-cjc-1295-con-dac,CJC-1295 con DAC,<p>Análogo de GHRH (con DAC) para investigación endocrina in vitro.</p>,BioSíntesis MX,hormonal,"Hormonales, Balance hormonal, Rendimiento físico, Cadena de frío",FALSE,Concentración,5 mg,CJCD-5MG,,,,continue,manual,2382,,TRUE,TRUE,,,,,FALSE,,,g,draft
-ipamorelin,Ipamorelin,"<p>Pentapéptido selectivo, secretagogo en modelos de investigación in vitro.</p>",BioSíntesis MX,hormonal,"Hormonales, Balance hormonal, Sueño y relajación, Cadena de frío",FALSE,Concentración,5 mg,IPA-5MG,,,,continue,manual,1366,,TRUE,TRUE,,,,,FALSE,,,g,draft
-ipamorelin,,,,,,,Concentración,10 mg,IPA-10MG,,,,continue,manual,2068,,TRUE,TRUE,,,,,,,,g,
-ghrp-2-acetato,GHRP-2 acetato,<p>Secretagogo peptídico de investigación in vitro. Material de referencia.</p>,BioSíntesis MX,hormonal,"Hormonales, Balance hormonal, Rendimiento físico, Cadena de frío",FALSE,Concentración,5 mg,GHRP2-5MG,,,,continue,manual,2382,,TRUE,TRUE,,,,,FALSE,,,g,draft
-ghrp-2-acetato,,,,,,,Concentración,10 mg,GHRP2-10MG,,,,continue,manual,3820,,TRUE,TRUE,,,,,,,,g,
-ghrp-6-acetato,GHRP-6 acetato,<p>Secretagogo peptídico de investigación in vitro. Material de referencia.</p>,BioSíntesis MX,hormonal,"Hormonales, Balance hormonal, Rendimiento físico, Cadena de frío",FALSE,Concentración,5 mg,GHRP6-5MG,,,,continue,manual,1226,,TRUE,TRUE,,,,,FALSE,,,g,draft
-ghrp-6-acetato,,,,,,,Concentración,10 mg,GHRP6-10MG,,,,continue,manual,2698,,TRUE,TRUE,,,,,,,,g,
-sermorelin,Sermorelin,<p>Fragmento GRF (1-29). Estándar para ensayos del eje somatotrópico in vitro.</p>,BioSíntesis MX,hormonal,"Hormonales, Balance hormonal, Sueño y relajación, Cadena de frío",FALSE,Concentración,5 mg,SMO-5MG,,,,continue,manual,2734,,TRUE,TRUE,,,,,FALSE,,,g,draft
-sermorelin,,,,,,,Concentración,10 mg,SMO-10MG,,,,continue,manual,3924,,TRUE,TRUE,,,,,,,,g,
-tesamorelin,Tesamorelin,<p>Análogo de GHRH de investigación in vitro. Reactivo de laboratorio.</p>,BioSíntesis MX,hormonal,"Hormonales, Balance hormonal, Pérdida de peso, Cadena de frío",FALSE,Concentración,5 mg,TSM-5MG,,,,continue,manual,2734,,TRUE,TRUE,,,,,FALSE,,,g,draft
-tesamorelin,,,,,,,Concentración,10 mg,TSM-10MG,,,,continue,manual,4626,,TRUE,TRUE,,,,,,,,g,
-igf-1-lr3,IGF-1 LR3,<p>Factor de investigación in vitro. Material de referencia analítica.</p>,BioSíntesis MX,hormonal,"Hormonales, Rendimiento físico, Recuperación muscular, Cadena de frío",FALSE,Concentración,0.1 mg,IGF-01MG,,,,continue,manual,1332,,TRUE,TRUE,,,,,FALSE,,,g,draft
-igf-1-lr3,,,,,,,Concentración,1 mg,IGF-1MG,,,,continue,manual,5816,,TRUE,TRUE,,,,,,,,g,
-kisspeptin-10,Kisspeptin-10,<p>Péptido de investigación del eje reproductivo in vitro. Reactivo de laboratorio.</p>,BioSíntesis MX,hormonal,"Hormonales, Balance hormonal, Cadena de frío",FALSE,Concentración,5 mg,KISS-5MG,,,,continue,manual,1682,,TRUE,TRUE,,,,,FALSE,,,g,draft
-kisspeptin-10,,,,,,,Concentración,10 mg,KISS-10MG,,,,continue,manual,3118,,TRUE,TRUE,,,,,,,,g,
-pt-141-bremelanotida,PT-141 (Bremelanotida),<p>Análogo de melanocortina para investigación de receptores in vitro.</p>,BioSíntesis MX,hormonal,"Hormonales, Balance hormonal, Cadena de frío",FALSE,Concentración,10 mg,PT141-10MG,,,,continue,manual,2138,,TRUE,TRUE,,,,,FALSE,,,g,draft
-melanotan-i,Melanotan I,<p>Análogo de melanocortina para investigación de pigmentación in vitro.</p>,BioSíntesis MX,hormonal,"Hormonales, Piel y colágeno, Balance hormonal, Cadena de frío",FALSE,Concentración,10 mg,MT1-10MG,,,,continue,manual,1928,,TRUE,TRUE,,,,,FALSE,,,g,draft
-melanotan-ii,Melanotan II,<p>Análogo de melanocortina para investigación de pigmentación in vitro.</p>,BioSíntesis MX,hormonal,"Hormonales, Piel y colágeno, Balance hormonal, Cadena de frío",FALSE,Concentración,10 mg,MT2-10MG,,,,continue,manual,1928,,TRUE,TRUE,,,,,FALSE,,,g,draft
-glutation,Glutatión,<p>Tripéptido antioxidante de referencia para investigación in vitro.</p>,BioSíntesis MX,vitaminas,"Vitaminas, Piel y colágeno, Antienvejecimiento, Cadena de frío",FALSE,Concentración,600 mg,GLUT-600MG,,,,continue,manual,982,,TRUE,TRUE,,,,,FALSE,,,g,draft
-glutation,,,,,,,Concentración,1500 mg,GLUT-1500MG,,,,continue,manual,1928,,TRUE,TRUE,,,,,,,,g,
-selank,Selank,<p>Péptido de investigación de neuromoduladores in vitro. Uso de laboratorio.</p>,BioSíntesis MX,investigacion,"Investigación, Sueño y relajación, Cognición y enfoque, Cadena de frío",FALSE,Concentración,5 mg,SEL-5MG,,,,continue,manual,1332,,TRUE,TRUE,,,,,FALSE,,,g,draft
-selank,,,,,,,Concentración,10 mg,SEL-10MG,,,,continue,manual,2172,,TRUE,TRUE,,,,,,,,g,
-semax,Semax,<p>Heptapéptido de investigación in vitro. Sin indicaciones de uso humano.</p>,BioSíntesis MX,investigacion,"Investigación, Cognición y enfoque, Cadena de frío",FALSE,Concentración,5 mg,SEMAX-5MG,,,,continue,manual,982,,TRUE,TRUE,,,,,FALSE,,,g,draft
-semax,,,,,,,Concentración,10 mg,SEMAX-10MG,,,,continue,manual,1472,,TRUE,TRUE,,,,,,,,g,
-dsip,DSIP,<p>Péptido delta de investigación in vitro. Material de referencia.</p>,BioSíntesis MX,investigacion,"Investigación, Sueño y relajación, Cadena de frío",FALSE,Concentración,5 mg,DSIP-5MG,,,,continue,manual,1682,,TRUE,TRUE,,,,,FALSE,,,g,draft
-dsip,,,,,,,Concentración,10 mg,DSIP-10MG,,,,continue,manual,2664,,TRUE,TRUE,,,,,,,,g,
-snap-8,Snap-8,<p>Octapéptido de investigación cosmética in vitro. Reactivo de laboratorio.</p>,BioSíntesis MX,investigacion,"Investigación, Piel y colágeno",FALSE,Concentración,10 mg,SNAP8-10MG,,,,continue,manual,1122,,TRUE,TRUE,,,,,FALSE,,,g,draft
-vip,VIP,<p>Péptido intestinal vasoactivo de investigación in vitro. Material de referencia.</p>,BioSíntesis MX,investigacion,"Investigación, Sistema inmune, Cognición y enfoque, Cadena de frío",FALSE,Concentración,5 mg,VIP-5MG,,,,continue,manual,1682,,TRUE,TRUE,,,,,FALSE,,,g,draft
-vip,,,,,,,Concentración,10 mg,VIP-10MG,,,,continue,manual,2382,,TRUE,TRUE,,,,,,,,g,
-blend-bpc-157-tb-500,Blend BPC-157 + TB-500,"<p>Mezcla de investigación (BPC-157 + TB-500). Reactivo de laboratorio, no terapéutico.</p>",BioSíntesis MX,premium,"Premium, Recuperación muscular, Cadena de frío",FALSE,Concentración,10 mg (5+5),BBTB-10MG55,,,,continue,manual,2558,,TRUE,TRUE,,,,,FALSE,,,g,draft
-blend-bpc-157-tb-500,,,,,,,Concentración,20 mg (10+10),BBTB-20MG1010,,,,continue,manual,4766,,TRUE,TRUE,,,,,,,,g,
-glow-blend-bpc-ghk-cu-tb,Glow Blend (BPC + GHK-Cu + TB),<p>Mezcla de investigación (TB-500 10 mg + BPC-157 10 mg + GHK-Cu 50 mg). Uso de laboratorio.</p>,BioSíntesis MX,premium,"Premium, Recuperación muscular, Piel y colágeno, Cadena de frío",FALSE,Concentración,70 mg,GLOW-70MG,,,,continue,manual,5080,,TRUE,TRUE,,,,,FALSE,,,g,draft
-blend-klw-ghk-tb-bpc-kpv,Blend KLW (GHK + TB + BPC + KPV),<p>Mezcla de investigación (GHK-Cu 50 + TB 10 + BPC 10 + KPV 10). Uso de laboratorio.</p>,BioSíntesis MX,premium,"Premium, Recuperación muscular, Cadena de frío",FALSE,Concentración,80 mg,KLW-80MG,,,,continue,manual,7078,,TRUE,TRUE,,,,,FALSE,,,g,draft
-blend-cjc-1295-ipamorelin,Blend CJC-1295 + Ipamorelin,<p>Mezcla de investigación (CJC-1295 sin DAC 5 mg + Ipamorelin 5 mg). Material de referencia.</p>,BioSíntesis MX,premium,"Premium, Balance hormonal, Sueño y relajación, Cadena de frío",FALSE,Concentración,10 mg (5+5),CJCIPA-10MG55,,,,continue,manual,2734,,TRUE,TRUE,,,,,FALSE,,,g,draft
-blend-cagrilintide-semaglutide,Blend Cagrilintide + Semaglutide,<p>Mezcla de investigación (Cagrilintide 5 mg + Semaglutide 5 mg). Material de referencia.</p>,BioSíntesis MX,premium,"Premium, Pérdida de peso, Cadena de frío",FALSE,Concentración,10 mg (5+5),CAGSEM-10MG55,,,,continue,manual,3540,,TRUE,TRUE,,,,,FALSE,,,g,draft
-agua-bacteriostatica,Agua bacteriostática,<p>Solvente estéril para reconstitución en laboratorio. Insumo de investigación.</p>,BioSíntesis MX,laboratorio,Suministro,FALSE,Concentración,3 ml,BAC-3ML,,,,continue,manual,350,,TRUE,TRUE,,,,,FALSE,,,g,draft
-agua-bacteriostatica,,,,,,,Concentración,10 ml,BAC-10ML,,,,continue,manual,526,,TRUE,TRUE,,,,,,,,g,
+tirzepatide,Tirzepatide,<p>Péptido dual GIP/GLP-1. Material de referencia para investigación metabólica in vitro.</p>,BioSíntesis MX,metabolicos,"Metabólicos, Pérdida de peso, Energía celular, Cadena de frío",FALSE,Concentración,5 mg,TR-5MG,,,,continue,manual,750,,TRUE,TRUE,,,,,FALSE,,,g,draft
+tirzepatide,,,,,,,Concentración,10 mg,TR-10MG,,,,continue,manual,950,,TRUE,TRUE,,,,,,,,g,
+tirzepatide,,,,,,,Concentración,15 mg,TR-15MG,,,,continue,manual,1150,,TRUE,TRUE,,,,,,,,g,
+tirzepatide,,,,,,,Concentración,20 mg,TR-20MG,,,,continue,manual,1350,,TRUE,TRUE,,,,,,,,g,
+tirzepatide,,,,,,,Concentración,30 mg,TR-30MG,,,,continue,manual,1600,,TRUE,TRUE,,,,,,,,g,
+tirzepatide,,,,,,,Concentración,40 mg,TR-40MG,,,,continue,manual,1950,,TRUE,TRUE,,,,,,,,g,
+tirzepatide,,,,,,,Concentración,50 mg,TR-50MG,,,,continue,manual,2100,,TRUE,TRUE,,,,,,,,g,
+tirzepatide,,,,,,,Concentración,60 mg,TR-60MG,,,,continue,manual,2450,,TRUE,TRUE,,,,,,,,g,
+tirzepatide,,,,,,,Concentración,100 mg,TR-100MG,,,,continue,manual,3200,,TRUE,TRUE,,,,,,,,g,
+retatrutide,Retatrutide,<p>Agonista triple (GIP/GLP-1/GCG). Reactivo de investigación in vitro.</p>,BioSíntesis MX,metabolicos,"Metabólicos, Pérdida de peso, Cadena de frío",FALSE,Concentración,5 mg,RT-5MG,,,,continue,manual,1100,,TRUE,TRUE,,,,,FALSE,,,g,draft
+retatrutide,,,,,,,Concentración,10 mg,RT-10MG,,,,continue,manual,1400,,TRUE,TRUE,,,,,,,,g,
+retatrutide,,,,,,,Concentración,15 mg,RT-15MG,,,,continue,manual,1900,,TRUE,TRUE,,,,,,,,g,
+retatrutide,,,,,,,Concentración,20 mg,RT-20MG,,,,continue,manual,2100,,TRUE,TRUE,,,,,,,,g,
+retatrutide,,,,,,,Concentración,30 mg,RT-30MG,,,,continue,manual,2400,,TRUE,TRUE,,,,,,,,g,
+retatrutide,,,,,,,Concentración,40 mg,RT-40MG,,,,continue,manual,2800,,TRUE,TRUE,,,,,,,,g,
+retatrutide,,,,,,,Concentración,50 mg,RT-50MG,,,,continue,manual,3100,,TRUE,TRUE,,,,,,,,g,
+retatrutide,,,,,,,Concentración,60 mg,RT-60MG,,,,continue,manual,3350,,TRUE,TRUE,,,,,,,,g,
+retatrutide,,,,,,,Concentración,100 mg,RT-100MG,,,,continue,manual,4200,,TRUE,TRUE,,,,,,,,g,
+semaglutide,Semaglutide,<p>Análogo peptídico de GLP-1. Material de referencia analítica para estudios in vitro.</p>,BioSíntesis MX,metabolicos,"Metabólicos, Pérdida de peso, Cadena de frío",FALSE,Concentración,20 mg,SM-20MG,,,,continue,manual,1450,,TRUE,TRUE,,,,,FALSE,,,g,draft
+cagrilintide,Cagrilintide,<p>Análogo de amilina para investigación metabólica in vitro.</p>,BioSíntesis MX,metabolicos,"Metabólicos, Pérdida de peso, Cadena de frío",FALSE,Concentración,5 mg,CGL-5MG,,,,continue,manual,1400,,TRUE,TRUE,,,,,FALSE,,,g,draft
+cagrilintide,,,,,,,Concentración,10 mg,CGL-10MG,,,,continue,manual,2400,,TRUE,TRUE,,,,,,,,g,
+mazdutide,Mazdutide,<p>Agonista dual GLP-1/GCG de investigación in vitro. Estándar de laboratorio.</p>,BioSíntesis MX,metabolicos,"Metabólicos, Pérdida de peso, Cadena de frío",FALSE,Concentración,10 mg,MDT-10MG,,,,continue,manual,2450,,TRUE,TRUE,,,,,FALSE,,,g,draft
+survodutide,Survodutide,<p>Agonista dual GLP-1/GCG de investigación in vitro. Material de referencia.</p>,BioSíntesis MX,metabolicos,"Metabólicos, Pérdida de peso, Cadena de frío",FALSE,Concentración,10 mg,SUR-10MG,,,,continue,manual,3100,,TRUE,TRUE,,,,,FALSE,,,g,draft
+aod-9604,AOD-9604,<p>Fragmento peptídico de investigación metabólica in vitro. Reactivo de laboratorio.</p>,BioSíntesis MX,metabolicos,"Metabólicos, Pérdida de peso, Cadena de frío",FALSE,Concentración,5 mg,AOD-5MG,,,,continue,manual,1350,,TRUE,TRUE,,,,,FALSE,,,g,draft
+aod-9604,,,,,,,Concentración,10 mg,AOD-10MG,,,,continue,manual,2350,,TRUE,TRUE,,,,,,,,g,
+aicar,AICAR,<p>Activador de AMPK para investigación metabólica in vitro. Reactivo de laboratorio.</p>,BioSíntesis MX,metabolicos,"Metabólicos, Energía celular, Rendimiento físico, Cadena de frío",FALSE,Concentración,50 mg,AICAR-50MG,,,,continue,manual,750,,TRUE,TRUE,,,,,FALSE,,,g,draft
+adipotide,Adipotide,<p>Péptido de investigación (FTPP) para estudios in vitro. Uso de laboratorio.</p>,BioSíntesis MX,metabolicos,"Metabólicos, Pérdida de peso, Cadena de frío",FALSE,Concentración,5 mg,ADP-5MG,,,,continue,manual,2250,,TRUE,TRUE,,,,,FALSE,,,g,draft
+5-amino-1mq,5-Amino-1MQ,<p>Inhibidor de NNMT de investigación metabólica in vitro. Reactivo de laboratorio.</p>,BioSíntesis MX,metabolicos,"Metabólicos, Pérdida de peso, Energía celular, Cadena de frío",FALSE,Concentración,5 mg,5AM-5MG,,,,continue,manual,1250,,TRUE,TRUE,,,,,FALSE,,,g,draft
+5-amino-1mq,,,,,,,Concentración,10 mg,5AM-10MG,,,,continue,manual,1550,,TRUE,TRUE,,,,,,,,g,
+mots-c,MOTS-c,<p>Péptido mitocondrial de investigación metabólica. Estándar analítico in vitro.</p>,BioSíntesis MX,metabolicos,"Metabólicos, Energía celular, Rendimiento físico, Cadena de frío",FALSE,Concentración,10 mg,MOTS-10MG,,,,continue,manual,1550,,TRUE,TRUE,,,,,FALSE,,,g,draft
+mots-c,,,,,,,Concentración,20 mg,MOTS-20MG,,,,continue,manual,2350,,TRUE,TRUE,,,,,,,,g,
+mots-c,,,,,,,Concentración,40 mg,MOTS-40MG,,,,continue,manual,3100,,TRUE,TRUE,,,,,,,,g,
+bpc-157,BPC-157,<p>Pentadecapéptido estable. Referencia para estudios in vitro de migración celular.</p>,BioSíntesis MX,recuperacion,"Recuperación, Recuperación muscular, Cadena de frío",FALSE,Concentración,2 mg,BPC-2MG,,,,continue,manual,690,,TRUE,TRUE,,,,,FALSE,,,g,draft
+bpc-157,,,,,,,Concentración,5 mg,BPC-5MG,,,,continue,manual,790,,TRUE,TRUE,,,,,,,,g,
+bpc-157,,,,,,,Concentración,10 mg,BPC-10MG,,,,continue,manual,890,,TRUE,TRUE,,,,,,,,g,
+tb-500-timosina-b4-acetato,TB-500 (Timosina β4 acetato),<p>Fragmento de timosina beta-4. Estándar para investigación de motilidad celular in vitro.</p>,BioSíntesis MX,recuperacion,"Recuperación, Recuperación muscular, Cadena de frío",FALSE,Concentración,5 mg,TB500-5MG,,,,continue,manual,1400,,TRUE,TRUE,,,,,FALSE,,,g,draft
+tb-500-timosina-b4-acetato,,,,,,,Concentración,10 mg,TB500-10MG,,,,continue,manual,2200,,TRUE,TRUE,,,,,,,,g,
+kpv,KPV,<p>Tripéptido de investigación in vitro. Reactivo de laboratorio.</p>,BioSíntesis MX,recuperacion,"Recuperación, Recuperación muscular, Sistema inmune, Cadena de frío",FALSE,Concentración,10 mg,KPV-10MG,,,,continue,manual,850,,TRUE,TRUE,,,,,FALSE,,,g,draft
+ara-290-cibinetida,ARA-290 (Cibinetida),<p>Péptido de investigación in vitro. Material de referencia analítica.</p>,BioSíntesis MX,recuperacion,"Recuperación, Recuperación muscular, Cadena de frío",FALSE,Concentración,10 mg,ARA-10MG,,,,continue,manual,1650,,TRUE,TRUE,,,,,FALSE,,,g,draft
+ghk-cu,GHK-Cu,<p>Tripéptido-cobre. Reactivo para estudios de matriz extracelular in vitro.</p>,BioSíntesis MX,recuperacion,"Recuperación, Recuperación muscular, Piel y colágeno, Cadena de frío",FALSE,Concentración,50 mg,GHKCU-50MG,,,,continue,manual,650,,TRUE,TRUE,,,,,FALSE,,,g,draft
+ghk-cu,,,,,,,Concentración,100 mg,GHKCU-100MG,,,,continue,manual,790,,TRUE,TRUE,,,,,,,,g,
+ahk-cu,AHK-Cu,<p>Tripéptido-cobre de investigación in vitro. Reactivo de laboratorio.</p>,BioSíntesis MX,recuperacion,"Recuperación, Recuperación muscular, Piel y colágeno, Cadena de frío",FALSE,Concentración,20 mg,AHKCU-20MG,,,,continue,manual,800,,TRUE,TRUE,,,,,FALSE,,,g,draft
+ahk-cu,,,,,,,Concentración,50 mg,AHKCU-50MG,,,,continue,manual,950,,TRUE,TRUE,,,,,,,,g,
+epitalon,Epitalon,<p>Tetrapéptido para estudios in vitro de senescencia celular y telómeros.</p>,BioSíntesis MX,longevidad,"Longevidad, Antienvejecimiento, Sueño y relajación, Cadena de frío",FALSE,Concentración,10 mg,EPI-10MG,,,,continue,manual,950,,TRUE,TRUE,,,,,FALSE,,,g,draft
+epitalon,,,,,,,Concentración,50 mg,EPI-50MG,,,,continue,manual,1800,,TRUE,TRUE,,,,,,,,g,
+nad,NAD+,<p>Dinucleótido de referencia para investigación de metabolismo celular in vitro.</p>,BioSíntesis MX,longevidad,"Longevidad, Antienvejecimiento, Energía celular, Cadena de frío",FALSE,Concentración,100 mg,NAD-100MG,,,,continue,manual,800,,TRUE,TRUE,,,,,FALSE,,,g,draft
+nad,,,,,,,Concentración,500 mg,NAD-500MG,,,,continue,manual,900,,TRUE,TRUE,,,,,,,,g,
+nad,,,,,,,Concentración,1000 mg,NAD-1000MG,,,,continue,manual,1650,,TRUE,TRUE,,,,,,,,g,
+ss-31-elamipretida,SS-31 (Elamipretida),<p>Péptido dirigido a mitocondria para investigación in vitro. Material de referencia.</p>,BioSíntesis MX,longevidad,"Longevidad, Antienvejecimiento, Energía celular, Cadena de frío",FALSE,Concentración,10 mg,SS31-10MG,,,,continue,manual,1350,,TRUE,TRUE,,,,,FALSE,,,g,draft
+ss-31-elamipretida,,,,,,,Concentración,50 mg,SS31-50MG,,,,continue,manual,4200,,TRUE,TRUE,,,,,,,,g,
+thymalin,Thymalin,<p>Péptido tímico de investigación in vitro. Reactivo de laboratorio.</p>,BioSíntesis MX,longevidad,"Longevidad, Antienvejecimiento, Sistema inmune, Cadena de frío",FALSE,Concentración,10 mg,THY-10MG,,,,continue,manual,1050,,TRUE,TRUE,,,,,FALSE,,,g,draft
+timosina-alfa-1,Timosina alfa-1,<p>Péptido tímico de investigación inmunológica in vitro. Material de referencia.</p>,BioSíntesis MX,longevidad,"Longevidad, Sistema inmune, Antienvejecimiento, Cadena de frío",FALSE,Concentración,5 mg,TA1-5MG,,,,continue,manual,1500,,TRUE,TRUE,,,,,FALSE,,,g,draft
+timosina-alfa-1,,,,,,,Concentración,10 mg,TA1-10MG,,,,continue,manual,2100,,TRUE,TRUE,,,,,,,,g,
+cjc-1295-sin-dac,CJC-1295 sin DAC,<p>Análogo de GHRH para investigación endocrina in vitro. Material de referencia.</p>,BioSíntesis MX,hormonal,"Hormonales, Balance hormonal, Rendimiento físico, Cadena de frío",FALSE,Concentración,5 mg,CJC-5MG,,,,continue,manual,1100,,TRUE,TRUE,,,,,FALSE,,,g,draft
+cjc-1295-sin-dac,,,,,,,Concentración,10 mg,CJC-10MG,,,,continue,manual,1650,,TRUE,TRUE,,,,,,,,g,
+cjc-1295-con-dac,CJC-1295 con DAC,<p>Análogo de GHRH (con DAC) para investigación endocrina in vitro.</p>,BioSíntesis MX,hormonal,"Hormonales, Balance hormonal, Rendimiento físico, Cadena de frío",FALSE,Concentración,5 mg,CJCD-5MG,,,,continue,manual,1100,,TRUE,TRUE,,,,,FALSE,,,g,draft
+ipamorelin,Ipamorelin,"<p>Pentapéptido selectivo, secretagogo en modelos de investigación in vitro.</p>",BioSíntesis MX,hormonal,"Hormonales, Balance hormonal, Sueño y relajación, Cadena de frío",FALSE,Concentración,5 mg,IPA-5MG,,,,continue,manual,850,,TRUE,TRUE,,,,,FALSE,,,g,draft
+ipamorelin,,,,,,,Concentración,10 mg,IPA-10MG,,,,continue,manual,1000,,TRUE,TRUE,,,,,,,,g,
+ghrp-2-acetato,GHRP-2 acetato,<p>Secretagogo peptídico de investigación in vitro. Material de referencia.</p>,BioSíntesis MX,hormonal,"Hormonales, Balance hormonal, Rendimiento físico, Cadena de frío",FALSE,Concentración,5 mg,GHRP2-5MG,,,,continue,manual,1150,,TRUE,TRUE,,,,,FALSE,,,g,draft
+ghrp-2-acetato,,,,,,,Concentración,10 mg,GHRP2-10MG,,,,continue,manual,1850,,TRUE,TRUE,,,,,,,,g,
+ghrp-6-acetato,GHRP-6 acetato,<p>Secretagogo peptídico de investigación in vitro. Material de referencia.</p>,BioSíntesis MX,hormonal,"Hormonales, Balance hormonal, Rendimiento físico, Cadena de frío",FALSE,Concentración,5 mg,GHRP6-5MG,,,,continue,manual,750,,TRUE,TRUE,,,,,FALSE,,,g,draft
+ghrp-6-acetato,,,,,,,Concentración,10 mg,GHRP6-10MG,,,,continue,manual,1350,,TRUE,TRUE,,,,,,,,g,
+sermorelin,Sermorelin,<p>Fragmento GRF (1-29). Estándar para ensayos del eje somatotrópico in vitro.</p>,BioSíntesis MX,hormonal,"Hormonales, Balance hormonal, Sueño y relajación, Cadena de frío",FALSE,Concentración,5 mg,SMO-5MG,,,,continue,manual,1350,,TRUE,TRUE,,,,,FALSE,,,g,draft
+sermorelin,,,,,,,Concentración,10 mg,SMO-10MG,,,,continue,manual,1950,,TRUE,TRUE,,,,,,,,g,
+tesamorelin,Tesamorelin,<p>Análogo de GHRH de investigación in vitro. Reactivo de laboratorio.</p>,BioSíntesis MX,hormonal,"Hormonales, Balance hormonal, Pérdida de peso, Cadena de frío",FALSE,Concentración,5 mg,TSM-5MG,,,,continue,manual,1350,,TRUE,TRUE,,,,,FALSE,,,g,draft
+tesamorelin,,,,,,,Concentración,10 mg,TSM-10MG,,,,continue,manual,2300,,TRUE,TRUE,,,,,,,,g,
+igf-1-lr3,IGF-1 LR3,<p>Factor de investigación in vitro. Material de referencia analítica.</p>,BioSíntesis MX,hormonal,"Hormonales, Rendimiento físico, Recuperación muscular, Cadena de frío",FALSE,Concentración,0.1 mg,IGF-01MG,,,,continue,manual,800,,TRUE,TRUE,,,,,FALSE,,,g,draft
+igf-1-lr3,,,,,,,Concentración,1 mg,IGF-1MG,,,,continue,manual,2900,,TRUE,TRUE,,,,,,,,g,
+kisspeptin-10,Kisspeptin-10,<p>Péptido de investigación del eje reproductivo in vitro. Reactivo de laboratorio.</p>,BioSíntesis MX,hormonal,"Hormonales, Balance hormonal, Cadena de frío",FALSE,Concentración,5 mg,KISS-5MG,,,,continue,manual,850,,TRUE,TRUE,,,,,FALSE,,,g,draft
+kisspeptin-10,,,,,,,Concentración,10 mg,KISS-10MG,,,,continue,manual,1550,,TRUE,TRUE,,,,,,,,g,
+pt-141-bremelanotida,PT-141 (Bremelanotida),<p>Análogo de melanocortina para investigación de receptores in vitro.</p>,BioSíntesis MX,hormonal,"Hormonales, Balance hormonal, Cadena de frío",FALSE,Concentración,10 mg,PT141-10MG,,,,continue,manual,1050,,TRUE,TRUE,,,,,FALSE,,,g,draft
+melanotan-i,Melanotan I,<p>Análogo de melanocortina para investigación de pigmentación in vitro.</p>,BioSíntesis MX,hormonal,"Hormonales, Piel y colágeno, Balance hormonal, Cadena de frío",FALSE,Concentración,10 mg,MT1-10MG,,,,continue,manual,950,,TRUE,TRUE,,,,,FALSE,,,g,draft
+melanotan-ii,Melanotan II,<p>Análogo de melanocortina para investigación de pigmentación in vitro.</p>,BioSíntesis MX,hormonal,"Hormonales, Piel y colágeno, Balance hormonal, Cadena de frío",FALSE,Concentración,10 mg,MT2-10MG,,,,continue,manual,950,,TRUE,TRUE,,,,,FALSE,,,g,draft
+glutation,Glutatión,<p>Tripéptido antioxidante de referencia para investigación in vitro.</p>,BioSíntesis MX,vitaminas,"Vitaminas, Piel y colágeno, Antienvejecimiento, Cadena de frío",FALSE,Concentración,600 mg,GLUT-600MG,,,,continue,manual,690,,TRUE,TRUE,,,,,FALSE,,,g,draft
+glutation,,,,,,,Concentración,1500 mg,GLUT-1500MG,,,,continue,manual,950,,TRUE,TRUE,,,,,,,,g,
+selank,Selank,<p>Péptido de investigación de neuromoduladores in vitro. Uso de laboratorio.</p>,BioSíntesis MX,investigacion,"Investigación, Sueño y relajación, Cognición y enfoque, Cadena de frío",FALSE,Concentración,5 mg,SEL-5MG,,,,continue,manual,800,,TRUE,TRUE,,,,,FALSE,,,g,draft
+selank,,,,,,,Concentración,10 mg,SEL-10MG,,,,continue,manual,1050,,TRUE,TRUE,,,,,,,,g,
+semax,Semax,<p>Heptapéptido de investigación in vitro. Sin indicaciones de uso humano.</p>,BioSíntesis MX,investigacion,"Investigación, Cognición y enfoque, Cadena de frío",FALSE,Concentración,5 mg,SEMAX-5MG,,,,continue,manual,690,,TRUE,TRUE,,,,,FALSE,,,g,draft
+semax,,,,,,,Concentración,10 mg,SEMAX-10MG,,,,continue,manual,900,,TRUE,TRUE,,,,,,,,g,
+dsip,DSIP,<p>Péptido delta de investigación in vitro. Material de referencia.</p>,BioSíntesis MX,investigacion,"Investigación, Sueño y relajación, Cadena de frío",FALSE,Concentración,5 mg,DSIP-5MG,,,,continue,manual,850,,TRUE,TRUE,,,,,FALSE,,,g,draft
+dsip,,,,,,,Concentración,10 mg,DSIP-10MG,,,,continue,manual,1300,,TRUE,TRUE,,,,,,,,g,
+snap-8,Snap-8,<p>Octapéptido de investigación cosmética in vitro. Reactivo de laboratorio.</p>,BioSíntesis MX,investigacion,"Investigación, Piel y colágeno",FALSE,Concentración,10 mg,SNAP8-10MG,,,,continue,manual,750,,TRUE,TRUE,,,,,FALSE,,,g,draft
+vip,VIP,<p>Péptido intestinal vasoactivo de investigación in vitro. Material de referencia.</p>,BioSíntesis MX,investigacion,"Investigación, Sistema inmune, Cognición y enfoque, Cadena de frío",FALSE,Concentración,5 mg,VIP-5MG,,,,continue,manual,850,,TRUE,TRUE,,,,,FALSE,,,g,draft
+vip,,,,,,,Concentración,10 mg,VIP-10MG,,,,continue,manual,1150,,TRUE,TRUE,,,,,,,,g,
+blend-bpc-157-tb-500,Blend BPC-157 + TB-500,"<p>Mezcla de investigación (BPC-157 + TB-500). Reactivo de laboratorio, no terapéutico.</p>",BioSíntesis MX,premium,"Premium, Recuperación muscular, Cadena de frío",FALSE,Concentración,10 mg (5+5),BBTB-10MG55,,,,continue,manual,1250,,TRUE,TRUE,,,,,FALSE,,,g,draft
+blend-bpc-157-tb-500,,,,,,,Concentración,20 mg (10+10),BBTB-20MG1010,,,,continue,manual,2350,,TRUE,TRUE,,,,,,,,g,
+glow-blend-bpc-ghk-cu-tb,Glow Blend (BPC + GHK-Cu + TB),<p>Mezcla de investigación (TB-500 10 mg + BPC-157 10 mg + GHK-Cu 50 mg). Uso de laboratorio.</p>,BioSíntesis MX,premium,"Premium, Recuperación muscular, Piel y colágeno, Cadena de frío",FALSE,Concentración,70 mg,GLOW-70MG,,,,continue,manual,1950,,TRUE,TRUE,,,,,FALSE,,,g,draft
+blend-klw-ghk-tb-bpc-kpv,Blend KLW (GHK + TB + BPC + KPV),<p>Mezcla de investigación (GHK-Cu 50 + TB 10 + BPC 10 + KPV 10). Uso de laboratorio.</p>,BioSíntesis MX,premium,"Premium, Recuperación muscular, Cadena de frío",FALSE,Concentración,80 mg,KLW-80MG,,,,continue,manual,3200,,TRUE,TRUE,,,,,FALSE,,,g,draft
+blend-cjc-1295-ipamorelin,Blend CJC-1295 + Ipamorelin,<p>Mezcla de investigación (CJC-1295 sin DAC 5 mg + Ipamorelin 5 mg). Material de referencia.</p>,BioSíntesis MX,premium,"Premium, Balance hormonal, Sueño y relajación, Cadena de frío",FALSE,Concentración,10 mg (5+5),CJCIPA-10MG55,,,,continue,manual,1350,,TRUE,TRUE,,,,,FALSE,,,g,draft
+blend-cagrilintide-semaglutide,Blend Cagrilintide + Semaglutide,<p>Mezcla de investigación (Cagrilintide 5 mg + Semaglutide 5 mg). Material de referencia.</p>,BioSíntesis MX,premium,"Premium, Pérdida de peso, Cadena de frío",FALSE,Concentración,10 mg (5+5),CAGSEM-10MG55,,,,continue,manual,1750,,TRUE,TRUE,,,,,FALSE,,,g,draft
+agua-bacteriostatica,Agua bacteriostática,<p>Solvente estéril para reconstitución en laboratorio. Insumo de investigación.</p>,BioSíntesis MX,laboratorio,Suministro,FALSE,Concentración,3 ml,BAC-3ML,,,,continue,manual,150,,TRUE,TRUE,,,,,FALSE,,,g,draft
+agua-bacteriostatica,,,,,,,Concentración,10 ml,BAC-10ML,,,,continue,manual,200,,TRUE,TRUE,,,,,,,,g,
