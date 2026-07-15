@@ -232,7 +232,7 @@ más de una concentración muestra un selector que cambia el precio y la imagen.
 {
   ...
   obj:  ["perdida-peso","energia"],  // claves de window.OBJETIVOS (filtro "Buscar por objetivo")
-  frio: true                          // muestra el badge ❄️ y entra al filtro "Cadena de frío"
+  frio: true                          // muestra el badge informativo ❄️ "Cadena de frío" (ya no hay filtro por este campo)
 }
 ```
 
@@ -264,15 +264,18 @@ confírmalo tú mismo por WhatsApp antes de que el cliente pague.
 - **Colores de las líneas:** en `js/catalog.js` (campos `color`/`fill` de cada línea).
 - **Diseño del frasco de respaldo:** en `js/vial.js` (SVG paramétrico; avanzado).
 - **Textos legales:** en `legal.html` y en `avisoInvestigacion` de `config.js`.
+- **Analítica (Google Analytics 4):** en `js/config.js` → `analytics.ga4MeasurementId`.
+  Pega tu ID de medición (`G-XXXXXXXXX`, lo consigues en analytics.google.com). Vacío por
+  defecto — no se carga ningún script ni cookie hasta que lo configures.
 
 ---
 
 ## 🔗 Ficha de producto (`producto.html`) — cómo funciona
 
-Cada tarjeta del catálogo enlaza a `producto.html?sku=<SKU>` al hacer clic en su **imagen**
-o en su **nombre** (el resto de la tarjeta — descripción, selector de concentración, botón
-"Agregar" — no navega a propósito: agregar al carrito debe poder hacerse sin salir de la
-página principal). Es **una sola plantilla** para los 46 productos — no hay 46 archivos
+Cada tarjeta del catálogo enlaza a `producto.html?sku=<SKU>` al hacer clic en cualquier
+parte de la tarjeta (imagen, nombre, descripción, precio) — solo el **selector de
+concentración** y el botón **"Agregar"** quedan fuera a propósito, para poder agregar al
+carrito sin salir de la página principal. Es **una sola plantilla** para los 46 productos — no hay 46 archivos
 HTML: `js/producto.js` lee el `sku` de la URL, busca el producto en `window.CATALOGO` y
 pinta:
 
@@ -395,8 +398,13 @@ Este sitio incluye, de forma intencional, medidas de cumplimiento:
   almacenamiento y certificados — refuerza que son reactivos de laboratorio, no medicamentos.
 - Página `legal.html` con referencia a **COFEPRIS** y a la Ley General de Salud, sin notas
   internas visibles al público.
-- **Verificación de edad/investigación siempre visible** — a partir de esta sesión, el
-  modal aparece en cada visita (ya no se recuerda la aceptación para saltárselo).
+- **Verificación de edad/investigación una vez por navegador** — el modal aparece la
+  primera vez; si aceptas, se recuerda (`localStorage`) y no vuelve a interrumpir en
+  visitas siguientes.
+- **Analítica (Google Analytics 4), integrada de forma condicional** — no se carga ningún
+  script ni cookie hasta que pongas tu ID de medición en `js/config.js` →
+  `analytics.ga4MeasurementId` (ver §Configuración). El aviso de privacidad ya lo declara
+  en `legal.html` §9.6.
 
 > ⚠️ **Pendiente de tu decisión — sección "Clientes y reseñas":** los 3 testimonios que
 > se agregaron son de **ejemplo/placeholder** (pediste "reales o de ejemplo" y el sitio
@@ -406,13 +414,6 @@ Este sitio incluye, de forma intencional, medidas de cumplimiento:
 > (COA falsos, ver más abajo). **Reemplázalos por reseñas reales en cuanto existan**
 > (`#resenas` en `index.html`); mientras tanto, considera si quieres dejarlos así o
 > agregar una etiqueta visible de "ejemplo".
->
-> ⚠️ **Revisa el tiempo de entrega de "¿Cómo funciona?":** el paso "Recibe" dice
-> *"24 a 72 horas"*, pero la sección "Envíos" y el FAQ siguen diciendo *"1–3 días hábiles
-> zona metropolitana, 3–6 días hábiles resto del país"* (hasta 6 días = 144 horas). Son
-> dos cifras distintas para lo mismo en la misma página — decide cuál es la real y
-> actualiza la otra antes de publicar, para no prometerle al cliente un tiempo que no
-> vas a cumplir.
 
 **No soy abogado.** Antes de operar comercialmente, valida con un profesional legal y con COFEPRIS
 la clasificación de cada producto (varios llevan nombre de fármacos de prescripción) y los

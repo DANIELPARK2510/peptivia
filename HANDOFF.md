@@ -3,10 +3,10 @@
 Documento de traspaso. Léelo antes de tocar el proyecto si retomas esto en otra sesión,
 otra computadora, o lo pasas a alguien más.
 
-**Última actualización:** 2026-07-14. Tres rondas de cambios en la misma fecha — la
-**3ª ronda revierte dos decisiones de la 2ª** (pasó de "aparece siempre" a "aparece una
-vez", y de "barra fija sin cerrar" a "burbuja que se cierra"). **Si vas a leer solo un
-párrafo, que sea este:** el estado real y actual es el de la ronda 3, no las rondas 1-2.
+**Última actualización:** 2026-07-15. Cinco rondas de cambios — la **3ª ronda revierte
+dos decisiones de la 2ª** (pasó de "aparece siempre" a "aparece una vez", y de "barra fija
+sin cerrar" a "burbuja que se cierra"). **Si vas a leer solo un párrafo, que sea este:** el
+estado real y actual es el de la ronda 5, no las rondas 1-3.
 
 1. Quitó el modo oscuro, movió "Legal" del menú al pie, agregó un banner de descuento de
    bienvenida (10%) y una ficha de producto por SKU (`producto.html`) con contenido
@@ -29,6 +29,14 @@ párrafo, que sea este:** el estado real y actual es el de la ronda 3, no las ro
    descripción, precio) — solo el selector y el botón "Agregar" quedan fuera. Y se
    corrigió un bug real: el filtro "Objetivo" **no colapsaba de verdad** pese a "probarlo"
    en la ronda 3 — ver §13, un bug de especificidad CSS idéntico en naturaleza al de §10.
+5. **Dos pendientes de la auditoría de preventa, resueltos:** se integró **Google
+   Analytics 4** de forma condicional (`js/analytics.js` + `config.js` →
+   `analytics.ga4MeasurementId`; vacío por defecto = no carga nada), con su disclosure en
+   `legal.html` §9.6 (que de paso también dejó de mencionar la preferencia de modo
+   claro/oscuro, que ya no existe desde la ronda 1). Y se unificó el tiempo de entrega:
+   el paso "Recibe" de "¿Cómo funciona?" ya no dice "24 a 72 horas" sino lo mismo que
+   "Envíos" y el FAQ ("1–3 días hábiles zona metropolitana, 3–6 días hábiles resto del
+   país").
 
 Ver §2, §4 y §11/§12/§13 (bugs no obvios). Sigue subido a `origin/master` desde
 `371a39a`/`fda2809` (auditoría de preventa anterior); todo lo de este documento ya refleja
@@ -158,11 +166,11 @@ de que pague.
   "reales o de ejemplo"; el sitio aún no tiene pedidos completados de los que sacarlas).
   Reemplázalos en `index.html` (`#resenas`) en cuanto tengas reseñas reales — a propósito
   no llevan insignia de "verificado" ni estrellas para no parecer reseñas auditadas.
-- **⚠️ Discrepancia de tiempos de entrega:** el nuevo paso "Recibe" de "¿Cómo funciona?"
-  dice *"24 a 72 horas"*; la sección "Envíos" y el FAQ (ambos ya existían) dicen *"1–3 días
-  hábiles zona metropolitana, 3–6 días hábiles resto del país"* (hasta 144 horas). Son dos
-  cifras distintas para lo mismo en la misma página — decide cuál es la real y actualiza
-  la otra antes de publicar.
+- ~~Discrepancia de tiempos de entrega~~ **resuelta (ronda 5):** el paso "Recibe" de
+  "¿Cómo funciona?" ahora dice lo mismo que "Envíos" y el FAQ ("1–3 días hábiles zona
+  metropolitana, 3–6 días hábiles resto del país"). Si el tiempo real es otro, hay que
+  actualizar los tres lugares a la vez (`index.html`: sección `#como-funciona`, sección de
+  envíos, y el FAQ).
 - **Validar con la pasarela de pagos** que acepta la venta de péptidos de investigación
   (Shopify Payments / Stripe / PayPal suelen restringir "research chemicals" / GLP-1) —
   confírmalo por escrito antes de aceptar dinero real. Riesgo de que se congelen fondos.
@@ -171,7 +179,11 @@ de que pague.
   taxonomía de objetivos a lenguaje de investigación (ver §4) pero la decisión de fondo
   (vender o no estos productos, a quién) necesita asesoría legal + clasificación COFEPRIS
   producto por producto.
-- Cero analítica instalada (nada de GA4/Meta Pixel) — decisión pendiente del dueño.
+- **Google Analytics 4 ya está integrado (ronda 5)** pero necesita tu ID de medición: pon
+  el `G-XXXXXXXXX` en `js/config.js` → `analytics.ga4MeasurementId` (vacío por defecto =
+  no se carga ningún script ni cookie). Ver `js/analytics.js`. El aviso de privacidad
+  (`legal.html` §9.6) ya declara su uso. No se instaló Meta Pixel — si lo quieres, dilo y
+  se agrega igual (condicionado a un ID, igual que GA4).
 - Fotos reales **por producto** (hoy es una foto genérica por línea/categoría) — mejora de
   conversión, no bloqueante.
 - 7 archivos JS sin empaquetar/minificar (sí tienen `defer`) — mejora de rendimiento menor.
@@ -348,8 +360,9 @@ peptidos-mx/
   quiere consistencia total, hay que configurar un dominio propio como dominio principal
   en Shopify (con su propio branding de checkout) y, aparte, renombrar el repo/GitHub
   Pages con una redirección — ambos cambian URLs públicas, coordínalo con cuidado.
-- Faltan (quick wins, horas): analítica (GA4/Meta Pixel), fotografía real por producto
-  (hoy es una foto por línea/categoría), empaquetar/minificar los 7 JS.
+- Faltan (quick wins, horas): pegar el ID real de GA4 en `config.js` (el código ya está,
+  ver §2), fotografía real por producto (hoy es una foto por línea/categoría),
+  empaquetar/minificar los 7 JS.
 - Faltan (trabajo mayor): decidir softamente sobre los productos de mayor riesgo
   regulatorio (GLP-1 con nombre de fármaco de prescripción), configurar descuentos de
   mayoreo reales en Shopify, revisar precios de blends vs. componentes sueltos, conseguir

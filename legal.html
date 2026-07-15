@@ -149,7 +149,9 @@
       <li><strong>Cuenta de cliente</strong> (si creas una): la gestiona directamente nuestro proveedor de pagos — ver §7.1.</li>
       <li><strong>Datos de pago:</strong> los captura y procesa la pasarela de pagos; este sitio nunca los recibe ni los almacena.</li>
       <li><strong>Datos técnicos guardados solo en tu propio navegador</strong> (no en un servidor nuestro): el contenido de tu
-        carrito, tu preferencia de modo claro/oscuro, y tu confirmación de mayoría de edad e investigación. Ver §9.6.</li>
+        carrito y tu confirmación de mayoría de edad e investigación. Ver §9.6.</li>
+      <li><strong>Analítica (Google Analytics 4):</strong> si está activada, Google coloca sus propias cookies para medir
+        visitas de forma agregada. Ver §9.6.</li>
     </ul>
 
     <h2>9.2 Para qué usamos tus datos</h2>
@@ -182,12 +184,21 @@
       anonimizan.
     </p>
 
-    <h2>9.6 Almacenamiento local (no usamos cookies de rastreo)</h2>
+    <h2>9.6 Almacenamiento local y analítica</h2>
     <p>
-      Este sitio <strong>no usa cookies de rastreo publicitario de terceros</strong>. Usa el almacenamiento local de tu propio
-      navegador (localStorage) únicamente para recordar tu carrito de compra, tu preferencia de modo claro/oscuro y tu
+      Este sitio usa el almacenamiento local de tu propio navegador (localStorage) para recordar tu carrito de compra y tu
       confirmación de edad/investigación. Esta información no sale de tu dispositivo, no se comparte con nadie, y puedes
       borrarla en cualquier momento desde la configuración de tu navegador.
+    </p>
+    <p>
+      Además, este sitio puede usar <strong>Google Analytics 4</strong> para medir estadísticas básicas de navegación
+      (páginas visitadas, origen de la visita, ubicación aproximada por región). Para ello, Google coloca sus propias
+      cookies en tu navegador y procesa esta información conforme a su
+      <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">política de privacidad</a>.
+      Puedes impedir este análisis instalando el
+      <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">complemento de inhabilitación de Google Analytics</a>
+      o bloqueando cookies de terceros en la configuración de tu navegador. No usamos cookies de rastreo publicitario de
+      terceros (Meta Pixel u otras) en este sitio.
     </p>
 
     <h2>9.7 Cambios a este aviso</h2>
@@ -245,6 +256,7 @@
   </a>
 
   <script src="js/config.js" defer></script>
+  <script src="js/analytics.js" defer></script>
   <script src="js/catalog.js" defer></script>
   <script src="js/vial.js" defer></script>
   <script src="js/store.js" defer></script>

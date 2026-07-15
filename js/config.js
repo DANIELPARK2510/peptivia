@@ -86,5 +86,21 @@ window.CONFIG = {
     activa: true,
     codigo: "BIENVENIDA10",
     porcentaje: 10
+  },
+
+  /* ==========================================================================
+     ANALÍTICA (Google Analytics 4)
+     --------------------------------------------------------------------------
+     1) Crea una propiedad en https://analytics.google.com (gratis).
+     2) Administrador → Flujos de datos → tu flujo "Web" → copia el
+        "ID de medición" (empieza con "G-...").
+     3) Pégalo abajo entre comillas. Mientras esté vacío, NO se carga ningún
+        script de analítica (el sitio no envía datos a nadie).
+
+     ⚠️ Al activarlo, Google Analytics coloca cookies propias para medir
+     visitas. El aviso de privacidad (legal.html §9.6) ya lo declara — si
+     cambias de herramienta de analítica, actualiza también ese texto. */
+  analytics: {
+    ga4MeasurementId: ""   // Ej: "G-ABC1234XYZ"
   }
 };
