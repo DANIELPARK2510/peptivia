@@ -50,6 +50,19 @@ también funcionaría igual en Netlify, Vercel, o dentro de una página de Shopi
   dejar correo o WhatsApp. Sin backend propio: al enviarlo se abre WhatsApp con un mensaje
   prellenado al negocio (mismo patrón que el resto de formularios del sitio) — no se
   guarda ninguna lista de espera real.
+- **Ordenar catálogo** (relevancia / precio ↑ / precio ↓ / alfabético) junto al buscador.
+- **Favoritos** — corazón en cada tarjeta/ficha, guardado en tu navegador (sin cuenta);
+  el chip "Favoritos" filtra el catálogo a solo lo marcado.
+- **Comparador de productos** — marca "Comparar" en hasta 3 productos y ábrelos lado a
+  lado (línea, precio, área de investigación, mecanismo, especificaciones) desde la
+  bandeja flotante que aparece abajo.
+- **Insignia "Más vendido"/"Nuevo"** — el mecanismo ya está listo pero sin asignar a
+  ningún producto (solo tú sabes qué se vende más) — ver §Configuración.
+- **Eventos de e-commerce en GA4** (`add_to_cart`, `begin_checkout`, `view_item`) —
+  automáticos en cuanto configures tu `analytics.ga4MeasurementId`.
+- **Gancho de chat en vivo** (Tidio/Crisp/Tawk, opcional) — ver §Configuración.
+- **Página 404 personalizada** y `sitemap.xml` con las 46 fichas de producto — refuerzo
+  de SEO local (título/descripción de cada ficha incluyen "México").
 - **Mayoreo por WhatsApp** — ya no hay una tabla de precios por cantidad en cada
   tarjeta; en su lugar, un texto discreto invita a escribir por WhatsApp.
 - **Sección "¿Cómo funciona?"** (Explora → Selecciona → Recibe) y **"Clientes y
@@ -273,6 +286,14 @@ confírmalo tú mismo por WhatsApp antes de que el cliente pague.
 - **Analítica (Google Analytics 4):** en `js/config.js` → `analytics.ga4MeasurementId`.
   Pega tu ID de medición (`G-XXXXXXXXX`, lo consigues en analytics.google.com). Vacío por
   defecto — no se carga ningún script ni cookie hasta que lo configures.
+- **Insignia "Más vendido"/"Nuevo":** agrega `badge:"mas-vendido"` o `badge:"nuevo"` al
+  producto que quieras en `js/catalog.js` (junto a `sku`, `nombre`, etc.). Sin asignar por
+  defecto: nadie más que tú sabe qué se vende más.
+- **Chat en vivo (opcional):** crea tu cuenta en Tidio/Crisp/Tawk (yo no puedo hacerlo por
+  ti) y pega la URL de su script en `js/config.js` → `chatWidget.scriptSrc`. Además, agrega
+  el dominio de ese proveedor a `script-src` en la etiqueta `<meta http-equiv=
+  "Content-Security-Policy">` de `index.html`, `producto.html`, `legal.html` y `404.html` —
+  si no, el navegador bloquea el script aunque esté pegado en config.js.
 
 ---
 

@@ -3,10 +3,10 @@
 Documento de traspaso. Léelo antes de tocar el proyecto si retomas esto en otra sesión,
 otra computadora, o lo pasas a alguien más.
 
-**Última actualización:** 2026-07-15. Seis rondas de cambios — la **3ª ronda revierte
+**Última actualización:** 2026-07-15. Siete rondas de cambios — la **3ª ronda revierte
 dos decisiones de la 2ª** (pasó de "aparece siempre" a "aparece una vez", y de "barra fija
 sin cerrar" a "burbuja que se cierra"). **Si vas a leer solo un párrafo, que sea este:** el
-estado real y actual es el de la ronda 6, no las rondas 1-3.
+estado real y actual es el de la ronda 7, no las rondas 1-3.
 
 1. Quitó el modo oscuro, movió "Legal" del menú al pie, agregó un banner de descuento de
    bienvenida (10%) y una ficha de producto por SKU (`producto.html`) con contenido
@@ -44,6 +44,15 @@ estado real y actual es el de la ronda 6, no las rondas 1-3.
    disponibilidad**: cuando una concentración está agotada (dato real de Shopify), la
    tarjeta/ficha se ve en gris y aparece un formulario para dejar correo o WhatsApp — ver
    §2 y la nota de `avisarDisponibilidad()` ahí mismo.
+7. **Tanda grande de funcionalidades nuevas** (ver §2 para el detalle de cada una):
+   orden del catálogo (precio/alfabético), favoritos con `localStorage` (sin cuenta),
+   insignia opcional "Más vendido"/"Nuevo" (mecanismo listo, sin asignar a ningún
+   producto — necesita que el dueño diga cuáles), comparador de 2-3 productos lado a
+   lado, eventos de e-commerce en GA4 (`add_to_cart`/`begin_checkout`/`view_item`),
+   gancho de chat en vivo listo para Tidio/Crisp/etc. (necesita cuenta propia del dueño
+   + tocar la CSP), página 404 personalizada, y una pasada de SEO local (título/
+   descripción de cada ficha de producto ahora incluyen "México", FAQPage en JSON-LD,
+   `sitemap.xml` con las 46 fichas de producto).
 
 Ver §2, §4 y §11/§12/§13 (bugs no obvios). Sigue subido a `origin/master` desde
 `371a39a`/`fda2809` (auditoría de preventa anterior); todo lo de este documento ya refleja
@@ -149,9 +158,38 @@ para vender péptidos de grado investigación en México. El checkout real corre
   el dueño por ese canal.
 - Rastreo de pedido (abre la paquetería con el número precargado).
 - Botón de inicio de sesión (abre `/account/login` de Shopify).
-- Datos estructurados JSON-LD (`Product` por catálogo + `Organization` estático) y
-  metaetiquetas Open Graph/Twitter Card con imagen de vista previa (`assets/og-image.png`).
-- `sitemap.xml` y `robots.txt` en la raíz.
+- Datos estructurados JSON-LD (`Product` por catálogo + `Organization` estático +
+  **`FAQPage`**, generado leyendo el propio HTML de `#faq` así nunca queda
+  desincronizado — `injectFAQData()` en `store.js`) y metaetiquetas Open Graph/Twitter
+  Card con imagen de vista previa (`assets/og-image.png`).
+- `sitemap.xml` (incluye las 46 fichas `producto.html?sku=X`, no solo home/legal) y
+  `robots.txt` en la raíz. **404.html** personalizado (GitHub Pages lo sirve solo con
+  status 404 real para cualquier ruta que no exista).
+- **SEO local:** título/descripción de cada ficha de producto (`producto.js` →
+  `pintarSEO()`) incluyen "México" (ej. *"Tirzepatide México · BioSíntesis MX"*) — es la
+  intención de búsqueda más común para este catálogo. El H1 del home también lo dice
+  ahora explícitamente.
+- **Ordenar catálogo** (`#orden` en la barra de herramientas): relevancia / precio ↑ / precio
+  ↓ / alfabético. Precio usa el más bajo entre las concentraciones del producto
+  (`precioDesde()`), así no cambia si el cliente mueve el selector de concentración.
+- **Favoritos (wishlist)** — corazón en cada tarjeta y en la ficha de producto,
+  persistido en `localStorage` (`pmx_fav_v1`, sin cuenta). El chip "Favoritos" de la
+  barra de herramientas filtra el catálogo a solo lo marcado.
+- **Insignia opcional "Más vendido"/"Nuevo"** — mecanismo listo (`badge` en
+  `catalog.js`, valores `"mas-vendido"` o `"nuevo"`) pero **sin asignar a ningún
+  producto todavía**: solo el dueño sabe qué se vende más, así que aquí no se inventa.
+  Para activarla, agrega `badge:"mas-vendido"` (o `"nuevo"`) al producto que quieras en
+  `catalog.js`.
+- **Comparador de productos** — checkbox "Comparar" en cada tarjeta/ficha (máx. 3 a la
+  vez, sin persistir entre recargas), bandeja flotante inferior y modal con tabla lado a
+  lado (línea, precio desde, área, mecanismo, especificaciones).
+- **Eventos de e-commerce en GA4** (`add_to_cart`, `begin_checkout`, `view_item`) vía
+  `trackEvent()` en `store.js` — no-op si `analytics.ga4MeasurementId` sigue vacío.
+- **Gancho de chat en vivo** (`js/chat.js` + `config.js` → `chatWidget.scriptSrc`) —
+  vacío por defecto. Yo no puedo crear la cuenta en Tidio/Crisp/etc.; cuando el dueño
+  tenga una, además de pegar el script aquí hay que agregar el dominio del proveedor a
+  la CSP de las 4 páginas (`index.html`, `producto.html`, `legal.html`, `404.html`) —
+  ver el comentario grande en `config.js`.
 - Adaptado a celular: menú y carrito recortados dentro de un contenedor fijo (sin scroll
   horizontal fantasma), catálogo en 2 columnas, tarjetas compactas.
 - Content-Security-Policy básica (vía `<meta>`) y `rel="noopener noreferrer nofollow"` en
@@ -175,6 +213,12 @@ de que pague.
   ("Ciudad de México, México") — el aviso de privacidad debería tener un domicilio real.
 - **Descuentos de mayoreo** — el sitio ya solo invita a WhatsApp (ver nota arriba); si
   quieres automatizarlo de verdad, configúralo en el Admin de Shopify.
+- **Insignia "Más vendido"/"Nuevo" sin asignar** — el mecanismo ya existe (ver §2); dime
+  qué SKUs quieres marcar y los agrego, o edítalos tú mismo en `catalog.js` (`badge:
+  "mas-vendido"` / `"nuevo"`).
+- **Chat en vivo sin activar** — hay que crear la cuenta en Tidio/Crisp/Tawk (yo no puedo
+  hacerlo por ti) y, aparte de pegar el script en `config.js`, agregar su dominio a la
+  CSP de las 4 páginas (ver comentario en `config.js` → `chatWidget`).
 - **⚠️ Testimonios de "Clientes y reseñas" son de EJEMPLO**, no reseñas reales (pediste
   "reales o de ejemplo"; el sitio aún no tiene pedidos completados de los que sacarlas).
   Reemplázalos en `index.html` (`#resenas`) en cuanto tengas reseñas reales — a propósito

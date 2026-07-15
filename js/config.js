@@ -102,5 +102,26 @@ window.CONFIG = {
      cambias de herramienta de analítica, actualiza también ese texto. */
   analytics: {
     ga4MeasurementId: ""   // Ej: "G-ABC1234XYZ"
+  },
+
+  /* ==========================================================================
+     CHAT EN VIVO (opcional — Tidio, Crisp, Tawk.to, etc.)
+     --------------------------------------------------------------------------
+     Yo (el asistente) no puedo crear la cuenta por ti en ninguno de estos
+     servicios. Pasos:
+     1) Crea una cuenta gratuita en el proveedor que prefieras (tidio.com,
+        crisp.chat, tawk.to...).
+     2) Copia la URL del script de instalación que te dan (algo como
+        "//code.tidio.co/abc123.js" o "https://embed.tawk.to/xxx/yyy").
+        Pégala abajo en "scriptSrc". Mientras esté vacío, no se carga nada.
+     3) ⚠️ IMPRESCINDIBLE: agrega el dominio de ese script a la política de
+        seguridad (CSP) — si no, el navegador lo bloquea aunque esté pegado
+        aquí. Edita el <meta http-equiv="Content-Security-Policy"> en
+        index.html, producto.html, legal.html y 404.html: agrega el dominio
+        del proveedor a "script-src" (y a "connect-src"/"frame-src" si su guía
+        de instalación lo pide — varía según el proveedor, revisa su doc). */
+  chatWidget: {
+    proveedor: "",   // Solo informativo, ej: "Tidio"
+    scriptSrc: ""    // Ej: "//code.tidio.co/abc123def456.js"
   }
 };

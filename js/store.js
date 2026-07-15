@@ -10,9 +10,15 @@
   var LINEAS = window.LINEAS || {};
   var OBJETIVOS = window.OBJETIVOS || {};
   var PROMO = CFG.promoBienvenida || {};
+  // Insignia opcional por producto (campo "badge" en catalog.js: "mas-vendido" | "nuevo").
+  // No se asigna por defecto a ningún producto — solo el dueño de la tienda conoce
+  // los datos reales de ventas/novedad, así que aquí nunca se inventa cuál lo es.
+  var BADGES = { "mas-vendido": "Más vendido", "nuevo": "Nuevo" };
+  function badgeHTML(p) { return (p.badge && BADGES[p.badge]) ? '<span class="card__badge card__badge--'+esc(p.badge)+'">'+esc(BADGES[p.badge])+'</span>' : ""; }
   var STORAGE_CART = "pmx_cart_v2";
   var STORAGE_ACK = "pmx_ack_v1";
   var STORAGE_PROMO = "pmx_promo_v1";
+  var STORAGE_FAV = "pmx_fav_v1";
 
   var state = {
     products: [],
@@ -22,6 +28,10 @@
     objetivo: "todos",
     objetivosAbierto: false,
     busqueda: "",
+    orden: "relevancia", // relevancia | precio-asc | precio-desc | alfabetico
+    favoritos: [],   // SKUs marcados como favoritos (persistido en localStorage)
+    soloFavoritos: false,
+    comparar: [],    // SKUs elegidos para comparar (no se persiste: solo dura la sesión)
     selected: {},    // sku -> índice de variante elegida
     promo: "oculto", // oculto | ofrecido | aceptado
     bacPromptDismissed: false  // "ya tengo agua bacteriostática" — no se vuelve a preguntar esta sesión
@@ -143,6 +153,97 @@
   /* ---------- Carrito ---------- */
   function cargarCarrito(){ try{ state.cart = JSON.parse(localStorage.getItem(STORAGE_CART))||[]; }catch(e){ state.cart=[]; } }
   function guardarCarrito(){ try{ localStorage.setItem(STORAGE_CART, JSON.stringify(state.cart)); }catch(e){} }
+
+  /* ---------- Favoritos (wishlist, solo localStorage — sin cuenta) ---------- */
+  function cargarFavoritos(){ try{ state.favoritos = JSON.parse(localStorage.getItem(STORAGE_FAV))||[]; }catch(e){ state.favoritos=[]; } }
+  function guardarFavoritos(){ try{ localStorage.setItem(STORAGE_FAV, JSON.stringify(state.favoritos)); }catch(e){} }
+  function esFavorito(sku){ return state.favoritos.indexOf(String(sku)) >= 0; }
+  function toggleFavorito(sku){
+    sku = String(sku);
+    var i = state.favoritos.indexOf(sku);
+    if (i >= 0) state.favoritos.splice(i, 1); else state.favoritos.push(sku);
+    guardarFavoritos();
+    return esFavorito(sku);
+  }
+  function heartSVG(filled) {
+    return filled
+      ? '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.2 2 4.5 5.6 4.5c2 0 3.4 1 4.4 2.4C11 5.5 12.4 4.5 14.4 4.5c3.6 0 5.2 3.7 3.6 7.2C19.5 16.4 12 21 12 21z"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.2 2 4.5 5.6 4.5c2 0 3.4 1 4.4 2.4C11 5.5 12.4 4.5 14.4 4.5c3.6 0 5.2 3.7 3.6 7.2C19.5 16.4 12 21 12 21z"/></svg>';
+  }
+
+  /* ---------- Comparador de productos (2-3 lado a lado, sin persistir) ---------- */
+  var MAX_COMPARAR = 3;
+  function enComparar(sku) { return state.comparar.indexOf(String(sku)) >= 0; }
+  function toggleComparar(sku) {
+    sku = String(sku);
+    var i = state.comparar.indexOf(sku);
+    if (i >= 0) { state.comparar.splice(i, 1); }
+    else {
+      if (state.comparar.length >= MAX_COMPARAR) { flash("Puedes comparar hasta " + MAX_COMPARAR + " productos a la vez", true); return enComparar(sku); }
+      state.comparar.push(sku);
+    }
+    renderCompareTray();
+    return enComparar(sku);
+  }
+  function renderCompareTray() {
+    var cont = $("#compare-tray"); if (!cont) return;
+    if (!state.comparar.length) { cont.hidden = true; cont.innerHTML = ""; return; }
+    cont.hidden = false;
+    var n = state.comparar.length;
+    cont.innerHTML =
+      '<span class="compare-tray__text">Comparando ' + n + ' ' + (n === 1 ? "producto" : "productos") + '</span>' +
+      '<button type="button" class="btn btn--sm" id="compare-ver"' + (n < 2 ? " disabled" : "") + '>Ver comparación</button>' +
+      '<button type="button" class="btn btn--sm btn--ghost" id="compare-vaciar">Vaciar</button>';
+    var vb = $("#compare-ver"); if (vb) vb.addEventListener("click", abrirComparador);
+    var xb = $("#compare-vaciar"); if (xb) xb.addEventListener("click", function () {
+      state.comparar = []; renderCompareTray();
+      $all("[data-compare]").forEach(function (c) { c.checked = false; });
+    });
+  }
+  function escComparador(e) { if (e.key === "Escape") cerrarComparador(); }
+  function cerrarComparador() {
+    var m = $("#compare-modal"); if (m) m.remove();
+    document.body.classList.remove("no-scroll");
+    document.removeEventListener("keydown", escComparador);
+  }
+  function abrirComparador() {
+    var productos = state.comparar.map(function (sku) {
+      return state.products.filter(function (p) { return String(p.sku) === sku; })[0];
+    }).filter(Boolean);
+    if (productos.length < 2) return;
+    var old = $("#compare-modal"); if (old) old.remove();
+    var filas = [
+      { label: "Línea", get: function (p) { return esc(lineaInfo(p.linea).nombre); } },
+      { label: "Precio desde", get: function (p) { return esc(money(precioDesde(p))); } },
+      { label: "Área de investigación", get: function (p) { return esc((p.cientifico && p.cientifico.area) || "—"); } },
+      { label: "Mecanismo de acción", get: function (p) { return esc((p.cientifico && p.cientifico.mecanismo) || "—"); } },
+      { label: "Especificaciones técnicas", get: function (p) {
+          var lista = (p.cientifico && p.cientifico.especificaciones) || [];
+          return lista.length ? "<ul>" + lista.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul>" : "—";
+        } }
+    ];
+    var head = "<th></th>" + productos.map(function (p) { return "<th>" + esc(p.nombre) + "</th>"; }).join("");
+    var body = filas.map(function (f) {
+      return '<tr><th scope="row">' + esc(f.label) + "</th>" + productos.map(function (p) { return "<td>" + f.get(p) + "</td>"; }).join("") + "</tr>";
+    }).join("");
+    var modal = document.createElement("div");
+    modal.className = "modal compare-modal";
+    modal.id = "compare-modal";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-labelledby", "compare-title");
+    modal.innerHTML =
+      '<div class="modal__card compare-modal__card">' +
+        '<button type="button" class="compare-modal__close" id="compare-cerrar" aria-label="Cerrar comparación">&times;</button>' +
+        '<h2 id="compare-title">Comparar productos</h2>' +
+        '<div class="compare-table-wrap"><table class="compare-table"><thead><tr>' + head + "</tr></thead><tbody>" + body + "</tbody></table></div>" +
+      "</div>";
+    document.body.appendChild(modal);
+    document.body.classList.add("no-scroll");
+    modal.addEventListener("click", function (e) { if (e.target === modal) cerrarComparador(); });
+    var cb = $("#compare-cerrar", modal); if (cb) cb.addEventListener("click", cerrarComparador);
+    document.addEventListener("keydown", escComparador);
+  }
   function agregar(sku) {
     var p = state.products.filter(function (x){ return String(x.sku)===String(sku); })[0];
     if (!p) return;
@@ -155,6 +256,8 @@
     else state.cart.push({ key:key, sku:sku, nombre:p.nombre, initials:p.initials, mg:v.mg,
                            precio:v.precio, color:lineaFillColor(li), frio:!!p.frio, variantId:v.variantId||null, qty:1 });
     guardarCarrito(); renderCarrito(); abrirCarrito(); flash(p.nombre + " " + v.mg + " agregado");
+    trackEvent("add_to_cart", { currency: CFG.moneda || "MXN", value: v.precio,
+      items: [{ item_id: p.sku, item_name: p.nombre, item_variant: v.mg, price: v.precio, quantity: 1 }] });
   }
   function agregarPorIndice(sku, i) {
     if (i == null || i < 0) return;
@@ -213,6 +316,8 @@
     if (state.shopifyStatus === "loading") { flash("Conectando con el método de pago… intenta de nuevo en un momento", true); return; }
     if (state.shopifyStatus === "error") { flash("No se pudo conectar el pago. Intenta de nuevo.", true); return; }
     if (state.cart.some(function(x){ return !x.variantId; })) { flash("Hay productos sin vincular a tu catálogo de pago", true); return; }
+    trackEvent("begin_checkout", { currency: CFG.moneda || "MXN", value: totalCarrito(),
+      items: state.cart.map(function (x) { return { item_id: x.sku, item_name: x.nombre, item_variant: x.mg, price: x.precio, quantity: x.qty }; }) });
     var b = $("#btn-pagar"); if (b){ b.disabled=true; b.textContent="Redirigiendo…"; }
     var lines = state.cart.map(function(x){ return { merchandiseId:x.variantId, quantity:x.qty }; });
     var conPromo = promoAplicable();
@@ -325,6 +430,19 @@
   }
 
   /* ---------- Grid ---------- */
+  // Precio "desde": el más bajo entre sus concentraciones — estable aunque el
+  // cliente cambie la concentración seleccionada en la tarjeta.
+  function precioDesde(p) {
+    var precios = (p.variantes || []).map(function (v) { return v.precio; }).filter(function (n) { return typeof n === "number"; });
+    return precios.length ? Math.min.apply(null, precios) : 0;
+  }
+  function ordenarLista(lista) {
+    var copia = lista.slice();
+    if (state.orden === "precio-asc") copia.sort(function (a, b) { return precioDesde(a) - precioDesde(b); });
+    else if (state.orden === "precio-desc") copia.sort(function (a, b) { return precioDesde(b) - precioDesde(a); });
+    else if (state.orden === "alfabetico") copia.sort(function (a, b) { return a.nombre.localeCompare(b.nombre, "es"); });
+    return copia;
+  }
   function renderProductos() {
     var grid = $("#grid"); if (!grid) return;
     var q = state.busqueda.trim().toLowerCase();
@@ -332,9 +450,16 @@
       var okL = state.linea==="todas" || p.linea===state.linea;
       var okQ = !q || (p.nombre+" "+(p.descripcion||"")).toLowerCase().indexOf(q)>=0;
       var okO = state.objetivo==="todos" || (p.obj||[]).indexOf(state.objetivo)>=0;
-      return okL && okQ && okO;
+      var okF = !state.soloFavoritos || esFavorito(p.sku);
+      return okL && okQ && okO && okF;
     });
-    if (!lista.length) { grid.innerHTML = '<p class="vacio">No hay productos que coincidan con tu búsqueda. <button type="button" class="btn btn--sm btn--ghost" id="limpiar-filtros">Quitar filtros</button></p>'; var lb=$("#limpiar-filtros"); if(lb) lb.addEventListener("click", function(){ state.linea="todas"; state.objetivo="todos"; state.busqueda=""; var bi=$("#buscar"); if(bi) bi.value=""; renderFiltros(); renderObjetivos(); renderProductos(); }); return; }
+    lista = ordenarLista(lista);
+    if (!lista.length) {
+      var msgVacio = state.soloFavoritos ? "Todavía no tienes favoritos." : "No hay productos que coincidan con tu búsqueda.";
+      grid.innerHTML = '<p class="vacio">'+msgVacio+' <button type="button" class="btn btn--sm btn--ghost" id="limpiar-filtros">Quitar filtros</button></p>';
+      var lb=$("#limpiar-filtros"); if(lb) lb.addEventListener("click", function(){ state.linea="todas"; state.objetivo="todos"; state.busqueda=""; state.soloFavoritos=false; var bi=$("#buscar"); if(bi) bi.value=""; var fb=$("#filtro-favoritos"); if(fb) fb.setAttribute("aria-pressed","false"); renderFiltros(); renderObjetivos(); renderProductos(); });
+      return;
+    }
 
     grid.innerHTML = lista.map(function (p) {
       var li = lineaInfo(p.linea);
@@ -357,6 +482,7 @@
         '<span class="card__line">'+lineIcon(li)+esc(li.nombre)+'</span>' +
         (agotado ? '<span class="card__soldout">Agotado</span>' : '') +
         '<div class="card__img">' +
+          '<button type="button" class="fav-btn card__fav" data-fav="'+esc(p.sku)+'" aria-pressed="'+(esFavorito(p.sku)?"true":"false")+'" aria-label="'+(esFavorito(p.sku)?"Quitar "+esc(p.nombre)+" de favoritos":"Agregar "+esc(p.nombre)+" a favoritos")+'">'+heartSVG(esFavorito(p.sku))+'</button>' +
           '<div class="card__reveal" aria-hidden="true">' +
             '<div class="card__reveal-logo">'+logoMarkHTML()+'</div>' +
             '<div class="card__reveal-info">' +
@@ -367,10 +493,12 @@
           '<img loading="lazy" decoding="async" id="img-'+esc(p.sku)+'" src="'+src+'" alt="'+esc(li.nombre)+' — '+esc(p.nombre)+'">' +
         '</div>' +
         '<div class="card__body">' +
+          badgeHTML(p) +
           '<h3 class="card__title"><a class="card__title-link" href="'+href+'">'+esc(p.nombre)+'</a></h3>' +
           coldBadge +
           '<p class="card__desc">'+esc(p.descripcion||"")+'</p>' +
           conc +
+          '<label class="compare-check"><input type="checkbox" data-compare="'+esc(p.sku)+'"'+(enComparar(p.sku)?' checked':'')+'> Comparar</label>' +
           '<div class="card__foot">' +
             '<span class="card__price" id="price-'+esc(p.sku)+'">'+money(v.precio)+' <small>MXN</small></span>' +
             '<button type="button" class="btn btn--sm" id="add-'+esc(p.sku)+'" data-add="'+esc(p.sku)+'"'+(agotado?' disabled':'')+'>'+(agotado?'Agotado':'Agregar')+'</button>' +
@@ -395,13 +523,26 @@
         if (avisarDisponibilidad(p.nombre, v.mg, input.value)) input.value = "";
       });
     });
+    $all("[data-fav]", grid).forEach(function (b){
+      b.addEventListener("click", function (){
+        var on = toggleFavorito(b.getAttribute("data-fav"));
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.innerHTML = heartSVG(on);
+        if (state.soloFavoritos && !on) renderProductos();
+      });
+    });
+    $all("[data-compare]", grid).forEach(function (c){
+      c.addEventListener("change", function (){
+        c.checked = toggleComparar(c.getAttribute("data-compare"));
+      });
+    });
     // La imagen Y el resto de la tarjeta (nombre, descripción, precio) abren
-    // la ficha completa del producto — solo el selector de concentración y
-    // el botón "Agregar" quedan fuera, para poder agregar al carrito sin
-    // salir de la página principal.
+    // la ficha completa del producto — solo el selector de concentración, el
+    // botón "Agregar" y el corazón de favoritos quedan fuera, para poder usarlos
+    // sin salir de la página principal.
     $all(".card", grid).forEach(function (card){
       card.addEventListener("click", function (e){
-        if (e.target.closest("[data-add],.conc__select,.notify")) return;
+        if (e.target.closest("[data-add],.conc__select,.notify,[data-fav],.compare-check")) return;
         var sku = card.getAttribute("data-sku");
         if (sku) window.location.href = "producto.html?sku=" + encodeURIComponent(sku);
       });
@@ -610,6 +751,26 @@
     document.head.appendChild(script);
   }
 
+  // FAQPage (rich snippet en resultados de Google): se arma leyendo el propio
+  // HTML de #faq, así nunca queda desincronizado del texto que ve el usuario.
+  function injectFAQData() {
+    var items = $all("#faq .faq__item");
+    if (!items.length || document.getElementById("ld-faq")) return;
+    var entries = items.map(function (el) {
+      var q = $("summary", el); var a = $("p", el);
+      if (!q || !a) return null;
+      return { "@type": "Question", "name": q.textContent.trim(),
+        "acceptedAnswer": { "@type": "Answer", "text": a.textContent.trim() } };
+    }).filter(Boolean);
+    if (!entries.length) return;
+    var data = { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": entries };
+    var script = document.createElement("script");
+    script.type = "application/ld+json";
+    script.id = "ld-faq";
+    script.textContent = JSON.stringify(data);
+    document.head.appendChild(script);
+  }
+
   /* ---------- Gate (mayoría de edad + investigación) ----------
      Pedido explícito (revertido en esta sesión): aparece una vez y, tras
      aceptarlo, ya no se vuelve a mostrar — se recuerda en localStorage. */
@@ -645,6 +806,9 @@
     untrap = trapFocus(card, salir);
     if (ageBox) ageBox.focus();
   }
+  // Eventos de e-commerce para GA4 (add_to_cart/begin_checkout/view_item). No-op
+  // si no hay gtag cargado (ga4MeasurementId vacío en config.js, ver analytics.js).
+  function trackEvent(name, params) { if (typeof window.gtag === "function") window.gtag("event", name, params); }
   var toastTimer=null;
   function flash(msg, warn) {
     var t=$("#toast"); if(!t) return;
@@ -683,8 +847,15 @@
   }
 
   function init() {
-    cargarCarrito(); cargarPromo(); gate(); pintarNegocio(); renderCarrito(); renderPromoBanner();
+    cargarCarrito(); cargarFavoritos(); cargarPromo(); gate(); pintarNegocio(); renderCarrito(); renderPromoBanner(); renderCompareTray();
     var buscar=$("#buscar"); if(buscar) buscar.addEventListener("input", debounce(function(){ state.busqueda=buscar.value; renderProductos(); }, 180));
+    var orden=$("#orden"); if(orden) orden.addEventListener("change", function(){ state.orden=orden.value; renderProductos(); });
+    var favToggle=$("#filtro-favoritos"); if(favToggle) favToggle.addEventListener("click", function(){
+      state.soloFavoritos = !state.soloFavoritos;
+      favToggle.classList.toggle("chip--on", state.soloFavoritos);
+      favToggle.setAttribute("aria-pressed", state.soloFavoritos ? "true" : "false");
+      renderProductos();
+    });
     var ab=$("#cart-btn"); if(ab) ab.addEventListener("click", abrirCarrito);
     var cc=$("#cart-close"); if(cc) cc.addEventListener("click", function(){ cerrarCarrito(); });
     var ov=$("#cart-overlay"); if(ov) ov.addEventListener("click", function(){ cerrarCarrito(); });
@@ -707,7 +878,7 @@
     // "Agotado" cuando resuelve.
     state.products = window.CATALOGO || [];
     renderLineas(); renderFiltros(); renderObjetivos(); renderProductos(); renderCarrito();
-    injectStructuredData();
+    injectStructuredData(); injectFAQData();
     document.dispatchEvent(new CustomEvent("pmx:ready"));
 
     conectarShopify().then(function () {
@@ -728,7 +899,14 @@
     imagenProducto: imgProductoGenerico,
     agregarPorIndice: agregarPorIndice,
     shopifyStatus: function () { return state.shopifyStatus; },
-    avisarDisponibilidad: avisarDisponibilidad
+    avisarDisponibilidad: avisarDisponibilidad,
+    esFavorito: esFavorito,
+    toggleFavorito: toggleFavorito,
+    heartSVG: heartSVG,
+    badgeHTML: badgeHTML,
+    enComparar: enComparar,
+    toggleComparar: toggleComparar,
+    trackEvent: trackEvent
   };
 
   if (document.readyState==="loading") document.addEventListener("DOMContentLoaded", init);

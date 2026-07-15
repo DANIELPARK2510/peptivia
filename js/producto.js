@@ -59,14 +59,16 @@
 
   function pintarSEO(p) {
     var marca = CFG.marca || "BioSíntesis MX";
-    var titulo = p.nombre + " · " + marca;
+    // "México" en el título/descripción: son las dos búsquedas de intención local
+    // más comunes para este catálogo (ej. "tirzepatide mexico", "semaglutida mexico").
+    var titulo = p.nombre + " México · " + marca;
     document.title = titulo;
     var descMeta = $('meta[name="description"]');
-    if (descMeta) descMeta.setAttribute("content", (p.descripcion || "") + " " + (CFG.avisoInvestigacion || "").slice(0, 120));
+    if (descMeta) descMeta.setAttribute("content", p.nombre + " en México — " + (p.descripcion || "") + " Envíos a todo México.");
     var canon = $('link[rel="canonical"]');
     if (canon) canon.setAttribute("href", canon.href.split("?")[0] + "?sku=" + encodeURIComponent(p.sku));
     var ogTitle = $('meta[property="og:title"]'); if (ogTitle) ogTitle.setAttribute("content", titulo);
-    var ogDesc = $('meta[property="og:description"]'); if (ogDesc) ogDesc.setAttribute("content", p.descripcion || "");
+    var ogDesc = $('meta[property="og:description"]'); if (ogDesc) ogDesc.setAttribute("content", p.nombre + " en México — " + (p.descripcion || ""));
 
     var old = document.getElementById("ld-producto");
     if (old) old.remove();
@@ -116,6 +118,8 @@
     var lineIcon = (window.PMX && window.PMX.lineIcon) ? window.PMX.lineIcon(li) : "";
     var money = (window.PMX && window.PMX.money) ? window.PMX.money : function (n) { return "$" + n; };
     var estaAgotado = agotado(v);
+    var esFav = window.PMX && window.PMX.esFavorito && window.PMX.esFavorito(p.sku);
+    var heartHTML = (window.PMX && window.PMX.heartSVG) ? window.PMX.heartSVG(esFav) : "";
     // Se arma el enlace de WhatsApp directamente aquí (no con data-wa): este
     // bloque se inyecta después de que store.js ya corrió pintarNegocio(), así
     // que un data-wa nuevo no se conectaría solo (mismo patrón que coa.js).
@@ -136,15 +140,18 @@
         '<div class="producto__media' + (estaAgotado ? ' producto__media--agotado' : '') + '" style="' + lineaStyle + '">' +
           '<span class="card__line">' + lineIcon + esc(li.nombre) + '</span>' +
           (estaAgotado ? '<span class="card__soldout">Agotado</span>' : '') +
+          '<button type="button" class="fav-btn card__fav" id="producto-fav" aria-pressed="' + (esFav ? "true" : "false") + '" aria-label="' + (esFav ? "Quitar " + esc(p.nombre) + " de favoritos" : "Agregar " + esc(p.nombre) + " a favoritos") + '">' + heartHTML + '</button>' +
           '<img id="producto-img" src="' + img + '" alt="' + esc(li.nombre) + ' — ' + esc(p.nombre) + '">' +
         '</div>' +
         '<div class="producto__info">' +
           '<p class="eyebrow">' + esc(li.nombre) + '</p>' +
+          ((window.PMX && window.PMX.badgeHTML) ? window.PMX.badgeHTML(p) : '') +
           '<h1>' + esc(p.nombre) + '</h1>' +
           (p.frio ? '<span class="card__cold">' + coldSVG() + 'Cadena de frío</span>' : '') +
           '<p class="producto__desc">' + esc(p.descripcion || '') + '</p>' +
           conc +
           mayoreoNote +
+          '<label class="compare-check"><input type="checkbox" id="producto-compare"' + ((window.PMX && window.PMX.enComparar && window.PMX.enComparar(p.sku)) ? " checked" : "") + '> Comparar con otros productos</label>' +
           '<div class="producto__price-row">' +
             '<span class="producto__price" id="producto-price">' + money(v.precio) + ' <small>MXN</small></span>' +
             '<button type="button" class="btn" id="producto-add"' + (estaAgotado ? " disabled" : "") + '>' + (estaAgotado ? "Agotado" : "Agregar al carrito") + '</button>' +
@@ -177,13 +184,30 @@
       var input = $("#producto-notify-input");
       if (window.PMX && window.PMX.avisarDisponibilidad && window.PMX.avisarDisponibilidad(p.nombre, v.mg, input.value)) input.value = "";
     });
+    var favBtn = $("#producto-fav"); if (favBtn) favBtn.addEventListener("click", function () {
+      if (!(window.PMX && window.PMX.toggleFavorito)) return;
+      var on = window.PMX.toggleFavorito(p.sku);
+      favBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      favBtn.innerHTML = window.PMX.heartSVG(on);
+    });
+    var compareChk = $("#producto-compare"); if (compareChk) compareChk.addEventListener("change", function () {
+      if (!(window.PMX && window.PMX.toggleComparar)) return;
+      compareChk.checked = window.PMX.toggleComparar(p.sku);
+    });
   }
 
   function init() {
     var sku = skuDeURL();
     producto = sku ? buscarProducto(sku) : null;
     render();
-    if (producto) pintarSEO(producto);
+    if (producto) {
+      pintarSEO(producto);
+      if (window.PMX && window.PMX.trackEvent) {
+        var v0 = producto.variantes[0] || {};
+        window.PMX.trackEvent("view_item", { currency: CFG.moneda || "MXN", value: v0.precio,
+          items: [{ item_id: producto.sku, item_name: producto.nombre, item_variant: v0.mg, price: v0.precio, quantity: 1 }] });
+      }
+    }
     // Cuando Shopify resuelve disponibilidad (evento disparado por store.js),
     // se repinta para reflejar "Agotado" si corresponde.
     document.addEventListener("pmx:shopify-ready", render);

@@ -140,6 +140,9 @@ input::placeholder{color:var(--ink-2);opacity:.7}
 .search input{width:100%;padding:13px 14px 13px 42px;border:1px solid var(--line);border-radius:12px;font-size:15px;background:var(--white);color:var(--ink);font-family:inherit}
 .search input:focus{outline:2px solid var(--turq-text);border-color:transparent}
 .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#9aa6b4}
+.tools__sort{appearance:none;-webkit-appearance:none;-moz-appearance:none;border:1px solid var(--line);background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%239aa6b4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='5 8 10 13 15 8'/%3E%3C/svg%3E") no-repeat right 14px center;background-size:14px;color:var(--ink);border-radius:12px;padding:13px 36px 13px 14px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+.tools__sort:hover{border-color:var(--c-ui,var(--c),var(--blue))}
+.tools__sort:focus{outline:2px solid var(--turq-text);border-color:transparent}
 .filtros{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 .tools__label{font-size:12.5px;font-weight:800;color:var(--ink-2);text-transform:uppercase;letter-spacing:.4px;margin-right:2px}
 /* "Objetivo de investigación": colapsable para no ocupar espacio con sus 10 chips */
@@ -169,6 +172,11 @@ input::placeholder{color:var(--ink-2);opacity:.7}
 .card__soldout{position:absolute;top:12px;left:12px;z-index:3;font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:999px;color:#fff;background:#475569;letter-spacing:.3px;transition:opacity .25s ease}
 .card--agotado{filter:grayscale(.9)}
 .card--agotado .card__img img{opacity:.7}
+.fav-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;flex:0 0 auto;border-radius:50%;background:var(--white);border:1px solid var(--line);color:#94a3b8;cursor:pointer;transition:color .15s,transform .15s,border-color .15s}
+.fav-btn:hover{transform:scale(1.08)}
+.fav-btn svg{width:18px;height:18px}
+.fav-btn[aria-pressed="true"]{color:#e11d48;border-color:#fecdd3}
+.card__fav{position:absolute;bottom:10px;right:10px;z-index:4;background:rgba(255,255,255,.92);box-shadow:0 2px 6px rgba(15,23,42,.12)}
 .card__img{aspect-ratio:1;background:linear-gradient(180deg,var(--white),var(--gray));position:relative;overflow:hidden;cursor:pointer}
 .card__img img{width:100%;height:100%;object-fit:contain;position:relative;z-index:2;transition:transform .32s cubic-bezier(.22,.61,.36,1)}
 /* tarjeta de color que se revela detrás del frasco al pasar el cursor */
@@ -185,6 +193,9 @@ input::placeholder{color:var(--ink-2);opacity:.7}
   .card:hover .card__soldout{opacity:0}
 }
 .card__body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card__badge{display:inline-block;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;letter-spacing:.3px;width:fit-content}
+.card__badge--mas-vendido{background:#fef3c7;color:#92400e}
+.card__badge--nuevo{background:#dcfce7;color:#166534}
 .card__title{font-size:18px;margin:0;font-weight:700;color:var(--heading)}
 .card__title-link{color:inherit}
 .card__title-link:hover{text-decoration:underline}
@@ -211,6 +222,25 @@ input::placeholder{color:var(--ink-2);opacity:.7}
 .notify__input{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:12.5px;font-family:inherit;color:var(--ink);background:var(--white)}
 .notify__input:focus{outline:2px solid var(--turq-text);border-color:transparent}
 .notify .btn{padding:7px 12px;font-size:12.5px;white-space:nowrap}
+.compare-check{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-2);cursor:pointer;margin:4px 0 0}
+.compare-check input{cursor:pointer}
+
+/* Bandeja flotante del comparador */
+.compare-tray{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:57;display:flex;align-items:center;gap:12px;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:10px 10px 10px 20px;box-shadow:0 12px 32px rgba(13,36,68,.18)}
+.compare-tray[hidden]{display:none}
+.compare-tray__text{font-size:13.5px;font-weight:700;color:var(--ink);white-space:nowrap}
+.compare-tray .btn{padding:8px 16px;font-size:12.5px;white-space:nowrap}
+
+/* Modal del comparador (reusa .modal/.modal__card de la ventana de edad) */
+.modal__card.compare-modal__card{max-width:min(920px,92vw);text-align:left;padding:32px;position:relative}
+.compare-modal__close{position:absolute;top:14px;right:14px;background:none;border:0;font-size:26px;line-height:1;color:var(--ink-2);cursor:pointer;padding:6px}
+.compare-modal__close:hover{color:var(--ink)}
+.compare-table-wrap{overflow-x:auto;margin-top:16px}
+.compare-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.compare-table th,.compare-table td{border:1px solid var(--line);padding:10px 14px;text-align:left;vertical-align:top}
+.compare-table thead th{background:var(--gray);font-weight:800;color:var(--heading)}
+.compare-table th[scope="row"]{background:var(--gray);font-weight:700;color:var(--ink-2);white-space:nowrap}
+.compare-table ul{margin:0;padding-left:18px}
 .vacio{grid-column:1/-1;text-align:center;color:var(--ink-2);padding:44px}
 .vacio .btn{margin-top:12px}
 
