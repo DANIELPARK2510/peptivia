@@ -4,8 +4,9 @@
    Productos cargados desde tu "Product Catalog" (solo péptidos liofilizados).
    Formato del proveedor: "Xmg * 10 vials"  →  mg = dosis por vial, vials = 10.
 
-   ⚠️ PRECIOS: los valores MXN vienen del catálogo mayorista (costo). Ajusta tu
-      margen de venta editando "precio" en cada variante.
+   ⚠️ PRECIOS: son precios de venta al público por vial (ya incluyen margen sobre
+      costo de adquisición y envío nacional) — no son costo de mayorista. Ajusta
+      "precio" en cada variante si cambian tus costos o tu margen.
    ⚠️ Uso EXCLUSIVO para investigación. Ver aviso legal.
 
    "cientifico": ficha de investigación mostrada en producto.html (área,
@@ -90,7 +91,7 @@ window.CATALOGO = [
         "En estudios de señalización combinada de saciedad se ha relacionado con Cagrilintide para explorar la interacción entre las vías de amilina e incretinas."
       ]
     },
-    variantes:[ {mg:"5 mg",vials:10,precio:982},{mg:"10 mg",vials:10,precio:1472},{mg:"15 mg",vials:10,precio:1928},{mg:"20 mg",vials:10,precio:2208},{mg:"30 mg",vials:10,precio:2734},{mg:"40 mg",vials:10,precio:3714},{mg:"50 mg",vials:10,precio:4134},{mg:"60 mg",vials:10,precio:4976},{mg:"100 mg",vials:10,precio:7078} ] },
+    variantes:[ {mg:"5 mg",vials:10,precio:750},{mg:"10 mg",vials:10,precio:950},{mg:"15 mg",vials:10,precio:1150},{mg:"20 mg",vials:10,precio:1350},{mg:"30 mg",vials:10,precio:1600},{mg:"40 mg",vials:10,precio:1950},{mg:"50 mg",vials:10,precio:2100},{mg:"60 mg",vials:10,precio:2450},{mg:"100 mg",vials:10,precio:3200} ] },
   { sku:"RT", nombre:"Retatrutide", initials:"RT", linea:"metabolicos", frio:true,
     obj:["perdida-peso"],
     descripcion:"Agonista triple (GIP/GLP-1/GCG). Reactivo de investigación in vitro.",
@@ -110,7 +111,7 @@ window.CATALOGO = [
         "En investigación sobre vías de glucagón se relaciona con Mazdutide y Survodutide, ambos agonistas duales GLP-1/GCG, para mapear similitudes y diferencias mecanísticas."
       ]
     },
-    variantes:[ {mg:"5 mg",vials:10,precio:1332},{mg:"10 mg",vials:10,precio:1962},{mg:"15 mg",vials:10,precio:3118},{mg:"20 mg",vials:10,precio:3468},{mg:"30 mg",vials:10,precio:4730},{mg:"40 mg",vials:10,precio:5816},{mg:"50 mg",vials:10,precio:6938},{mg:"60 mg",vials:10,precio:7464},{mg:"100 mg",vials:10,precio:9180} ] },
+    variantes:[ {mg:"5 mg",vials:10,precio:1100},{mg:"10 mg",vials:10,precio:1400},{mg:"15 mg",vials:10,precio:1900},{mg:"20 mg",vials:10,precio:2100},{mg:"30 mg",vials:10,precio:2400},{mg:"40 mg",vials:10,precio:2800},{mg:"50 mg",vials:10,precio:3100},{mg:"60 mg",vials:10,precio:3350},{mg:"100 mg",vials:10,precio:4200} ] },
   { sku:"SM", nombre:"Semaglutide", initials:"SE", linea:"metabolicos", frio:true,
     obj:["perdida-peso"],
     descripcion:"Análogo peptídico de GLP-1. Material de referencia analítica para estudios in vitro.",
@@ -130,7 +131,7 @@ window.CATALOGO = [
         "En estudios de perfil metabólico ampliado se contrasta con Retatrutide para analizar el efecto de sumar receptores adicionales."
       ]
     },
-    variantes:[ {mg:"20 mg",vials:10,precio:2768} ] },
+    variantes:[ {mg:"20 mg",vials:10,precio:1450} ] },
   { sku:"CGL", nombre:"Cagrilintide", initials:"CG", linea:"metabolicos", frio:true,
     obj:["perdida-peso"],
     descripcion:"Análogo de amilina para investigación metabólica in vitro.",
@@ -150,7 +151,7 @@ window.CATALOGO = [
         "En estudios de saciedad se relaciona con Retatrutide como referencia de agonismo múltiple de incretinas."
       ]
     },
-    variantes:[ {mg:"5 mg",vials:10,precio:2664},{mg:"10 mg",vials:10,precio:4730} ] },
+    variantes:[ {mg:"5 mg",vials:10,precio:1400},{mg:"10 mg",vials:10,precio:2400} ] },
   { sku:"MDT", nombre:"Mazdutide", initials:"MZ", linea:"metabolicos", frio:true,
     obj:["perdida-peso"],
     descripcion:"Agonista dual GLP-1/GCG de investigación in vitro. Estándar de laboratorio.",
@@ -170,7 +171,7 @@ window.CATALOGO = [
         "En diseños experimentales de agonismo múltiple se contrasta con Retatrutide."
       ]
     },
-    variantes:[ {mg:"10 mg",vials:10,precio:4836} ] },
+    variantes:[ {mg:"10 mg",vials:10,precio:2450} ] },
   { sku:"SUR", nombre:"Survodutide", initials:"SU", linea:"metabolicos", frio:true,
     obj:["perdida-peso"],
     descripcion:"Agonista dual GLP-1/GCG de investigación in vitro. Material de referencia.",
@@ -190,7 +191,7 @@ window.CATALOGO = [
         "En protocolos de investigación sobre metabolismo energético se contrasta con AICAR, activador de AMPK, para explorar vías complementarias."
       ]
     },
-    variantes:[ {mg:"10 mg",vials:10,precio:6588} ] },
+    variantes:[ {mg:"10 mg",vials:10,precio:3100} ] },
   { sku:"AOD", nombre:"AOD-9604", initials:"AO", linea:"metabolicos", frio:true,
     obj:["perdida-peso"],
     descripcion:"Fragmento peptídico de investigación metabólica in vitro. Reactivo de laboratorio.",
@@ -210,7 +211,7 @@ window.CATALOGO = [
         "En estudios de tejido adiposo se compara con Adipotide como aproximación distinta (lipólisis vs. focalización vascular del tejido adiposo)."
       ]
     },
-    variantes:[ {mg:"5 mg",vials:10,precio:2628},{mg:"10 mg",vials:10,precio:4660} ] },
+    variantes:[ {mg:"5 mg",vials:10,precio:1350},{mg:"10 mg",vials:10,precio:2350} ] },
   { sku:"AICAR", nombre:"AICAR", initials:"AI", linea:"metabolicos", frio:true,
     obj:["energia","rendimiento"],
     descripcion:"Activador de AMPK para investigación metabólica in vitro. Reactivo de laboratorio.",
@@ -230,7 +231,7 @@ window.CATALOGO = [
         "En estudios sobre metabolismo lipídico se contrasta con AOD-9604 para comparar vías de acción distintas sobre la energía celular."
       ]
     },
-    variantes:[ {mg:"50 mg",vials:10,precio:982} ] },
+    variantes:[ {mg:"50 mg",vials:10,precio:750} ] },
   { sku:"ADP", nombre:"Adipotide", initials:"AP", linea:"metabolicos", frio:true,
     obj:["perdida-peso"],
     descripcion:"Péptido de investigación (FTPP) para estudios in vitro. Uso de laboratorio.",
@@ -250,7 +251,7 @@ window.CATALOGO = [
         "En diseños experimentales sobre composición corporal se contrasta con 5-Amino-1MQ."
       ]
     },
-    variantes:[ {mg:"5 mg",vials:10,precio:4486} ] },
+    variantes:[ {mg:"5 mg",vials:10,precio:2250} ] },
   { sku:"5AM", nombre:"5-Amino-1MQ", initials:"5A", linea:"metabolicos", frio:true,
     obj:["perdida-peso","energia"],
     descripcion:"Inhibidor de NNMT de investigación metabólica in vitro. Reactivo de laboratorio.",
@@ -270,7 +271,7 @@ window.CATALOGO = [
         "En estudios de composición de tejido adiposo se compara con Adipotide y AOD-9604."
       ]
     },
-    variantes:[ {mg:"5 mg",vials:10,precio:2382},{mg:"10 mg",vials:10,precio:3084} ] },
+    variantes:[ {mg:"5 mg",vials:10,precio:1250},{mg:"10 mg",vials:10,precio:1550} ] },
   { sku:"MOTS", nombre:"MOTS-c", initials:"MO", linea:"metabolicos", frio:true,
     obj:["energia","rendimiento"],
     descripcion:"Péptido mitocondrial de investigación metabólica. Estándar analítico in vitro.",
@@ -290,7 +291,7 @@ window.CATALOGO = [
         "En estudios sobre metabolismo celular se compara con 5-Amino-1MQ para explorar rutas relacionadas con NAD+ y SAM."
       ]
     },
-    variantes:[ {mg:"10 mg",vials:10,precio:3084},{mg:"20 mg",vials:10,precio:4344},{mg:"40 mg",vials:10,precio:6622} ] },
+    variantes:[ {mg:"10 mg",vials:10,precio:1550},{mg:"20 mg",vials:10,precio:1200},{mg:"40 mg",vials:10,precio:3100} ] },
 
   /* ===================== RECUPERACIÓN ===================== */
   { sku:"BPC", nombre:"BPC-157", initials:"BP", linea:"recuperacion", frio:true,
@@ -312,7 +313,7 @@ window.CATALOGO = [
         "También se investiga junto con KPV en el ámbito de la modulación inflamatoria, combinación presente en el Blend KLW (GHK + TB + BPC + KPV)."
       ]
     },
-    variantes:[ {mg:"2 mg",vials:10,precio:982},{mg:"5 mg",vials:10,precio:1262},{mg:"10 mg",vials:10,precio:1822} ] },
+    variantes:[ {mg:"2 mg",vials:10,precio:690},{mg:"5 mg",vials:10,precio:790},{mg:"10 mg",vials:10,precio:890} ] },
   { sku:"TB500", nombre:"TB-500 (Timosina β4 acetato)", initials:"TB", linea:"recuperacion", frio:true,
     obj:["recuperacion"],
     descripcion:"Fragmento de timosina beta-4. Estándar para investigación de motilidad celular in vitro.",
@@ -332,7 +333,7 @@ window.CATALOGO = [
         "También aparece junto con BPC-157, GHK-Cu y KPV en el Blend KLW (GHK + TB + BPC + KPV), usado en investigación multiparamétrica de reparación tisular."
       ]
     },
-    variantes:[ {mg:"5 mg",vials:10,precio:4064},{mg:"10 mg",vials:10,precio:8130} ] },
+    variantes:[ {mg:"5 mg",vials:10,precio:1400},{mg:"10 mg",vials:10,precio:2200} ] },
   { sku:"KPV", nombre:"KPV", initials:"KV", linea:"recuperacion", frio:true,
     obj:["recuperacion","inmunidad"],
     descripcion:"Tripéptido de investigación in vitro. Reactivo de laboratorio.",
@@ -352,7 +353,7 @@ window.CATALOGO = [
         "Forma parte, junto con GHK-Cu, TB-500 y BPC-157, del Blend KLW (GHK + TB + BPC + KPV) de este catálogo."
       ]
     },
-    variantes:[ {mg:"10 mg",vials:10,precio:1682} ] },
+    variantes:[ {mg:"10 mg",vials:10,precio:850} ] },
   { sku:"ARA", nombre:"ARA-290 (Cibinetida)", initials:"AR", linea:"recuperacion", frio:true,
     obj:["recuperacion"],
     descripcion:"Péptido de investigación in vitro. Material de referencia analítica.",
@@ -372,7 +373,7 @@ window.CATALOGO = [
         "Se emplea junto con GHK-Cu en algunos protocolos de investigación sobre remodelación tisular a nivel celular."
       ]
     },
-    variantes:[ {mg:"10 mg",vials:10,precio:3434} ] },
+    variantes:[ {mg:"10 mg",vials:10,precio:1650} ] },
   { sku:"GHKCU", nombre:"GHK-Cu", initials:"GH", linea:"recuperacion", frio:true,
     obj:["recuperacion","piel"],
     descripcion:"Tripéptido-cobre. Reactivo para estudios de matriz extracelular in vitro.",
@@ -392,7 +393,7 @@ window.CATALOGO = [
         "Se estudia de forma comparativa con AHK-Cu, otro complejo tripéptido-cobre de este catálogo, en ensayos de biología dérmica in vitro."
       ]
     },
-    variantes:[ {mg:"50 mg",vials:10,precio:876},{mg:"100 mg",vials:10,precio:1262} ] },
+    variantes:[ {mg:"50 mg",vials:10,precio:650},{mg:"100 mg",vials:10,precio:790} ] },
   { sku:"AHKCU", nombre:"AHK-Cu", initials:"AH", linea:"recuperacion", frio:true,
     obj:["recuperacion","piel"],
     descripcion:"Tripéptido-cobre de investigación in vitro. Reactivo de laboratorio.",
@@ -412,7 +413,7 @@ window.CATALOGO = [
         "Se combina en algunos protocolos con TB-500 para estudiar procesos conjuntos de migración celular y remodelación de matriz."
       ]
     },
-    variantes:[ {mg:"20 mg",vials:10,precio:1332},{mg:"50 mg",vials:10,precio:1928} ] },
+    variantes:[ {mg:"20 mg",vials:10,precio:800},{mg:"50 mg",vials:10,precio:950} ] },
 
   /* ===================== LONGEVIDAD ===================== */
   { sku:"EPI", nombre:"Epitalon", initials:"EP", linea:"longevidad", frio:true,
@@ -433,7 +434,7 @@ window.CATALOGO = [
         "Algunos protocolos de investigación lo incorporan junto con Timosina alfa-1 al abordar el envejecimiento del sistema inmune en conjunto con la señalización celular."
       ]
     },
-    variantes:[ {mg:"10 mg",vials:10,precio:1858},{mg:"50 mg",vials:10,precio:3714} ] },
+    variantes:[ {mg:"10 mg",vials:10,precio:950},{mg:"50 mg",vials:10,precio:1800} ] },
   { sku:"NAD", nombre:"NAD+", initials:"NA", linea:"longevidad", frio:true,
     obj:["antienvejecimiento","energia"],
     descripcion:"Dinucleótido de referencia para investigación de metabolismo celular in vitro.",
@@ -452,7 +453,7 @@ window.CATALOGO = [
         "En diseños de investigación sobre longevidad celular se explora junto con Epitalon para abordar la relación entre regulación génica y disponibilidad de cofactores redox."
       ]
     },
-    variantes:[ {mg:"100 mg",vials:10,precio:1332},{mg:"500 mg",vials:10,precio:1716},{mg:"1000 mg",vials:10,precio:3468} ] },
+    variantes:[ {mg:"100 mg",vials:10,precio:800},{mg:"500 mg",vials:10,precio:900},{mg:"1000 mg",vials:10,precio:1650} ] },
   { sku:"SS31", nombre:"SS-31 (Elamipretida)", initials:"SS", linea:"longevidad", frio:true,
     obj:["antienvejecimiento","energia"],
     descripcion:"Péptido dirigido a mitocondria para investigación in vitro. Material de referencia.",
@@ -471,7 +472,7 @@ window.CATALOGO = [
         "Algunos diseños experimentales lo incluyen junto con Epitalon al explorar la intersección entre función mitocondrial y senescencia celular."
       ]
     },
-    variantes:[ {mg:"10 mg",vials:10,precio:2664},{mg:"50 mg",vials:10,precio:8970} ] },
+    variantes:[ {mg:"10 mg",vials:10,precio:1350},{mg:"50 mg",vials:10,precio:4200} ] },
   { sku:"THY", nombre:"Thymalin", initials:"TY", linea:"longevidad", frio:true,
     obj:["antienvejecimiento","inmunidad"],
     descripcion:"Péptido tímico de investigación in vitro. Reactivo de laboratorio.",
@@ -490,7 +491,7 @@ window.CATALOGO = [
         "Algunos protocolos lo incorporan junto con VIP al explorar la regulación neuroinmune en cultivos celulares."
       ]
     },
-    variantes:[ {mg:"10 mg",vials:10,precio:2102} ] },
+    variantes:[ {mg:"10 mg",vials:10,precio:1050} ] },
   { sku:"TA1", nombre:"Timosina alfa-1", initials:"TA", linea:"longevidad", frio:true,
     obj:["inmunidad","antienvejecimiento"],
     descripcion:"Péptido tímico de investigación inmunológica in vitro. Material de referencia.",
@@ -509,7 +510,7 @@ window.CATALOGO = [
         "En diseños experimentales sobre longevidad se investiga junto con Epitalon para relacionar senescencia celular con capacidad inmunológica."
       ]
     },
-    variantes:[ {mg:"5 mg",vials:10,precio:3084},{mg:"10 mg",vials:10,precio:4274} ] },
+    variantes:[ {mg:"5 mg",vials:10,precio:1500},{mg:"10 mg",vials:10,precio:2100} ] },
 
   /* ===================== HORMONALES ===================== */
   { sku:"CJC", nombre:"CJC-1295 sin DAC", initials:"CJ", linea:"hormonal", frio:true,
@@ -532,7 +533,7 @@ window.CATALOGO = [
         "También se compara con Sermorelin como fragmento de GHRH de referencia y vida media corta."
       ]
     },
-    variantes:[ {mg:"5 mg",vials:10,precio:2382},{mg:"10 mg",vials:10,precio:3434} ] },
+    variantes:[ {mg:"5 mg",vials:10,precio:1100},{mg:"10 mg",vials:10,precio:1650} ] },
   { sku:"CJCD", nombre:"CJC-1295 con DAC", initials:"CD", linea:"hormonal", frio:true,
     obj:["hormonal","rendimiento"],
     descripcion:"Análogo de GHRH (con DAC) para investigación endocrina in vitro.",
@@ -552,7 +553,7 @@ window.CATALOGO = [
         "Se utiliza junto con IGF-1 LR3 para estudiar la respuesta corriente abajo del eje GH-IGF-1 en cultivos celulares."
       ]
     },
-    variantes:[ {mg:"5 mg",vials:10,precio:2382} ] },
+    variantes:[ {mg:"5 mg",vials:10,precio:1100} ] },
   { sku:"IPA", nombre:"Ipamorelin", initials:"IP", linea:"hormonal", frio:true,
     obj:["hormonal","sueno"],
     descripcion:"Pentapéptido selectivo, secretagogo en modelos de investigación in vitro.",
@@ -573,7 +574,7 @@ window.CATALOGO = [
         "Se estudia junto con IGF-1 LR3 como marcador corriente abajo del eje GH-IGF-1."
       ]
     },
-    variantes:[ {mg:"5 mg",vials:10,precio:1366},{mg:"10 mg",vials:10,precio:2068} ] },
+    variantes:[ {mg:"5 mg",vials:10,precio:850},{mg:"10 mg",vials:10,precio:1000} ] },
   { sku:"GHRP2", nombre:"GHRP-2 acetato", initials:"G2", linea:"hormonal", frio:true,
     obj:["hormonal","rendimiento"],
     descripcion:"Secretagogo peptídico de investigación in vitro. Material de referencia.",
@@ -594,7 +595,7 @@ window.CATALOGO = [
         "Se estudia junto con IGF-1 LR3 en modelos del eje GH-IGF-1."
       ]
     },
-    variantes:[ {mg:"5 mg",vials:10,precio:2382},{mg:"10 mg",vials:10,precio:3820} ] },
+    variantes:[ {mg:"5 mg",vials:10,precio:1150},{mg:"10 mg",vials:10,precio:1850} ] },
   { sku:"GHRP6", nombre:"GHRP-6 acetato", initials:"G6", linea:"hormonal", frio:true,
     obj:["hormonal","rendimiento"],
     descripcion:"Secretagogo peptídico de investigación in vitro. Material de referencia.",
@@ -615,7 +616,7 @@ window.CATALOGO = [
         "Se estudia junto con IGF-1 LR3 en el contexto del eje GH-IGF-1."
       ]
     },
-    variantes:[ {mg:"5 mg",vials:10,precio:1226},{mg:"10 mg",vials:10,precio:2698} ] },
+    variantes:[ {mg:"5 mg",vials:10,precio:750},{mg:"10 mg",vials:10,precio:1350} ] },
   { sku:"SMO", nombre:"Sermorelin", initials:"SR", linea:"hormonal", frio:true,
     obj:["hormonal","sueno"],
     descripcion:"Fragmento GRF (1-29). Estándar para ensayos del eje somatotrópico in vitro.",
@@ -635,7 +636,7 @@ window.CATALOGO = [
         "Se estudia junto con IGF-1 LR3 en modelos del eje GH-IGF-1 completo."
       ]
     },
-    variantes:[ {mg:"5 mg",vials:10,precio:2734},{mg:"10 mg",vials:10,precio:3924} ] },
+    variantes:[ {mg:"5 mg",vials:10,precio:1350},{mg:"10 mg",vials:10,precio:1950} ] },
   { sku:"TSM", nombre:"Tesamorelin", initials:"TE", linea:"hormonal", frio:true,
     obj:["hormonal","perdida-peso"],
     descripcion:"Análogo de GHRH de investigación in vitro. Reactivo de laboratorio.",
@@ -655,7 +656,7 @@ window.CATALOGO = [
         "En estudios metabólicos de investigación se combina con AOD-9604 para explorar vías relacionadas con la lipólisis del tejido adiposo."
       ]
     },
-    variantes:[ {mg:"5 mg",vials:10,precio:2734},{mg:"10 mg",vials:10,precio:4626} ] },
+    variantes:[ {mg:"5 mg",vials:10,precio:1350},{mg:"10 mg",vials:10,precio:2300} ] },
   { sku:"IGF", nombre:"IGF-1 LR3", initials:"IG", linea:"hormonal", frio:true,
     obj:["rendimiento","recuperacion"],
     descripcion:"Factor de investigación in vitro. Material de referencia analítica.",
@@ -675,7 +676,7 @@ window.CATALOGO = [
         "Se compara con Tesamorelin en modelos que estudian el eje GH-IGF-1 de forma completa."
       ]
     },
-    variantes:[ {mg:"0.1 mg",vials:10,precio:1332},{mg:"1 mg",vials:10,precio:5816} ] },
+    variantes:[ {mg:"0.1 mg",vials:10,precio:800},{mg:"1 mg",vials:10,precio:2900} ] },
   { sku:"KISS", nombre:"Kisspeptin-10", initials:"KS", linea:"hormonal", frio:true,
     obj:["hormonal"],
     descripcion:"Péptido de investigación del eje reproductivo in vitro. Reactivo de laboratorio.",
@@ -694,7 +695,7 @@ window.CATALOGO = [
         "Se combina en protocolos de investigación neuroendocrina con Selank y Semax, péptidos de la línea de investigación usados como referencia en estudios de modulación del sistema nervioso central."
       ]
     },
-    variantes:[ {mg:"5 mg",vials:10,precio:1682},{mg:"10 mg",vials:10,precio:3118} ] },
+    variantes:[ {mg:"5 mg",vials:10,precio:850},{mg:"10 mg",vials:10,precio:1550} ] },
   { sku:"PT141", nombre:"PT-141 (Bremelanotida)", initials:"PT", linea:"hormonal", frio:true,
     obj:["hormonal"],
     descripcion:"Análogo de melanocortina para investigación de receptores in vitro.",
@@ -713,7 +714,7 @@ window.CATALOGO = [
         "Se estudia junto con Kisspeptin-10 en el contexto de investigación neuroendocrina reproductiva."
       ]
     },
-    variantes:[ {mg:"10 mg",vials:10,precio:2138} ] },
+    variantes:[ {mg:"10 mg",vials:10,precio:1050} ] },
   { sku:"MT1", nombre:"Melanotan I", initials:"M1", linea:"hormonal", frio:true,
     obj:["piel","hormonal"],
     descripcion:"Análogo de melanocortina para investigación de pigmentación in vitro.",
@@ -733,7 +734,7 @@ window.CATALOGO = [
         "En investigación sobre vías de pigmentación se combina con Glutatión para estudiar el balance oxidativo asociado a la melanogénesis en modelos celulares."
       ]
     },
-    variantes:[ {mg:"10 mg",vials:10,precio:1928} ] },
+    variantes:[ {mg:"10 mg",vials:10,precio:950} ] },
   { sku:"MT2", nombre:"Melanotan II", initials:"M2", linea:"hormonal", frio:true,
     obj:["piel","hormonal"],
     descripcion:"Análogo de melanocortina para investigación de pigmentación in vitro.",
@@ -753,7 +754,7 @@ window.CATALOGO = [
         "En investigación de vías de pigmentación se combina con Glutatión para el estudio del balance oxidativo celular."
       ]
     },
-    variantes:[ {mg:"10 mg",vials:10,precio:1928} ] },
+    variantes:[ {mg:"10 mg",vials:10,precio:950} ] },
 
   /* ===================== VITAMINAS ===================== */
   { sku:"GLUT", nombre:"Glutatión", initials:"GT", linea:"vitaminas", frio:true,
@@ -776,7 +777,7 @@ window.CATALOGO = [
         "En líneas de investigación sobre inmunosenescencia se ha combinado con Timosina alfa-1 para explorar la interacción entre balance redox y respuesta inmune in vitro."
       ]
     },
-    variantes:[ {mg:"600 mg",vials:10,precio:982},{mg:"1500 mg",vials:10,precio:1928} ] },
+    variantes:[ {mg:"600 mg",vials:10,precio:690},{mg:"1500 mg",vials:10,precio:950} ] },
 
   /* ===================== INVESTIGACIÓN (neuro) ===================== */
   { sku:"SEL", nombre:"Selank", initials:"SK", linea:"investigacion", frio:true,
@@ -798,7 +799,7 @@ window.CATALOGO = [
         "También se ha investigado en combinación con Epitalon dentro de líneas de estudio sobre neuromodulación y regulación de ejes neuroendocrinos en modelos preclínicos."
       ]
     },
-    variantes:[ {mg:"5 mg",vials:10,precio:1332},{mg:"10 mg",vials:10,precio:2172} ] },
+    variantes:[ {mg:"5 mg",vials:10,precio:800},{mg:"10 mg",vials:10,precio:1050} ] },
   { sku:"SEMAX", nombre:"Semax", initials:"SX", linea:"investigacion", frio:true,
     obj:["cognicion"],
     descripcion:"Heptapéptido de investigación in vitro. Sin indicaciones de uso humano.",
@@ -818,7 +819,7 @@ window.CATALOGO = [
         "También se explora junto con DSIP en líneas de investigación sobre neuromodulación y ciclos de actividad y reposo en modelos preclínicos."
       ]
     },
-    variantes:[ {mg:"5 mg",vials:10,precio:982},{mg:"10 mg",vials:10,precio:1472} ] },
+    variantes:[ {mg:"5 mg",vials:10,precio:690},{mg:"10 mg",vials:10,precio:900} ] },
   { sku:"DSIP", nombre:"DSIP", initials:"DS", linea:"investigacion", frio:true,
     obj:["sueno"],
     descripcion:"Péptido delta de investigación in vitro. Material de referencia.",
@@ -838,7 +839,7 @@ window.CATALOGO = [
         "También aparece en protocolos comparativos junto con Semax para el estudio de neuromodulación y ciclos de actividad cerebral."
       ]
     },
-    variantes:[ {mg:"5 mg",vials:10,precio:1682},{mg:"10 mg",vials:10,precio:2664} ] },
+    variantes:[ {mg:"5 mg",vials:10,precio:850},{mg:"10 mg",vials:10,precio:1300} ] },
   { sku:"SNAP8", nombre:"Snap-8", initials:"N8", linea:"investigacion", frio:false,
     obj:["piel"],
     descripcion:"Octapéptido de investigación cosmética in vitro. Reactivo de laboratorio.",
@@ -858,7 +859,7 @@ window.CATALOGO = [
         "Se ha explorado en combinación con Glutatión dentro de líneas de estudio sobre estrés oxidativo cutáneo y envejecimiento celular in vitro."
       ]
     },
-    variantes:[ {mg:"10 mg",vials:10,precio:1122} ] },
+    variantes:[ {mg:"10 mg",vials:10,precio:750} ] },
   { sku:"VIP", nombre:"VIP", initials:"VP", linea:"investigacion", frio:true,
     obj:["inmunidad","cognicion"],
     descripcion:"Péptido intestinal vasoactivo de investigación in vitro. Material de referencia.",
@@ -878,7 +879,7 @@ window.CATALOGO = [
         "En líneas de investigación sobre citoprotección y respuesta inflamatoria, se ha estudiado en combinación con ARA-290 (Cibinetida)."
       ]
     },
-    variantes:[ {mg:"5 mg",vials:10,precio:1682},{mg:"10 mg",vials:10,precio:2382} ] },
+    variantes:[ {mg:"5 mg",vials:10,precio:850},{mg:"10 mg",vials:10,precio:1150} ] },
 
   /* ===================== PREMIUM (mezclas / blends) ===================== */
   { sku:"BBTB", nombre:"Blend BPC-157 + TB-500", initials:"BT", linea:"premium", frio:true,
@@ -901,7 +902,7 @@ window.CATALOGO = [
         "El Agua bacteriostática es el insumo típico empleado para la reconstitución de ambos componentes de esta mezcla."
       ]
     },
-    variantes:[ {mg:"10 mg (5+5)",vials:10,precio:2558},{mg:"20 mg (10+10)",vials:10,precio:4766} ] },
+    variantes:[ {mg:"10 mg (5+5)",vials:10,precio:1250},{mg:"20 mg (10+10)",vials:10,precio:2350} ] },
   { sku:"GLOW", nombre:"Glow Blend (BPC + GHK-Cu + TB)", initials:"GW", linea:"premium", frio:true,
     obj:["recuperacion","piel"],
     descripcion:"Mezcla de investigación (TB-500 10 mg + BPC-157 10 mg + GHK-Cu 50 mg). Uso de laboratorio.",
@@ -922,7 +923,7 @@ window.CATALOGO = [
         "El Agua bacteriostática se utiliza como solvente estándar para reconstituir esta mezcla de tres péptidos."
       ]
     },
-    variantes:[ {mg:"70 mg",vials:10,precio:5080} ] },
+    variantes:[ {mg:"70 mg",vials:10,precio:1950} ] },
   { sku:"KLW", nombre:"Blend KLW (GHK + TB + BPC + KPV)", initials:"KW", linea:"premium", frio:true,
     obj:["recuperacion"],
     descripcion:"Mezcla de investigación (GHK-Cu 50 + TB 10 + BPC 10 + KPV 10). Uso de laboratorio.",
@@ -943,7 +944,7 @@ window.CATALOGO = [
         "El Agua bacteriostática es el solvente de referencia utilizado para reconstituir los cuatro componentes de esta mezcla."
       ]
     },
-    variantes:[ {mg:"80 mg",vials:10,precio:7078} ] },
+    variantes:[ {mg:"80 mg",vials:10,precio:3200} ] },
   { sku:"CJCIPA", nombre:"Blend CJC-1295 + Ipamorelin", initials:"CP", linea:"premium", frio:true,
     obj:["hormonal","sueno"],
     descripcion:"Mezcla de investigación (CJC-1295 sin DAC 5 mg + Ipamorelin 5 mg). Material de referencia.",
@@ -964,7 +965,7 @@ window.CATALOGO = [
         "El Agua bacteriostática es el insumo estándar empleado para la reconstitución de ambos componentes de esta mezcla."
       ]
     },
-    variantes:[ {mg:"10 mg (5+5)",vials:10,precio:2734} ] },
+    variantes:[ {mg:"10 mg (5+5)",vials:10,precio:1350} ] },
   { sku:"CAGSEM", nombre:"Blend Cagrilintide + Semaglutide", initials:"CS", linea:"premium", frio:true,
     obj:["perdida-peso"],
     descripcion:"Mezcla de investigación (Cagrilintide 5 mg + Semaglutide 5 mg). Material de referencia.",
@@ -985,7 +986,7 @@ window.CATALOGO = [
         "El Agua bacteriostática es el solvente estándar empleado para reconstituir ambos componentes de esta mezcla."
       ]
     },
-    variantes:[ {mg:"10 mg (5+5)",vials:10,precio:3540} ] },
+    variantes:[ {mg:"10 mg (5+5)",vials:10,precio:1750} ] },
 
   /* ===================== LABORATORIO (insumos) ===================== */
   { sku:"BAC", nombre:"Agua bacteriostática", initials:"BW", linea:"laboratorio", frio:false,
@@ -1008,5 +1009,5 @@ window.CATALOGO = [
         "También se utiliza para reconstituir compuestos de la línea hormonal en investigación, como Ipamorelin o Sermorelin, antes de su empleo en protocolos de laboratorio."
       ]
     },
-    variantes:[ {mg:"3 ml",vials:10,precio:350},{mg:"10 ml",vials:10,precio:526} ] }
+    variantes:[ {mg:"3 ml",vials:10,precio:150},{mg:"10 ml",vials:10,precio:200} ] }
 ];

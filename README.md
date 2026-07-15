@@ -11,8 +11,9 @@ también funcionaría igual en Netlify, Vercel, o dentro de una página de Shopi
 
 > ⚠️ **Importante:** revisa `legal.html` con un abogado antes de vender — sobre todo la
 > lista de productos (algunos llevan nombre de fármacos de prescripción) y el marco de
-> "solo investigación". Los **precios** en `catalog.js` ya llevan margen (x2 sobre el
-> costo de mayoreo original), pero no se revisaron producto por producto.
+> "solo investigación". Los **precios** en `catalog.js` son tu lista de venta final por
+> vial, definida producto por producto (ya incluyen margen sobre costo de adquisición y
+> envío nacional) — no son precio de mayoreo.
 
 ### Qué se cargó (desde el "Product Catalog" del proveedor)
 - **46 péptidos liofilizados** con **92 concentraciones** (Tirzepatide, Retatrutide,
