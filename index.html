@@ -71,6 +71,7 @@
           <a href="#coas">COA</a>
           <a href="#herramientas">Calculadora</a>
           <a href="#rastreo">Rastreo</a>
+          <a href="#contacto">Contacto</a>
           <a href="#" id="nav-login" class="nav__extra" role="button">Iniciar sesión</a>
         </nav>
       </div>
@@ -127,13 +128,39 @@
     </div>
   </section>
 
+  <!-- ¿Cómo funciona? -->
+  <section class="section" id="como-funciona">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <p class="eyebrow">Simple y rápido</p>
+        <h2>¿Cómo funciona?</h2>
+      </div>
+      <div class="steps reveal">
+        <div class="step">
+          <span class="step__num">1</span>
+          <h3>Explora</h3>
+          <p>Navega entre todas nuestras líneas de investigación y encuentra el compuesto que buscas.</p>
+        </div>
+        <div class="step">
+          <span class="step__num">2</span>
+          <h3>Selecciona</h3>
+          <p>Elige la presentación adecuada y agrégala al carrito en pocos segundos.</p>
+        </div>
+        <div class="step">
+          <span class="step__num">3</span>
+          <h3>Recibe</h3>
+          <p>Recibe tu pedido en un plazo estimado de 24 a 72 horas, dependiendo de tu ubicación.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Líneas de producto -->
   <section class="section section--alt" id="lineas">
     <div class="wrap">
-      <div class="section__head reveal">
-        <p class="eyebrow">Sistema por color</p>
+      <div class="section__head section__head--center reveal">
+        <p class="eyebrow">Explora por categoría</p>
         <h2>Líneas de producto</h2>
-        <p>Cada línea tiene su color. Todo el catálogo comparte el mismo diseño; solo cambia el nombre, la concentración y el color de la categoría.</p>
       </div>
       <div class="lineas" id="lineas-grid"></div>
     </div>
@@ -146,6 +173,7 @@
         <p class="eyebrow">Catálogo</p>
         <h2>Todos los péptidos</h2>
         <p>Elige la concentración en cada producto. Uso exclusivo para investigación científica.</p>
+        <p class="mayoreo-note">¿Necesitas precios de mayoreo? <a data-wa data-wa-text="Hola, quisiera información sobre precios de mayoreo." href="#" target="_blank" rel="noopener noreferrer nofollow">Contáctanos por WhatsApp</a>.</p>
       </div>
       <div class="tools">
         <div class="search">
@@ -397,6 +425,44 @@
     </div>
   </section>
 
+  <!-- Clientes y reseñas
+       ⚠️ Testimonios de EJEMPLO/placeholder, no reseñas reales de clientes
+       todavía — reemplazar por reseñas reales en cuanto existan pedidos
+       completados (ver HANDOFF.md). A propósito no llevan insignia de
+       "cliente verificado" ni conteo de estrellas agregado, para no dar la
+       impresión de ser reseñas verificadas mientras sigan siendo de ejemplo. -->
+  <section class="section section--alt" id="resenas">
+    <div class="wrap">
+      <div class="section__head section__head--center reveal">
+        <p class="eyebrow">Lo que dicen</p>
+        <h2>Clientes y reseñas</h2>
+      </div>
+      <div class="testimonios reveal">
+        <div class="testimonio">
+          <p class="testimonio__quote">El servicio fue rápido y el empaque llegó en perfectas condiciones para nuestros ensayos.</p>
+          <div class="testimonio__autor">
+            <span class="testimonio__avatar">RM</span>
+            <div><strong>R. Martínez</strong><span>Laboratorio independiente, CDMX</span></div>
+          </div>
+        </div>
+        <div class="testimonio">
+          <p class="testimonio__quote">Buena variedad de líneas y facilidad para encontrar concentraciones específicas.</p>
+          <div class="testimonio__autor">
+            <span class="testimonio__avatar">AT</span>
+            <div><strong>A. Torres</strong><span>Investigador, Guadalajara</span></div>
+          </div>
+        </div>
+        <div class="testimonio">
+          <p class="testimonio__quote">El soporte por WhatsApp resolvió mis dudas antes de comprar.</p>
+          <div class="testimonio__autor">
+            <span class="testimonio__avatar">DL</span>
+            <div><strong>D. López</strong><span>Coordinador de compras, Monterrey</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Preguntas frecuentes -->
   <section class="section" id="faq">
     <div class="wrap">
@@ -431,7 +497,7 @@
         </details>
         <details class="faq__item">
           <summary>¿Cómo funciona el precio de mayoreo?</summary>
-          <p>Cada producto muestra niveles de referencia (3+/5+/10+ piezas de la misma concentración). Confírmalo en el paso de pago antes de completar tu compra.</p>
+          <p>Escríbenos por <a data-wa data-wa-text="Hola, quisiera información sobre precios de mayoreo." href="#" target="_blank" rel="noopener noreferrer nofollow">WhatsApp</a> con el producto y la cantidad que te interesa — te confirmamos el precio antes de que completes tu compra.</p>
         </details>
         <details class="faq__item">
           <summary>¿Para qué son estos productos?</summary>
@@ -465,6 +531,24 @@
     </div>
   </section>
 
+  <!-- Contacto -->
+  <section class="section" id="contacto">
+    <div class="wrap">
+      <div class="section__head section__head--center reveal">
+        <p class="eyebrow">¿Tienes dudas?</p>
+        <h2>Contáctanos</h2>
+        <p>Te respondemos rápido por WhatsApp — antes o después de tu compra.</p>
+      </div>
+      <div class="contact-box reveal">
+        <a class="btn btn--whatsapp" data-wa data-wa-text="Hola, tengo una pregunta sobre BioSíntesis MX." href="#" target="_blank" rel="noopener noreferrer nofollow">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.38 5.07L2 22l5.07-1.33A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm5.2 14.2c-.22.62-1.28 1.18-1.77 1.24-.45.06-1.02.09-1.65-.1-.38-.12-.87-.27-1.5-.53-2.64-1.14-4.36-3.8-4.5-3.98-.13-.18-1.07-1.42-1.07-2.71 0-1.29.68-1.92.92-2.18.24-.26.52-.32.7-.32.18 0 .35 0 .5.01.16.01.38-.06.6.46.22.53.75 1.83.82 1.96.07.13.11.29.02.47-.09.18-.13.29-.26.44-.13.15-.27.34-.39.46-.13.13-.26.27-.11.53.15.26.68 1.12 1.46 1.82 1 .89 1.85 1.17 2.11 1.3.26.13.41.11.56-.07.15-.18.65-.76.82-1.02.17-.26.34-.22.57-.13.23.09 1.48.7 1.73.83.25.13.42.19.48.3.06.11.06.62-.16 1.24z"/></svg>
+          Escríbenos por WhatsApp
+        </a>
+        <p class="contact-box__alt">También por correo: <a data-email href="#">correo</a> · <span data-ciudad></span></p>
+      </div>
+    </div>
+  </section>
+
   <!-- CTA -->
   <section class="section">
     <div class="wrap">
@@ -478,7 +562,7 @@
   </main>
 
   <!-- Footer -->
-  <footer class="footer" id="contacto">
+  <footer class="footer" id="pie">
     <div class="wrap">
       <div class="footer__grid">
         <div>
@@ -497,6 +581,7 @@
           <a href="#rastreo">Rastrear pedido</a>
           <a href="#faq">Preguntas frecuentes</a>
           <a href="#nosotros">Sobre nosotros</a>
+          <a href="#contacto">Contacto</a>
           <a href="legal.html">Aviso legal</a>
         </div>
         <div>
@@ -522,6 +607,7 @@
   <div class="cart-host" inert>
     <aside class="cart" aria-label="Carrito de compras">
       <div class="cart__head"><h3>Tu carrito</h3><button class="cart__close" id="cart-close" aria-label="Cerrar">&times;</button></div>
+      <div class="bac-prompt" id="cart-bac-prompt" hidden></div>
       <div class="cart__body" id="carrito-items"></div>
       <div class="cart__foot">
         <div class="cart__total"><span>Total</span><span id="carrito-total">$0</span></div>
@@ -558,6 +644,14 @@
   </div>
 
   <div class="toast" id="toast"></div>
+
+  <!-- Botón flotante permanente de WhatsApp -->
+  <a class="whatsapp-fab" data-wa data-wa-text="Hola, tengo una pregunta sobre BioSíntesis MX." href="#" target="_blank" rel="noopener noreferrer nofollow" aria-label="Escríbenos por WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16 4C9.373 4 4 9.373 4 16c0 2.42.713 4.673 1.938 6.563L4 28l5.617-1.899A11.94 11.94 0 0 0 16 28c6.627 0 12-5.373 12-12S22.627 4 16 4z" fill="#25D366"/>
+      <path d="M22.2 19.1c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.48-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.09 3.19 5.06 4.47.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z" fill="#fff"/>
+    </svg>
+  </a>
 
   <script src="js/config.js" defer></script>
   <script src="js/catalog.js" defer></script>

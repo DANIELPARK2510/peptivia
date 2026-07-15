@@ -25,20 +25,37 @@ también funcionaría igual en Netlify, Vercel, o dentro de una página de Shopi
 - **Buscar por objetivo de investigación** (señalización GLP-1, reparación tisular,
   senescencia celular, neuromodulación…).
 - **Badge de cadena de frío** ❄️ por producto, con filtro dedicado.
-- **Precios por mayoreo** de referencia (3+, 5+, 10+) — ver aviso sobre Shopify más abajo.
-- **Ficha de producto** (`producto.html?sku=XX`) — cada tarjeta del catálogo enlaza a una
-  página dedicada con imagen, selector de concentración, botón "Agregar al carrito" y la
-  sección "Información científica y técnica" (área de investigación, mecanismo de acción,
-  especificaciones técnicas y sinergias) — ver más abajo.
-- **Banner de bienvenida (10% de descuento)** — invita a crear una cuenta y aplica un
-  código de descuento al carrito automáticamente — ver más abajo.
+- **Agregar al carrito directo desde la página principal** — cada tarjeta tiene su propio
+  selector de concentración y botón "Agregar"; no hace falta salir de la página para
+  comprar. Clic en la **imagen** del producto (o en su nombre) abre su ficha completa en
+  una pestaña/página aparte.
+- **Ficha de producto** (`producto.html?sku=XX`) — imagen, selector de concentración,
+  botón "Agregar al carrito", sección "Información científica y técnica" (área de
+  investigación, mecanismo de acción, especificaciones técnicas y sinergias) y
+  **productos relacionados** (misma línea) al final — ver más abajo.
+- **Banner de bienvenida (10% de descuento)** — barra **fija** en la parte inferior,
+  visible durante toda la navegación (no se puede cerrar para siempre); invita a crear
+  una cuenta y aplica un código de descuento al carrito automáticamente — ver más abajo.
+- **Botón flotante de WhatsApp** — fijo en la esquina inferior derecha, en todas las
+  páginas.
+- **Recomendación de agua bacteriostática** — al agregar un péptido (que no sea agua
+  bacteriostática) y si todavía no está en el carrito, aparece un aviso dentro del
+  carrito con dos botones: agregarla o "ya tengo".
+- **Miniatura real en el carrito** — ya no son solo iniciales: cada artículo muestra la
+  imagen del vial de su línea.
+- **Mayoreo por WhatsApp** — ya no hay una tabla de precios por cantidad en cada
+  tarjeta; en su lugar, un texto discreto invita a escribir por WhatsApp.
+- **Sección "¿Cómo funciona?"** (Explora → Selecciona → Recibe) y **"Clientes y
+  reseñas"** — ver aviso importante sobre esta última en §Cumplimiento más abajo.
 - **Centro de certificados (COA)** — arma una solicitud por correo/WhatsApp (no inventa
   datos de pureza/lote).
 - **Rastrear pedido** — abre el rastreo de la paquetería con tu número de guía.
+- **Sección de Contacto** con botón de WhatsApp, además del botón flotante.
 - **Marca "BioSíntesis MX"** — nombre y logo (antes "Péptidos MX", luego "Peptivia").
 - **Inicio de sesión** — ícono de perfil en el encabezado (cuenta de cliente de Shopify).
-- **Verificación de edad** — checkboxes obligatorios (18+ e investigación) antes de
-  entrar, con foco atrapado dentro del modal (no se puede tabular fuera de él).
+- **Verificación de edad y uso de investigación** — aparece **siempre**, en cada visita,
+  con checkboxes obligatorios (18+ e investigación) y foco atrapado dentro del modal — a
+  propósito ya no se recuerda la aceptación anterior (ver §4).
 - **Sección "¿Qué son los péptidos?"** — educativa, con ilustración de cadena de
   aminoácidos.
 - **FAQ, "Sobre nosotros" y sección de envíos** con paqueterías/tiempos/cadena de frío.
@@ -133,10 +150,11 @@ Shopify tarde en responder — solo el botón de pago espera esa conexión.
    descripción, precio en MXN) — nunca lo reemplaza por el de Shopify. Solo usa Shopify
    por detrás para: (a) encontrar el `variantId` de cada concentración por SKU, y (b)
    crear el carrito/checkout real cuando el cliente da clic en "Pagar ahora".
-8. **Descuentos de mayoreo:** el sitio muestra precios de referencia (3+/5+/10+) pero
-   **no los aplica automáticamente en el cobro** — configura descuentos automáticos
-   equivalentes en el Admin de Shopify (*Descuentos → Crear descuento → Automático*) o
-   el cliente pagará el precio de lista completo.
+8. **Mayoreo:** el sitio ya no muestra precios de referencia por cantidad en cada
+   tarjeta — en su lugar invita a escribir por WhatsApp. Si quieres ofrecer mayoreo de
+   verdad, la forma correcta sigue siendo un descuento automático en el Admin de
+   Shopify (*Descuentos → Crear descuento → Automático*) que confirmes tú mismo por ese
+   mismo canal antes de cobrar.
 
 ---
 
@@ -222,19 +240,12 @@ Los objetivos disponibles están en `window.OBJETIVOS` (arriba de `catalog.js`) 
 corporales, a propósito: ver `HANDOFF.md` §4). Agrega una clave nueva ahí y úsala en
 cualquier producto para que aparezca como filtro; mantén el mismo tono al redactarla.
 
-**4) Precios por mayoreo** — un solo lugar controla los niveles de referencia de todo el catálogo:
-
-```js
-window.MAYOREO = [
-  { min:3,  off:0.05, label:"3+"  },  // 3 o más unidades de la misma concentración: 5% de referencia
-  { min:5,  off:0.10, label:"5+"  },
-  { min:10, off:0.15, label:"10+" }
-];
-```
-
-Estos niveles se muestran en la tarjeta de producto como referencia, pero **no se cobran
-solos** — configura un descuento automático equivalente en el Admin de Shopify para que el
-cliente de verdad pague ese precio (ver paso 8 de la sección de Shopify arriba).
+**4) Mayoreo** — ya no hay una tabla de niveles en `catalog.js` (se quitó junto con la
+visualización por tarjeta). El catálogo y `producto.html` muestran en su lugar un texto
+discreto "¿Necesitas precios de mayoreo? Contáctanos por WhatsApp" (usa
+`data-wa`/`data-wa-text`, ver §Cómo cambiar la marca). Si vendes por mayoreo de verdad,
+configúralo como descuento automático en el Admin de Shopify (ver paso 8 arriba) y
+confírmalo tú mismo por WhatsApp antes de que el cliente pague.
 
 ---
 
@@ -257,19 +268,23 @@ cliente de verdad pague ese precio (ver paso 8 de la sección de Shopify arriba)
 
 ## 🔗 Ficha de producto (`producto.html`) — cómo funciona
 
-Cada tarjeta del catálogo enlaza a `producto.html?sku=<SKU>` (clic en el nombre, o en
-cualquier parte de la tarjeta salvo el selector de concentración y el botón "Agregar").
-Es **una sola plantilla** para los 46 productos — no hay 46 archivos HTML: `js/producto.js`
-lee el `sku` de la URL, busca el producto en `window.CATALOGO` y pinta:
+Cada tarjeta del catálogo enlaza a `producto.html?sku=<SKU>` al hacer clic en su **imagen**
+o en su **nombre** (el resto de la tarjeta — descripción, selector de concentración, botón
+"Agregar" — no navega a propósito: agregar al carrito debe poder hacerse sin salir de la
+página principal). Es **una sola plantilla** para los 46 productos — no hay 46 archivos
+HTML: `js/producto.js` lee el `sku` de la URL, busca el producto en `window.CATALOGO` y
+pinta:
 
 - La misma imagen/color de línea que la tarjeta del catálogo.
-- Un selector de concentración (si el producto tiene más de una) que actualiza precio,
-  mayoreo y disponibilidad al cambiar.
+- Un selector de concentración (si el producto tiene más de una) que actualiza precio y
+  disponibilidad al cambiar.
 - El botón **"Agregar al carrito"**, que respeta la concentración elegida (usa
   `window.PMX.agregarPorIndice`, el mismo mecanismo que las tarjetas del catálogo).
 - La sección **"Información científica y técnica"**: descripción, área de investigación,
   mecanismo de acción, especificaciones técnicas y sinergias — todo viene del campo
   `cientifico` de cada producto en `js/catalog.js`.
+- **Productos relacionados** al final: hasta 4 productos de la misma línea (excluyendo el
+  actual), como mini-tarjetas que enlazan a su propia ficha.
 
 **Para agregar/editar la ficha científica de un producto**, edita su bloque en
 `js/catalog.js` y agrega/ajusta:
@@ -291,11 +306,13 @@ cientifico:{
 
 ## 🎁 Descuento de bienvenida (10% en la primera compra) — cómo funciona
 
-El banner que aparece arriba del sitio invita a **crear una cuenta** (página de registro
-de Shopify — este sitio no maneja contraseñas, igual que "Iniciar sesión") y, si el
-visitante acepta, el sitio recuerda esa elección y **envía el código de descuento dentro
-del carrito de pago** automáticamente (`discountCodes` en la mutación `cartCreate` de la
-Storefront API, ver `pagar()` en `js/store.js`).
+Una **barra fija en la parte inferior de la pantalla**, visible en todas las páginas
+durante toda la navegación (pedido explícito: ya no tiene botón para cerrarla para
+siempre) invita a **crear una cuenta** (página de registro de Shopify — este sitio no
+maneja contraseñas, igual que "Iniciar sesión"). Si el visitante acepta, el sitio recuerda
+esa elección (la barra cambia su texto a "descuento activo") y **envía el código de
+descuento dentro del carrito de pago** automáticamente (`discountCodes` en la mutación
+`cartCreate` de la Storefront API, ver `pagar()` en `js/store.js`).
 
 Se configura en `js/config.js` → `promoBienvenida`:
 
@@ -335,6 +352,15 @@ El **rastreo real y automático** lo envía Shopify por correo en cuanto generas
 Si activas cuentas de cliente en Shopify, el botón "Ver mis pedidos" enlaza a
 `https://tu-tienda.myshopify.com/account`.
 
+## 🧴 Carrito: miniatura real y recomendación de agua bacteriostática
+
+Cada artículo del carrito muestra la imagen/color de línea real del producto (busca el
+SKU en `window.CATALOGO` al pintar el carrito), no solo iniciales — ver `citemThumbHTML()`
+en `js/store.js`. Además, si agregas cualquier péptido (que no sea el agua bacteriostática
+misma) y todavía no la tienes en el carrito, aparece un aviso arriba de la lista con dos
+botones: "Agregar agua bacteriostática" o "Ya tengo agua bacteriostática" (esto último la
+oculta por el resto de la sesión, sin guardarse entre visitas).
+
 ---
 
 ## ☁️ Cómo publicarla en internet
@@ -367,6 +393,24 @@ Este sitio incluye, de forma intencional, medidas de cumplimiento:
   almacenamiento y certificados — refuerza que son reactivos de laboratorio, no medicamentos.
 - Página `legal.html` con referencia a **COFEPRIS** y a la Ley General de Salud, sin notas
   internas visibles al público.
+- **Verificación de edad/investigación siempre visible** — a partir de esta sesión, el
+  modal aparece en cada visita (ya no se recuerda la aceptación para saltárselo).
+
+> ⚠️ **Pendiente de tu decisión — sección "Clientes y reseñas":** los 3 testimonios que
+> se agregaron son de **ejemplo/placeholder** (pediste "reales o de ejemplo" y el sitio
+> aún no tiene pedidos completados de los que sacar reseñas reales). A propósito no
+> llevan insignia de "cliente verificado" ni conteo de estrellas agregado — eso sí
+> cruzaría la línea de publicidad engañosa que ya causó problemas antes en este sitio
+> (COA falsos, ver más abajo). **Reemplázalos por reseñas reales en cuanto existan**
+> (`#resenas` en `index.html`); mientras tanto, considera si quieres dejarlos así o
+> agregar una etiqueta visible de "ejemplo".
+>
+> ⚠️ **Revisa el tiempo de entrega de "¿Cómo funciona?":** el paso "Recibe" dice
+> *"24 a 72 horas"*, pero la sección "Envíos" y el FAQ siguen diciendo *"1–3 días hábiles
+> zona metropolitana, 3–6 días hábiles resto del país"* (hasta 6 días = 144 horas). Son
+> dos cifras distintas para lo mismo en la misma página — decide cuál es la real y
+> actualiza la otra antes de publicar, para no prometerle al cliente un tiempo que no
+> vas a cumplir.
 
 **No soy abogado.** Antes de operar comercialmente, valida con un profesional legal y con COFEPRIS
 la clasificación de cada producto (varios llevan nombre de fármacos de prescripción) y los

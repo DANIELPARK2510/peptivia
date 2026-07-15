@@ -24,6 +24,31 @@
   function listaHTML(items) {
     return "<ul>" + (items || []).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>";
   }
+  // Productos relacionados: mismos línea, sin contar el producto actual, máx. 4.
+  function relacionadosHTML(p) {
+    var relacionados = (window.CATALOGO || [])
+      .filter(function (x) { return x.linea === p.linea && String(x.sku) !== String(p.sku); })
+      .slice(0, 4);
+    if (!relacionados.length) return "";
+    var money = (window.PMX && window.PMX.money) ? window.PMX.money : function (n) { return "$" + n; };
+    var tarjetas = relacionados.map(function (rp) {
+      var li = (window.PMX && window.PMX.lineaInfo(rp.linea)) || { nombre: "General" };
+      var img = (window.PMX && window.PMX.imagenProducto) ? window.PMX.imagenProducto(rp) : (rp.imagen || li.img || "");
+      var lineaStyle = (window.PMX && window.PMX.lineaStyle) ? window.PMX.lineaStyle(rp.linea, li) : "";
+      var precio = (rp.variantes && rp.variantes[0]) ? rp.variantes[0].precio : 0;
+      return '<a class="rel-card" style="' + lineaStyle + '" href="producto.html?sku=' + encodeURIComponent(rp.sku) + '">' +
+          '<div class="rel-card__img"><img loading="lazy" decoding="async" src="' + img + '" alt="' + esc(li.nombre) + ' — ' + esc(rp.nombre) + '"></div>' +
+          '<div class="rel-card__body">' +
+            '<h3>' + esc(rp.nombre) + '</h3>' +
+            '<span class="rel-card__price">' + money(precio) + ' <small>MXN</small></span>' +
+          '</div>' +
+        '</a>';
+    }).join("");
+    return '<section class="relacionados" aria-labelledby="relacionados-h">' +
+        '<h2 id="relacionados-h">Productos relacionados</h2>' +
+        '<div class="relacionados__grid">' + tarjetas + '</div>' +
+      '</section>';
+  }
 
   var producto = null;
   var variantIndex = 0;
@@ -90,8 +115,12 @@
     var lineaStyle = (window.PMX && window.PMX.lineaStyle) ? window.PMX.lineaStyle(p.linea, li) : "";
     var lineIcon = (window.PMX && window.PMX.lineIcon) ? window.PMX.lineIcon(li) : "";
     var money = (window.PMX && window.PMX.money) ? window.PMX.money : function (n) { return "$" + n; };
-    var mayoreoHTML = (window.PMX && window.PMX.mayoreoHTML) ? window.PMX.mayoreoHTML(p.sku, v.precio) : "";
     var estaAgotado = agotado(v);
+    // Se arma el enlace de WhatsApp directamente aquí (no con data-wa): este
+    // bloque se inyecta después de que store.js ya corrió pintarNegocio(), así
+    // que un data-wa nuevo no se conectaría solo (mismo patrón que coa.js).
+    var waHref = CFG.whatsapp ? "https://wa.me/" + CFG.whatsapp + "?text=" + encodeURIComponent("Hola, quisiera información sobre precios de mayoreo.") : "#";
+    var mayoreoNote = '<p class="mayoreo-note">¿Necesitas precios de mayoreo? <a href="' + esc(waHref) + '" target="_blank" rel="noopener noreferrer nofollow">Contáctanos por WhatsApp</a>.</p>';
 
     var conc = p.variantes.length > 1
       ? '<div class="conc"><select class="conc__select" id="producto-conc" aria-label="Elegir concentración de ' + esc(p.nombre) + '">' +
@@ -115,7 +144,7 @@
           (p.frio ? '<span class="card__cold">' + coldSVG() + 'Cadena de frío</span>' : '') +
           '<p class="producto__desc">' + esc(p.descripcion || '') + '</p>' +
           conc +
-          '<div id="producto-mayoreo">' + mayoreoHTML + '</div>' +
+          mayoreoNote +
           '<div class="producto__price-row">' +
             '<span class="producto__price" id="producto-price">' + money(v.precio) + ' <small>MXN</small></span>' +
             '<button type="button" class="btn" id="producto-add"' + (estaAgotado ? " disabled" : "") + '>' + (estaAgotado ? "Agotado" : "Agregar al carrito") + '</button>' +
@@ -132,7 +161,8 @@
           '<div class="cientifico-block"><h3>Sinergias</h3>' + listaHTML(c.sinergias) + '</div>' +
         '</div>' +
         '<p class="cientifico__legal">' + esc(CFG.avisoInvestigacion || '') + '</p>' +
-      '</section>';
+      '</section>' +
+      relacionadosHTML(p);
 
     var sel = $("#producto-conc"); if (sel) sel.addEventListener("change", function () { variantIndex = parseInt(sel.value, 10) || 0; render(); });
     var addBtn = $("#producto-add"); if (addBtn) addBtn.addEventListener("click", function () {

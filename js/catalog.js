@@ -66,13 +66,6 @@ window.OBJETIVOS = {
   "inmunidad": "Inmunología"
 };
 
-/* --- MAYOREO: niveles de descuento por cantidad (misma concentración) --- */
-window.MAYOREO = [
-  { min:3,  off:0.05, label:"3+"  },
-  { min:5,  off:0.10, label:"5+"  },
-  { min:10, off:0.15, label:"10+" }
-];
-
 /* --- Productos (variantes = concentraciones; vials = piezas por paquete) ---
    obj  = objetivos (para el filtro "buscar por objetivo")
    frio = requiere cadena de frío en el envío                                */

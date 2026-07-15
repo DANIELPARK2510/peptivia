@@ -3,10 +3,21 @@
 Documento de traspaso. Léelo antes de tocar el proyecto si retomas esto en otra sesión,
 otra computadora, o lo pasas a alguien más.
 
-**Última actualización:** 2026-07-14. Commit de esta sesión: quitó el modo oscuro, movió
-"Legal" del menú al pie, agregó un banner de descuento de bienvenida (10%) y una ficha de
-producto por SKU (`producto.html`) con contenido científico para los 46 productos — ver
-§2, §4 y §11 (bugs no obvios de esta sesión). Sigue subido a `origin/master` desde
+**Última actualización:** 2026-07-14. Dos rondas de cambios en la misma fecha:
+
+1. Quitó el modo oscuro, movió "Legal" del menú al pie, agregó un banner de descuento de
+   bienvenida (10%) y una ficha de producto por SKU (`producto.html`) con contenido
+   científico para los 46 productos.
+2. Rediseño de UX: agregar al carrito directo desde la página principal (clic en la
+   imagen/nombre del producto abre su ficha completa, el resto de la tarjeta ya no
+   navega), el aviso de edad/investigación ahora aparece **siempre** (ya no se recuerda
+   la aceptación), se quitó la tabla de mayoreo por tarjeta (ahora es un texto que invita
+   a WhatsApp), el banner de descuento pasó a ser una **barra fija** en la parte inferior
+   (ya no se puede cerrar para siempre), botón flotante de WhatsApp, miniatura real +
+   recomendación de agua bacteriostática en el carrito, y nuevas secciones (¿Cómo
+   funciona?, Clientes y reseñas, Contacto, productos relacionados en la ficha).
+
+Ver §2, §4 y §11/§12 (bugs no obvios). Sigue subido a `origin/master` desde
 `371a39a`/`fda2809` (auditoría de preventa anterior); todo lo de este documento ya refleja
 el estado más reciente, no una lista de pendientes.
 
@@ -47,12 +58,21 @@ para vender péptidos de grado investigación en México. El checkout real corre
 - Imágenes genéricas por línea (foto real de frasco por categoría, WebP, ~30 KB c/u) con
   una tarjeta de color que se revela con el nombre/concentración del producto al pasar el
   cursor (o al tocar, en móvil).
-- Carrito: agregar/quitar/cambiar cantidad, botón de eliminar por artículo. El total
-  **no aplica el descuento de mayoreo automáticamente** (ver nota abajo) y se limpia justo
-  al entregar la compra a Shopify (no al volver — este sitio no tiene forma confiable de
-  detectar un pago exitoso sin backend, ver `js/store.js` función `pagar()`).
-- Modal de verificación de edad + investigación con **focus-trap** y foco inicial en el
-  primer checkbox — no se puede cerrar salvo con "Confirmo y acepto" o "Salir".
+- Carrito: agregar/quitar/cambiar cantidad, botón de eliminar por artículo. Se limpia
+  justo al entregar la compra a Shopify (no al volver — este sitio no tiene forma
+  confiable de detectar un pago exitoso sin backend, ver `js/store.js` función `pagar()`).
+  Cada artículo muestra la **imagen real del vial/línea** (no solo iniciales — busca el
+  producto en `state.products` por SKU al pintar, ver `citemThumbHTML()`).
+- **Recomendación de agua bacteriostática:** al agregar cualquier péptido (que no sea BAC)
+  y si BAC no está ya en el carrito, aparece un aviso arriba de la lista con "Agregar agua
+  bacteriostática" / "Ya tengo agua bacteriostática" (`state.bacPromptDismissed`, solo en
+  memoria — no persiste entre recargas).
+- **Modal de verificación de edad + investigación:** aparece **siempre**, en cada carga de
+  página, aunque ya se haya aceptado antes — pedido explícito, `gate()` en `store.js` ya
+  no consulta `localStorage` para decidir si mostrarlo (sigue guardando la aceptación por
+  si hace falta un registro, solo que ya no la usa para saltárselo). Tiene **focus-trap**
+  y foco inicial en el primer checkbox — no se puede cerrar salvo con "Confirmo y acepto"
+  o "Salir".
 - Menú móvil y carrito con focus-trap, `inert` cuando están cerrados, y devuelven el foco
   al botón que los abrió.
 - **Solo tema claro** — se quitó el modo oscuro a propósito (ver §4, decisión de esta
@@ -67,15 +87,22 @@ para vender péptidos de grado investigación en México. El checkout real corre
   técnicas, sinergias) — viene del campo `cientifico` de cada producto en `catalog.js`.
   SKU inválido o ausente en la URL → mensaje "Producto no encontrado" con link al catálogo
   (no crashea, no redirige solo).
-- **Banner de bienvenida (10% en la primera compra)** — invita a crear cuenta en la página
-  de registro de Shopify (`/account/register`, igual que "Iniciar sesión" abre
-  `/account/login`: este sitio no maneja contraseñas propias) y, si se acepta, envía el
-  código de descuento (`js/config.js` → `promoBienvenida.codigo`, hoy `BIENVENIDA10`)
-  dentro de `discountCodes` al crear el carrito de pago. **El código en sí hay que
-  crearlo en el Admin de Shopify** con "Limitar a un uso por cliente" — este sitio no
-  tiene backend propio para verificar "primera compra" por su cuenta, se apoya en esa
-  restricción de Shopify. Estado (ofrecido/aceptado/descartado) en `localStorage`
-  (`pmx_promo_v1`); si se descarta, no se vuelve a mostrar.
+- **Banner de bienvenida (10% en la primera compra)** — pedido explícito de esta sesión:
+  ya no es un banner arriba de la página que se puede cerrar para siempre, es una **barra
+  fija (`position:fixed`) en la parte inferior**, visible en las 3 páginas
+  (index/producto/legal) durante toda la navegación — **ya no tiene botón de cerrar**.
+  Invita a crear cuenta en la página de registro de Shopify (`/account/register`, igual
+  que "Iniciar sesión" abre `/account/login`: este sitio no maneja contraseñas propias) y,
+  si se acepta, la barra cambia su texto a "descuento activo" y el sitio envía el código
+  (`js/config.js` → `promoBienvenida.codigo`, hoy `BIENVENIDA10`) dentro de
+  `discountCodes` al crear el carrito de pago. **El código en sí hay que crearlo en el
+  Admin de Shopify** con "Limitar a un uso por cliente" — este sitio no tiene backend
+  propio para verificar "primera compra" por su cuenta, se apoya en esa restricción de
+  Shopify. Estado (`ofrecido`/`aceptado`, ya no existe `descartado`) en `localStorage`
+  (`pmx_promo_v1`). `body.has-promo-bar` reserva espacio abajo de la página y desplaza el
+  botón flotante de WhatsApp para que no se encimen.
+- **Botón flotante de WhatsApp** — fijo en la esquina inferior derecha, en las 3 páginas
+  (`.whatsapp-fab`), con mensaje prellenado vía `data-wa-text`.
 - Calculadora de reconstitución — **solo aritmética de concentración** (mg del vial + mL
   de agua → mg/mL y mcg/mL). Ya NO tiene campos de dosis/frecuencia ni la jeringa animada
   (se quitaron: ver §4, eran una señal de uso humano inyectable).
@@ -92,11 +119,14 @@ para vender péptidos de grado investigación en México. El checkout real corre
 - Content-Security-Policy básica (vía `<meta>`) y `rel="noopener noreferrer nofollow"` en
   enlaces externos/WhatsApp.
 
-**⚠️ Nota importante sobre el mayoreo:** las tarjetas muestran precios de referencia por
-cantidad (3+/5+/10+), pero **Shopify no los aplica solo** — hay que configurar descuentos
-automáticos equivalentes en el Admin de Shopify (Descuentos → Automático). Mientras tanto
-el carrito cobra precio de lista completo (no el descontado) para no cobrar de más ni de
-menos de lo que el cliente ve.
+**⚠️ Nota sobre el mayoreo (cambió esta sesión):** ya no hay tabla de precios por cantidad
+en las tarjetas (`window.MAYOREO` se quitó de `catalog.js`, `mayoreoHTML()` se quitó de
+`store.js`). En su lugar, tanto el catálogo como `producto.html` muestran un texto
+discreto ("¿Necesitas precios de mayoreo? Contáctanos por WhatsApp") que abre WhatsApp con
+un mensaje prellenado. Si en algún momento quieres mayoreo real y automático, sigue siendo
+un descuento configurado en el Admin de Shopify (Descuentos → Automático) — pero hoy el
+flujo esperado es que el cliente pregunte por WhatsApp y tú confirmes el precio ahí antes
+de que pague.
 
 **Sigue sin resolverse (decisión o acción del dueño, no de código):**
 - **`js/config.js` sigue con WhatsApp y correo de relleno** (`521000000000` /
@@ -105,8 +135,17 @@ menos de lo que el cliente ve.
   funciona.
 - **Domicilio del responsable** en `ciudad` de `config.js` es genérico
   ("Ciudad de México, México") — el aviso de privacidad debería tener un domicilio real.
-- **Descuentos de mayoreo** — configurarlos en el Admin de Shopify (ver nota arriba) o
-  aceptar que hoy son solo de referencia.
+- **Descuentos de mayoreo** — el sitio ya solo invita a WhatsApp (ver nota arriba); si
+  quieres automatizarlo de verdad, configúralo en el Admin de Shopify.
+- **⚠️ Testimonios de "Clientes y reseñas" son de EJEMPLO**, no reseñas reales (pediste
+  "reales o de ejemplo"; el sitio aún no tiene pedidos completados de los que sacarlas).
+  Reemplázalos en `index.html` (`#resenas`) en cuanto tengas reseñas reales — a propósito
+  no llevan insignia de "verificado" ni estrellas para no parecer reseñas auditadas.
+- **⚠️ Discrepancia de tiempos de entrega:** el nuevo paso "Recibe" de "¿Cómo funciona?"
+  dice *"24 a 72 horas"*; la sección "Envíos" y el FAQ (ambos ya existían) dicen *"1–3 días
+  hábiles zona metropolitana, 3–6 días hábiles resto del país"* (hasta 144 horas). Son dos
+  cifras distintas para lo mismo en la misma página — decide cuál es la real y actualiza
+  la otra antes de publicar.
 - **Validar con la pasarela de pagos** que acepta la venta de péptidos de investigación
   (Shopify Payments / Stripe / PayPal suelen restringir "research chemicals" / GLP-1) —
   confírmalo por escrito antes de aceptar dinero real. Riesgo de que se congelen fondos.
@@ -220,6 +259,31 @@ peptidos-mx/
   laboratorio, distinto del medicamento aprobado; (4) todo en lenguaje "se ha reportado/
   en modelos in vitro", nunca como beneficio garantizado en personas; (5) las sinergias
   solo pueden mencionar productos/blends que existan de verdad en el catálogo.
+- **Aviso de edad/investigación ahora aparece SIEMPRE, en cada visita** — reversión
+  intencional de la decisión anterior ("se recuerda la aceptación"). Pedido explícito de
+  esta sesión. Si en el futuro se quiere volver a recordar la aceptación, basta con
+  restaurar el `if (ok) { m.remove(); return; }` que se quitó de `gate()` en `store.js`
+  (la clave `pmx_ack_v1` en `localStorage` nunca dejó de guardarse, solo dejó de
+  consultarse para decidir si mostrar el modal).
+- **Clic en la tarjeta del catálogo — se redujo a solo la imagen/nombre:** una versión
+  anterior de esta misma sesión hacía que TODA la tarjeta (fuera del selector/botón)
+  navegara a `producto.html`. Se corrigió a propósito para que solo la imagen y el nombre
+  abran la ficha completa — el resto de la tarjeta (descripción, selector, botón Agregar)
+  debe poder usarse sin salir de la página principal, que es exactamente lo que se pidió
+  ("agregar al carrito directo desde la página principal"). De paso se quitó el "peek"
+  táctil (tocar la imagen ya no revela la tarjeta de color, ahora navega directo — mismo
+  comportamiento en escritorio y móvil).
+- **Barra de descuento fija, sin botón de cerrar:** pedido explícito ("visible durante
+  toda la navegación"). Antes tenía una × que la ocultaba para siempre vía
+  `localStorage`; ese estado ("descartado") se quitó del todo. Si se quiere volver a
+  permitir cerrarla, hay que decidir si el cierre es solo por esa carga de página o
+  permanente — no reintroducir el estado "descartado" sin pensarlo, ya se decidió quitarlo
+  a propósito.
+- **Testimonios de ejemplo, no reales — ver aviso en §2 "Sigue sin resolverse".** Se
+  redactaron genéricos (nombre abreviado + rol/ciudad, sin insignias de "verificado" ni
+  conteo de estrellas) para no cruzar la línea de publicidad engañosa que ya causó
+  problemas antes en este sitio (COA falsos). No agregues fotos de personas ni nombres
+  completos que puedan parecer de alguien real hasta que sean reseñas reales.
 
 ## 5. Credenciales de Shopify — cómo funciona aquí (importante)
 
@@ -306,10 +370,11 @@ No hay build. Desde la carpeta del proyecto:
 python -m http.server 8000
 ```
 
-y abre `http://127.0.0.1:8000/index.html`. Para limpiar el estado (carrito, modal de
-edad, banner de bienvenida) durante pruebas: `localStorage.clear()` en la consola del
-navegador. Para probar la ficha de producto: `http://127.0.0.1:8000/producto.html?sku=BPC`
-(cualquier SKU de `catalog.js`).
+y abre `http://127.0.0.1:8000/index.html`. El modal de edad/investigación aparece **en
+cada carga de página** sin importar `localStorage` (ver §4) — para limpiar el resto del
+estado (carrito, banner de bienvenida) durante pruebas: `localStorage.clear()` en la
+consola del navegador. Para probar la ficha de producto:
+`http://127.0.0.1:8000/producto.html?sku=BPC` (cualquier SKU de `catalog.js`).
 
 Claves de `localStorage` usadas: `pmx_cart_v2` (carrito), `pmx_ack_v1` (aceptación del
 modal de edad), `pmx_promo_v1` (estado del banner de bienvenida: ofrecido/aceptado/
@@ -357,6 +422,10 @@ porque el mismo tipo de error puede repetirse si se toca código parecido:
    enfocado. Se corrigió dejando `tabindex="-1"` **fijo** en el `<main id="main">` del
    HTML en vez de alternarlo por JS (también sirve para que el skip-link funcione bien).
 
+Ninguno de estos se habría detectado solo leyendo el código — si vuelves a tocar
+contraste, JSON-LD, el menú móvil o el manejo de foco, prueba en navegador de verdad
+(`getComputedStyle`, clicks reales, no solo inspección del código).
+
 ## 11. Bugs no obvios de esta sesión (2026-07-14) — modo oscuro, descuento y ficha de producto
 
 Al llegar a esta sesión ya existía en el árbol de trabajo (sin comitear) un avance parcial
@@ -391,6 +460,26 @@ sin releer el contenido campo por campo contra las reglas de cumplimiento (el se
 si en el futuro aparece código o contenido ya generado que "se ve completo", trátalo como
 un borrador a verificar, no como trabajo terminado.
 
-Ninguno de estos se habría detectado solo leyendo el código — si vuelves a tocar
-contraste, JSON-LD, el menú móvil o el manejo de foco, prueba en navegador de verdad
-(`getComputedStyle`, clicks reales, no solo inspección del código).
+## 12. Bugs no obvios de la segunda ronda (2026-07-14) — UX/carrito/secciones nuevas
+
+1. **`#promo-banner` nunca existió en `producto.html`:** cuando se agregó el banner de
+   descuento (§11, punto 1) se agregó el contenedor a `index.html` y `legal.html`, pero
+   `producto.html` se había creado como archivo aparte y nunca recibió ese `<div>`. El
+   código de `store.js` (`renderPromoBanner()`) hace `if (!cont) return;` así que no
+   crasheaba — simplemente la barra de descuento **nunca se pintaba** en la ficha de
+   producto, sin ningún error en consola. Se detectó probando `producto.html` en
+   navegador y comparando contra `index.html`, no leyendo el código de `store.js` (que es
+   idéntico para las 3 páginas — el bug estaba en el HTML, no en el JS). **Lección:**
+   cuando una funcionalidad se agrega a varias páginas que comparten los mismos scripts,
+   verifica el HTML de *cada* página por separado — el JS "silenciosamente no hace nada"
+   si el contenedor no existe, no avisa.
+2. **Duplicación de texto en este mismo archivo:** al agregar la §11 en la ronda anterior,
+   el párrafo de cierre original de la §10 ("Ninguno de estos se habría detectado...")
+   quedó desplazado *después* de la §11 en vez de quedarse pegado a la §10 — un desliz de
+   edición de texto, no de código, pero vale la pena mencionarlo: al insertar una sección
+   nueva entre el final de una lista y el párrafo de cierre de la sección anterior, revisa
+   que ese párrafo de cierre no se quede huérfano más abajo.
+
+Ninguno de los dos se habría detectado sin releer el archivo/probar cada página por
+separado después de escribir el código — la ficha de producto comparte casi todo el HTML
+con `index.html`/`legal.html`, pero "casi todo" no es "todo".

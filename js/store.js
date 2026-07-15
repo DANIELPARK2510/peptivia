@@ -9,7 +9,6 @@
   var SHOP = CFG.shopify || {};
   var LINEAS = window.LINEAS || {};
   var OBJETIVOS = window.OBJETIVOS || {};
-  var MAYOREO = window.MAYOREO || [];
   var PROMO = CFG.promoBienvenida || {};
   var STORAGE_CART = "pmx_cart_v2";
   var STORAGE_ACK = "pmx_ack_v1";
@@ -24,7 +23,8 @@
     frioOnly: false,
     busqueda: "",
     selected: {},    // sku -> índice de variante elegida
-    promo: "oculto"  // oculto | ofrecido | aceptado
+    promo: "oculto", // oculto | ofrecido | aceptado
+    bacPromptDismissed: false  // "ya tengo agua bacteriostática" — no se vuelve a preguntar esta sesión
   };
 
   function $(s, c) { return (c || document).querySelector(s); }
@@ -75,21 +75,6 @@
         '</g>' +
         '<text x="32" y="18" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="0.3">BioSíntesis MX</text>' +
       '</svg>';
-  }
-
-  /* ---------- Mayoreo (precios por cantidad) ----------
-     Estos precios son SOLO informativos: el checkout lo procesa Shopify, y
-     el descuento por cantidad únicamente se aplica si configuraste un
-     descuento automático equivalente en tu Admin de Shopify. Por eso el
-     carrito NUNCA descuenta el total localmente (ver totalCarrito) — así lo
-     que ve el cliente en el carrito coincide con lo que de verdad se cobra. */
-  function mayoreoHTML(sku, basePrice) {
-    if (!MAYOREO.length) return "";
-    var items = MAYOREO.map(function (t) {
-      return '<b>' + esc(t.label) + ' <em>' + money(basePrice * (1 - t.off)) + '</em></b>';
-    }).join("");
-    return '<div class="mayoreo" id="mayoreo-' + esc(sku) + '"><span>Mayoreo</span>' + items +
-      '<small class="mayoreo__nota">Sujeto a confirmación en el pago</small></div>';
   }
 
   /* ---------- Shopify (opcional) ----------
@@ -176,6 +161,31 @@
     state.selected[sku] = i;
     agregar(sku);
   }
+
+  /* ---------- Recomendación: agua bacteriostática (reconstitución) ----------
+     Se muestra dentro del carrito cuando hay al menos un péptido (algo
+     distinto de BAC) y el agua bacteriostática todavía no está en el
+     carrito. "Ya tengo agua bacteriostática" la oculta por el resto de la
+     sesión (no se vuelve a preguntar hasta recargar la página). */
+  function bacEnCarrito() { return state.cart.some(function (x){ return String(x.sku) === "BAC"; }); }
+  function mostrarPromptBac() {
+    return !state.bacPromptDismissed && !bacEnCarrito() &&
+      state.cart.some(function (x){ return String(x.sku) !== "BAC"; });
+  }
+  function renderBacPrompt() {
+    var cont = $("#cart-bac-prompt"); if (!cont) return;
+    if (!mostrarPromptBac()) { cont.innerHTML = ""; cont.hidden = true; return; }
+    cont.hidden = false;
+    cont.innerHTML =
+      '<p class="bac-prompt__text">💧 ¿Necesitas agua bacteriostática para la reconstitución?</p>' +
+      '<div class="bac-prompt__actions">' +
+        '<button type="button" class="btn btn--sm" id="bac-si">Agregar agua bacteriostática</button>' +
+        '<button type="button" class="btn btn--sm btn--ghost" id="bac-no">Ya tengo agua bacteriostática</button>' +
+      '</div>';
+    var si = $("#bac-si"); if (si) si.addEventListener("click", function(){ agregarPorIndice("BAC", 0); });
+    var no = $("#bac-no"); if (no) no.addEventListener("click", function(){ state.bacPromptDismissed = true; renderBacPrompt(); });
+  }
+
   function eliminarDelCarrito(key) {
     state.cart = state.cart.filter(function (x){ return x.key!==key; });
     guardarCarrito(); renderCarrito();
@@ -232,33 +242,43 @@
     }
   }
 
-  /* ---------- Promoción de bienvenida (10% en la primera compra) ---------- */
+  /* ---------- Promoción de bienvenida (10% en la primera compra) ----------
+     Pedido explícito: barra FIJA en la parte inferior, visible durante toda
+     la navegación — a propósito ya no es descartable para siempre (antes
+     tenía una × que la ocultaba y quedaba oculta por localStorage). Sigue
+     habiendo dos estados: "ofrecido" (invita a registrarse) y "aceptado"
+     (ya se registró, recuerda que el código se aplicará al pagar). */
   function cargarPromo() {
     var v = null; try { v = localStorage.getItem(STORAGE_PROMO); } catch (e) {}
-    state.promo = (v === "aceptado" || v === "descartado") ? v : "ofrecido";
+    state.promo = (v === "aceptado") ? "aceptado" : "ofrecido";
   }
   function guardarPromo() { try { localStorage.setItem(STORAGE_PROMO, state.promo); } catch (e) {} }
   function renderPromoBanner() {
     var cont = $("#promo-banner"); if (!cont) return;
-    if (!(PROMO.activa && PROMO.codigo) || state.promo !== "ofrecido") { cont.innerHTML = ""; cont.hidden = true; return; }
+    if (!(PROMO.activa && PROMO.codigo)) { cont.innerHTML = ""; cont.hidden = true; document.body.classList.remove("has-promo-bar"); return; }
     cont.hidden = false;
+    document.body.classList.add("has-promo-bar");
+    if (state.promo === "aceptado") {
+      cont.innerHTML =
+        '<div class="wrap promo-banner__inner">' +
+          '<p class="promo-banner__text">🎉 <strong>Descuento de bienvenida activo</strong> — el código <strong>' + esc(PROMO.codigo) + '</strong> se aplicará automáticamente al pagar.</p>' +
+        '</div>';
+      return;
+    }
     cont.innerHTML =
       '<div class="wrap promo-banner__inner">' +
         '<p class="promo-banner__text">🎁 <strong>Regístrate y obtén ' + esc(PROMO.porcentaje || 10) + '% de descuento</strong> en tu primera compra — código <strong>' + esc(PROMO.codigo) + '</strong> al pagar.</p>' +
         '<div class="promo-banner__actions">' +
           '<button type="button" class="btn btn--sm" id="promo-registrarse">Crear cuenta y aplicar</button>' +
-          '<button type="button" class="promo-banner__close" id="promo-cerrar" aria-label="Cerrar aviso de promoción">&times;</button>' +
         '</div>' +
       '</div>';
     var rb = $("#promo-registrarse"); if (rb) rb.addEventListener("click", aceptarPromo);
-    var cb = $("#promo-cerrar"); if (cb) cb.addEventListener("click", descartarPromo);
   }
   function aceptarPromo() {
     state.promo = "aceptado"; guardarPromo(); renderPromoBanner(); renderCarrito();
     if (SHOP.dominio) window.open("https://" + SHOP.dominio + "/account/register", "_blank", "noopener,noreferrer");
     flash("Al completar tu registro, el código " + (PROMO.codigo || "") + " se aplica solo al pagar");
   }
-  function descartarPromo() { state.promo = "descartado"; guardarPromo(); renderPromoBanner(); }
 
   /* ---------- Filtros por línea ---------- */
   function lineasPresentes() {
@@ -350,7 +370,6 @@
           coldBadge +
           '<p class="card__desc">'+esc(p.descripcion||"")+'</p>' +
           conc +
-          mayoreoHTML(p.sku, v.precio) +
           '<div class="card__foot">' +
             '<span class="card__price" id="price-'+esc(p.sku)+'">'+money(v.precio)+' <small>MXN</small></span>' +
             '<button type="button" class="btn btn--sm" id="add-'+esc(p.sku)+'" data-add="'+esc(p.sku)+'"'+(agotado?' disabled':'')+'>'+(agotado?'Agotado':'Agregar')+'</button>' +
@@ -361,24 +380,15 @@
 
     $all("[data-add]", grid).forEach(function (b){ b.addEventListener("click", function(){ agregar(b.getAttribute("data-add")); }); });
     $all("[data-conc]", grid).forEach(function (s){ s.addEventListener("change", function(){ elegirConc(s.getAttribute("data-conc"), parseInt(s.value,10)); }); });
-    // En táctil (sin hover) la tarjeta de color se muestra al tocar la imagen del producto.
-    if (window.matchMedia && window.matchMedia("(hover:none)").matches) {
-      $all(".card__img", grid).forEach(function (el){
-        el.addEventListener("click", function(){
-          var card = el.parentElement, on = card.classList.contains("card--peek");
-          $all(".card--peek", grid).forEach(function(c){ c.classList.remove("card--peek"); });
-          if (!on) card.classList.add("card--peek");
-        });
-      });
-    }
-    // Clic en cualquier parte de la tarjeta (fuera del selector, el botón
-    // Agregar y la imagen táctil) lleva a la ficha de producto. El nombre ya
-    // es un <a> real (navegable por teclado/lector de pantalla); esto es una
-    // mejora de conveniencia encima, no el único modo de llegar ahí.
-    $all(".card", grid).forEach(function (card){
-      card.addEventListener("click", function (e){
-        if (e.target.closest("[data-add],.conc__select,.card__img,a")) return;
-        var sku = card.getAttribute("data-sku");
+    // La imagen del producto abre su ficha completa (mismo destino que el
+    // nombre, que ya es un <a> real) — en escritorio y en táctil por igual.
+    // A propósito NO se navega al hacer clic en cualquier otra parte de la
+    // tarjeta (selector de concentración, botón Agregar, descripción...):
+    // agregar al carrito debe poder hacerse sin salir de la página principal.
+    $all(".card__img", grid).forEach(function (el){
+      el.addEventListener("click", function(){
+        var card = el.closest(".card");
+        var sku = card && card.getAttribute("data-sku");
         if (sku) window.location.href = "producto.html?sku=" + encodeURIComponent(sku);
       });
     });
@@ -390,7 +400,6 @@
     var v = p.variantes[i] || {};
     var price = $("#price-"+cssId(sku)); if (price) price.innerHTML = money(v.precio) + ' <small>MXN</small>';
     var rv = $("#reveal-"+cssId(sku)); if (rv) rv.textContent = v.mg || "";
-    var mEl = $("#mayoreo-"+cssId(sku)); if (mEl) mEl.outerHTML = mayoreoHTML(sku, v.precio);
     var sel = $('select[data-conc="'+cssAttr(sku)+'"]'); if (sel) sel.value = String(i);
     var agotado = state.shopifyStatus === "on" && v.disponible === false;
     var addBtn = $("#add-"+cssId(sku));
@@ -407,6 +416,17 @@
   function cssAttr(s){ return String(s).replace(/"/g,'\\"'); }
 
   /* ---------- Carrito UI ---------- */
+  // Miniatura del vial (no solo iniciales): busca el producto por SKU para
+  // reusar la misma imagen/color de línea que se ve en su tarjeta del
+  // catálogo. Si el producto ya no existe en el catálogo (raro: cambiaste
+  // catalog.js con un carrito viejo guardado), cae de vuelta al círculo de
+  // iniciales de siempre.
+  function citemThumbHTML(x) {
+    var p = state.products.filter(function (pp){ return String(pp.sku)===String(x.sku); })[0];
+    if (!p) return '<div class="citem__dot" style="background:'+esc(x.color||"#00B8C4")+'">'+esc((x.initials||"·"))+'</div>';
+    var li = lineaInfo(p.linea);
+    return '<div class="citem__thumb" style="'+lineaStyle(p.linea, li)+'"><img loading="lazy" decoding="async" src="'+imgProductoGenerico(p)+'" alt="'+esc(p.nombre)+'"></div>';
+  }
   function citemDelIcon() {
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>';
   }
@@ -419,6 +439,7 @@
       if (promoAplicable()) { promoNote.hidden = false; promoNote.textContent = "Código " + PROMO.codigo + " (" + (PROMO.porcentaje||10) + "% de descuento) se aplicará automáticamente al pagar."; }
       else promoNote.hidden = true;
     }
+    renderBacPrompt();
     if (!cont) return;
     if (!state.cart.length) {
       cont.innerHTML = '<p class="vacio">Tu carrito está vacío. <a href="#catalogo" class="btn btn--sm btn--ghost" id="cart-empty-goto">Ver catálogo</a></p>';
@@ -427,7 +448,7 @@
     else {
       cont.innerHTML = state.cart.map(function (x) {
         return '<div class="citem">' +
-            '<div class="citem__dot" style="background:'+esc(x.color||"#00B8C4")+'">'+esc((x.initials||"·"))+'</div>' +
+            citemThumbHTML(x) +
             '<div class="citem__info"><strong>'+esc(x.nombre)+'</strong>'+(x.mg?'<span>'+esc(x.mg)+(x.frio?' · ❄️ frío':'')+'</span>':'') +
               '<span class="citem__price">'+money(x.precio)+'</span></div>' +
             '<div class="citem__qty"><button type="button" aria-label="Restar" data-dec="'+esc(x.key)+'">−</button><span>'+x.qty+'</span><button type="button" aria-label="Sumar" data-inc="'+esc(x.key)+'">+</button></div>' +
@@ -510,7 +531,6 @@
       var li = LINEAS[k];
       var n = (window.CATALOGO||[]).filter(function(p){ return p.linea===k; }).length;
       return '<div class="linea" style="'+lineaStyle(k, li)+'" data-goto="'+esc(k)+'">' +
-          '<div class="linea__bar"></div>' +
           '<div class="linea__dot">'+lineIcon(li)+'</div>' +
           '<h3>'+esc(li.nombre)+'</h3><span>'+esc(li.en)+'</span>' +
           '<small>'+(n?n+' productos':'Ver línea')+' →</small>' +
@@ -574,11 +594,14 @@
     document.head.appendChild(script);
   }
 
-  /* ---------- Gate (mayoría de edad + investigación) ---------- */
+  /* ---------- Gate (mayoría de edad + investigación) ----------
+     Pedido explícito: el aviso debe aparecer SIEMPRE al entrar, en cada
+     visita — ya no se salta aunque el visitante lo haya aceptado antes. Se
+     sigue guardando en localStorage (por si en el futuro hace falta un
+     registro de la aceptación), pero ese valor ya no se usa para decidir si
+     se muestra el modal. */
   function gate() {
-    var ok=false; try{ ok = localStorage.getItem(STORAGE_ACK)==="1"; }catch(e){}
     var m = $("#ack"); if (!m) return;
-    if (ok){ m.remove(); return; }
     document.body.classList.add("no-scroll");
     var ageBox = $("#ack-age"), resBox = $("#ack-research"), yesBtn = $("#ack-yes"), noBtn = $("#ack-no");
     function actualizar() {
@@ -622,7 +645,14 @@
     $all("[data-ciudad]").forEach(function(e){ e.textContent=CFG.ciudad||""; });
     $all("[data-year]").forEach(function(e){ e.textContent="2026"; });
     $all("[data-aviso]").forEach(function(e){ e.textContent=CFG.avisoInvestigacion||""; });
-    $all("[data-wa]").forEach(function(e){ if(CFG.whatsapp){ e.href="https://wa.me/"+CFG.whatsapp; e.style.display=""; } else e.style.display="none"; });
+    // data-wa-text (opcional): agrega un mensaje prellenado al enlace de WhatsApp.
+    $all("[data-wa]").forEach(function(e){
+      if (CFG.whatsapp) {
+        var txt = e.getAttribute("data-wa-text");
+        e.href = "https://wa.me/" + CFG.whatsapp + (txt ? "?text=" + encodeURIComponent(txt) : "");
+        e.style.display = "";
+      } else e.style.display = "none";
+    });
   }
 
   function init() {
@@ -670,7 +700,6 @@
     lineaStyle: lineaStyle,
     lineIcon: lineIcon,
     imagenProducto: imgProductoGenerico,
-    mayoreoHTML: mayoreoHTML,
     agregarPorIndice: agregarPorIndice,
     shopifyStatus: function () { return state.shopifyStatus; }
   };
