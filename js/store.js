@@ -375,19 +375,33 @@
             '<span class="card__price" id="price-'+esc(p.sku)+'">'+money(v.precio)+' <small>MXN</small></span>' +
             '<button type="button" class="btn btn--sm" id="add-'+esc(p.sku)+'" data-add="'+esc(p.sku)+'"'+(agotado?' disabled':'')+'>'+(agotado?'Agotado':'Agregar')+'</button>' +
           '</div>' +
+          '<form class="notify" data-notify="'+esc(p.sku)+'"'+(agotado?'':' hidden')+'>' +
+            '<input type="text" class="notify__input" placeholder="Tu correo o WhatsApp" aria-label="Tu correo o WhatsApp para avisarte cuando '+esc(p.nombre)+' esté disponible">' +
+            '<button type="submit" class="btn btn--sm btn--ghost">Avisarme</button>' +
+          '</form>' +
         '</div>' +
       '</article>';
     }).join("");
 
     $all("[data-add]", grid).forEach(function (b){ b.addEventListener("click", function(){ agregar(b.getAttribute("data-add")); }); });
     $all("[data-conc]", grid).forEach(function (s){ s.addEventListener("change", function(){ elegirConc(s.getAttribute("data-conc"), parseInt(s.value,10)); }); });
+    $all("[data-notify]", grid).forEach(function (f){
+      f.addEventListener("submit", function (e){
+        e.preventDefault();
+        var sku = f.getAttribute("data-notify");
+        var p = state.products.filter(function (x){ return String(x.sku)===String(sku); })[0]; if (!p) return;
+        var v = p.variantes[state.selected[sku]||0] || {};
+        var input = $(".notify__input", f);
+        if (avisarDisponibilidad(p.nombre, v.mg, input.value)) input.value = "";
+      });
+    });
     // La imagen Y el resto de la tarjeta (nombre, descripción, precio) abren
     // la ficha completa del producto — solo el selector de concentración y
     // el botón "Agregar" quedan fuera, para poder agregar al carrito sin
     // salir de la página principal.
     $all(".card", grid).forEach(function (card){
       card.addEventListener("click", function (e){
-        if (e.target.closest("[data-add],.conc__select")) return;
+        if (e.target.closest("[data-add],.conc__select,.notify")) return;
         var sku = card.getAttribute("data-sku");
         if (sku) window.location.href = "producto.html?sku=" + encodeURIComponent(sku);
       });
@@ -410,6 +424,8 @@
       var badge = $(".card__soldout", card);
       if (agotado && !badge) { var line = $(".card__line", card); if (line) line.insertAdjacentHTML("afterend", '<span class="card__soldout">Agotado</span>'); }
       else if (!agotado && badge) { badge.remove(); }
+      var form = $('[data-notify="'+cssAttr(sku)+'"]', card);
+      if (form) form.hidden = !agotado;
     }
   }
   function cssId(s){ return (window.CSS && CSS.escape) ? CSS.escape(s) : String(s).replace(/[^a-zA-Z0-9_-]/g,"\\$&"); }
@@ -637,6 +653,18 @@
     t.setAttribute("aria-live", warn?"assertive":"polite");
     clearTimeout(toastTimer); toastTimer=setTimeout(function(){ t.className="toast"; },2600);
   }
+  // Aviso de disponibilidad: no hay backend propio para guardar la solicitud,
+  // así que se envía como mensaje de WhatsApp prellenado al negocio (mismo
+  // patrón sin servidor que el resto del sitio: mayoreo, contacto, cross-sell).
+  function avisarDisponibilidad(nombre, mg, contacto) {
+    contacto = (contacto || "").trim();
+    if (!contacto) { flash("Escribe tu correo o WhatsApp para avisarte", true); return false; }
+    if (!CFG.whatsapp) { flash("Falta configurar el WhatsApp del negocio en js/config.js", true); return false; }
+    var msg = "Hola, quiero que me avisen cuando esté disponible: " + nombre + (mg ? " (" + mg + ")" : "") + ". Mi contacto: " + contacto;
+    window.open("https://wa.me/" + CFG.whatsapp + "?text=" + encodeURIComponent(msg), "_blank", "noopener,noreferrer");
+    flash("¡Listo! Te escribimos por WhatsApp en cuanto esté disponible.");
+    return true;
+  }
   function pintarNegocio() {
     $all("[data-marca]").forEach(function(e){ e.textContent=CFG.marca||"BioSíntesis MX"; });
     $all("[data-eslogan]").forEach(function(e){ e.textContent=CFG.eslogan||""; });
@@ -699,7 +727,8 @@
     lineIcon: lineIcon,
     imagenProducto: imgProductoGenerico,
     agregarPorIndice: agregarPorIndice,
-    shopifyStatus: function () { return state.shopifyStatus; }
+    shopifyStatus: function () { return state.shopifyStatus; },
+    avisarDisponibilidad: avisarDisponibilidad
   };
 
   if (document.readyState==="loading") document.addEventListener("DOMContentLoaded", init);

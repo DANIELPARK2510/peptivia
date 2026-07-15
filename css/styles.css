@@ -167,8 +167,8 @@ input::placeholder{color:var(--ink-2);opacity:.7}
 .card__line{position:absolute;top:12px;right:12px;z-index:3;font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:999px;color:#fff;background:var(--c-fill,var(--c));display:inline-flex;align-items:center;gap:4px;transition:opacity .25s ease}
 .card__line .ico{width:13px;height:13px;color:#fff}
 .card__soldout{position:absolute;top:12px;left:12px;z-index:3;font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:999px;color:#fff;background:#475569;letter-spacing:.3px;transition:opacity .25s ease}
-.card--agotado .card__img img{opacity:.5}
-.card--agotado .card__title{color:var(--ink-2)}
+.card--agotado{filter:grayscale(.9)}
+.card--agotado .card__img img{opacity:.7}
 .card__img{aspect-ratio:1;background:linear-gradient(180deg,var(--white),var(--gray));position:relative;overflow:hidden;cursor:pointer}
 .card__img img{width:100%;height:100%;object-fit:contain;position:relative;z-index:2;transition:transform .32s cubic-bezier(.22,.61,.36,1)}
 /* tarjeta de color que se revela detrás del frasco al pasar el cursor */
@@ -205,6 +205,12 @@ input::placeholder{color:var(--ink-2);opacity:.7}
 .card__price{font-size:21px;font-weight:800;color:var(--ink)}
 .card__price small{font-size:12px;color:var(--ink-2);font-weight:600}
 .card__foot .btn{background:var(--c-fill,var(--c,linear-gradient(135deg,#2563EB,#0E7C86)));box-shadow:none}
+/* Aviso de disponibilidad (aparece solo cuando la concentración está agotada) */
+.notify{display:flex;gap:6px;margin-top:10px}
+.notify[hidden]{display:none}
+.notify__input{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:12.5px;font-family:inherit;color:var(--ink);background:var(--white)}
+.notify__input:focus{outline:2px solid var(--turq-text);border-color:transparent}
+.notify .btn{padding:7px 12px;font-size:12.5px;white-space:nowrap}
 .vacio{grid-column:1/-1;text-align:center;color:var(--ink-2);padding:44px}
 .vacio .btn{margin-top:12px}
 
@@ -385,6 +391,8 @@ input::placeholder{color:var(--ink-2);opacity:.7}
 .producto__hero{display:grid;grid-template-columns:.9fr 1.1fr;gap:32px;align-items:start;margin-bottom:48px}
 .producto__media{position:relative;background:linear-gradient(180deg,var(--white),var(--gray));border:1px solid var(--line);border-radius:var(--radius);aspect-ratio:1;overflow:hidden;border-top:4px solid var(--c-ui,var(--c),var(--turq))}
 .producto__media img{width:100%;height:100%;object-fit:contain;padding:26px}
+.producto__media--agotado{filter:grayscale(.9)}
+.producto__media--agotado img{opacity:.7}
 .producto__info{display:flex;flex-direction:column;gap:10px;padding-top:4px}
 .producto__info h1{margin:0;font-size:clamp(24px,3.2vw,32px);color:var(--heading);letter-spacing:-.3px}
 .producto__desc{color:var(--ink-2);font-size:15.5px;margin:0}

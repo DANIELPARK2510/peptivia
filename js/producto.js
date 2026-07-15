@@ -133,7 +133,7 @@
     app.innerHTML =
       '<nav class="producto__crumb" aria-label="Migas de pan"><a href="index.html">Inicio</a> › <a href="index.html#catalogo">Catálogo</a> › ' + esc(p.nombre) + '</nav>' +
       '<div class="producto__hero">' +
-        '<div class="producto__media" style="' + lineaStyle + '">' +
+        '<div class="producto__media' + (estaAgotado ? ' producto__media--agotado' : '') + '" style="' + lineaStyle + '">' +
           '<span class="card__line">' + lineIcon + esc(li.nombre) + '</span>' +
           (estaAgotado ? '<span class="card__soldout">Agotado</span>' : '') +
           '<img id="producto-img" src="' + img + '" alt="' + esc(li.nombre) + ' — ' + esc(p.nombre) + '">' +
@@ -149,6 +149,10 @@
             '<span class="producto__price" id="producto-price">' + money(v.precio) + ' <small>MXN</small></span>' +
             '<button type="button" class="btn" id="producto-add"' + (estaAgotado ? " disabled" : "") + '>' + (estaAgotado ? "Agotado" : "Agregar al carrito") + '</button>' +
           '</div>' +
+          '<form class="notify" id="producto-notify"' + (estaAgotado ? "" : " hidden") + '>' +
+            '<input type="text" class="notify__input" id="producto-notify-input" placeholder="Tu correo o WhatsApp" aria-label="Tu correo o WhatsApp para avisarte cuando ' + esc(p.nombre) + ' esté disponible">' +
+            '<button type="submit" class="btn btn--sm btn--ghost">Avisarme</button>' +
+          '</form>' +
         '</div>' +
       '</div>' +
       '<section class="cientifico" aria-labelledby="cientifico-h">' +
@@ -167,6 +171,11 @@
     var sel = $("#producto-conc"); if (sel) sel.addEventListener("change", function () { variantIndex = parseInt(sel.value, 10) || 0; render(); });
     var addBtn = $("#producto-add"); if (addBtn) addBtn.addEventListener("click", function () {
       if (window.PMX && window.PMX.agregarPorIndice) window.PMX.agregarPorIndice(p.sku, variantIndex);
+    });
+    var notifyForm = $("#producto-notify"); if (notifyForm) notifyForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var input = $("#producto-notify-input");
+      if (window.PMX && window.PMX.avisarDisponibilidad && window.PMX.avisarDisponibilidad(p.nombre, v.mg, input.value)) input.value = "";
     });
   }
 

@@ -3,10 +3,10 @@
 Documento de traspaso. Léelo antes de tocar el proyecto si retomas esto en otra sesión,
 otra computadora, o lo pasas a alguien más.
 
-**Última actualización:** 2026-07-15. Cinco rondas de cambios — la **3ª ronda revierte
+**Última actualización:** 2026-07-15. Seis rondas de cambios — la **3ª ronda revierte
 dos decisiones de la 2ª** (pasó de "aparece siempre" a "aparece una vez", y de "barra fija
 sin cerrar" a "burbuja que se cierra"). **Si vas a leer solo un párrafo, que sea este:** el
-estado real y actual es el de la ronda 5, no las rondas 1-3.
+estado real y actual es el de la ronda 6, no las rondas 1-3.
 
 1. Quitó el modo oscuro, movió "Legal" del menú al pie, agregó un banner de descuento de
    bienvenida (10%) y una ficha de producto por SKU (`producto.html`) con contenido
@@ -37,6 +37,13 @@ estado real y actual es el de la ronda 5, no las rondas 1-3.
    el paso "Recibe" de "¿Cómo funciona?" ya no dice "24 a 72 horas" sino lo mismo que
    "Envíos" y el FAQ ("1–3 días hábiles zona metropolitana, 3–6 días hábiles resto del
    país").
+6. **Lista de precios de venta al público reemplazada** (46 productos, 92 variantes) por
+   la que definió el dueño — ver `js/catalog.js` y `shopify-import/catalogo-curado.csv`
+   (este último es lo que se importa manualmente en el Admin de Shopify; no se tocó
+   Shopify desde este repo — ver §5, regla que ya existía). Y se agregó **aviso de
+   disponibilidad**: cuando una concentración está agotada (dato real de Shopify), la
+   tarjeta/ficha se ve en gris y aparece un formulario para dejar correo o WhatsApp — ver
+   §2 y la nota de `avisarDisponibilidad()` ahí mismo.
 
 Ver §2, §4 y §11/§12/§13 (bugs no obvios). Sigue subido a `origin/master` desde
 `371a39a`/`fda2809` (auditoría de preventa anterior); todo lo de este documento ya refleja
@@ -78,7 +85,13 @@ para vender péptidos de grado investigación en México. El checkout real corre
   (Tirzepatide 5 mg × 1 = **$982.00 MXN**, país México preseleccionado). No se completó
   ninguna orden real, solo se verificó que el flujo llega bien hasta ahí.
 - **Disponibilidad real:** si Shopify está conectado, cada variante trae su
-  `availableForSale`; los productos agotados se marcan "Agotado" y no se pueden agregar.
+  `availableForSale`; los productos agotados se marcan "Agotado", la tarjeta/ficha se ve
+  en **gris** (`filter:grayscale`) y no se pueden agregar. En su lugar aparece un formulario
+  de aviso ("Tu correo o WhatsApp" + botón "Avisarme") — sin backend propio, la solicitud
+  se envía como mensaje de WhatsApp prellenado al negocio (`avisarDisponibilidad()` en
+  `store.js`, expuesta también en `window.PMX` para `producto.js`), igual que el resto de
+  formularios "sin servidor" del sitio (mayoreo, contacto). No se guarda ninguna lista de
+  espera real: si el cliente no envía el WhatsApp, no hay registro.
 - Imágenes genéricas por línea (foto real de frasco por categoría, WebP, ~30 KB c/u) con
   una tarjeta de color que se revela con el nombre/concentración del producto al pasar el
   cursor (o al tocar, en móvil).

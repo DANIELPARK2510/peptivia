@@ -45,6 +45,11 @@ también funcionaría igual en Netlify, Vercel, o dentro de una página de Shopi
   carrito con dos botones: agregarla o "ya tengo".
 - **Miniatura real en el carrito** — ya no son solo iniciales: cada artículo muestra la
   imagen del vial de su línea.
+- **Aviso de disponibilidad** — si una concentración está agotada (dato real de Shopify),
+  la tarjeta/ficha se ve en gris y, en vez del botón "Agregar", aparece un formulario para
+  dejar correo o WhatsApp. Sin backend propio: al enviarlo se abre WhatsApp con un mensaje
+  prellenado al negocio (mismo patrón que el resto de formularios del sitio) — no se
+  guarda ninguna lista de espera real.
 - **Mayoreo por WhatsApp** — ya no hay una tabla de precios por cantidad en cada
   tarjeta; en su lugar, un texto discreto invita a escribir por WhatsApp.
 - **Sección "¿Cómo funciona?"** (Explora → Selecciona → Recibe) y **"Clientes y
