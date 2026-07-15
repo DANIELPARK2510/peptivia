@@ -23,8 +23,9 @@ también funcionaría igual en Netlify, Vercel, o dentro de una página de Shopi
 - **Sección de manejo y almacenamiento** (buenas prácticas de laboratorio).
 - Aviso legal reforzado (declaración del comprador, jurisdicción, privacidad LFPDPPP).
 - **Buscar por objetivo de investigación** (señalización GLP-1, reparación tisular,
-  senescencia celular, neuromodulación…).
-- **Badge de cadena de frío** ❄️ por producto, con filtro dedicado.
+  senescencia celular, neuromodulación…) — sección **colapsable**, empieza cerrada.
+- **Badge de cadena de frío** ❄️ por producto (informativo, en la tarjeta y en la ficha) —
+  ya no tiene un filtro dedicado en la barra de herramientas (se quitó a propósito).
 - **Agregar al carrito directo desde la página principal** — cada tarjeta tiene su propio
   selector de concentración y botón "Agregar"; no hace falta salir de la página para
   comprar. Clic en la **imagen** del producto (o en su nombre) abre su ficha completa en
@@ -33,9 +34,9 @@ también funcionaría igual en Netlify, Vercel, o dentro de una página de Shopi
   botón "Agregar al carrito", sección "Información científica y técnica" (área de
   investigación, mecanismo de acción, especificaciones técnicas y sinergias) y
   **productos relacionados** (misma línea) al final — ver más abajo.
-- **Banner de bienvenida (10% de descuento)** — barra **fija** en la parte inferior,
-  visible durante toda la navegación (no se puede cerrar para siempre); invita a crear
-  una cuenta y aplica un código de descuento al carrito automáticamente — ver más abajo.
+- **Banner de bienvenida (10% de descuento)** — **burbuja flotante cerrable** (esquina
+  inferior izquierda, con ×); invita a crear una cuenta y aplica un código de descuento
+  al carrito automáticamente — ver más abajo.
 - **Botón flotante de WhatsApp** — fijo en la esquina inferior derecha, en todas las
   páginas.
 - **Recomendación de agua bacteriostática** — al agregar un péptido (que no sea agua
@@ -53,9 +54,9 @@ también funcionaría igual en Netlify, Vercel, o dentro de una página de Shopi
 - **Sección de Contacto** con botón de WhatsApp, además del botón flotante.
 - **Marca "BioSíntesis MX"** — nombre y logo (antes "Péptidos MX", luego "Peptivia").
 - **Inicio de sesión** — ícono de perfil en el encabezado (cuenta de cliente de Shopify).
-- **Verificación de edad y uso de investigación** — aparece **siempre**, en cada visita,
-  con checkboxes obligatorios (18+ e investigación) y foco atrapado dentro del modal — a
-  propósito ya no se recuerda la aceptación anterior (ver §4).
+- **Verificación de edad y uso de investigación** — aparece **una vez**; al aceptarla se
+  recuerda y no se vuelve a mostrar, con checkboxes obligatorios (18+ e investigación) y
+  foco atrapado dentro del modal.
 - **Sección "¿Qué son los péptidos?"** — educativa, con ilustración de cadena de
   aminoácidos.
 - **FAQ, "Sobre nosotros" y sección de envíos** con paqueterías/tiempos/cadena de frío.
@@ -306,13 +307,14 @@ cientifico:{
 
 ## 🎁 Descuento de bienvenida (10% en la primera compra) — cómo funciona
 
-Una **barra fija en la parte inferior de la pantalla**, visible en todas las páginas
-durante toda la navegación (pedido explícito: ya no tiene botón para cerrarla para
-siempre) invita a **crear una cuenta** (página de registro de Shopify — este sitio no
-maneja contraseñas, igual que "Iniciar sesión"). Si el visitante acepta, el sitio recuerda
-esa elección (la barra cambia su texto a "descuento activo") y **envía el código de
-descuento dentro del carrito de pago** automáticamente (`discountCodes` en la mutación
-`cartCreate` de la Storefront API, ver `pagar()` en `js/store.js`).
+Una **burbuja flotante** en la esquina inferior izquierda (`.promo-bubble`), con botón de
+cerrar (×), en todas las páginas, invita a **crear una cuenta** (página de registro de
+Shopify — este sitio no maneja contraseñas, igual que "Iniciar sesión"). Si se cierra, no
+se vuelve a mostrar (se recuerda en `localStorage`). Si el visitante acepta registrarse,
+el sitio recuerda esa elección (la burbuja cambia su texto a "descuento activo") y
+**envía el código de descuento dentro del carrito de pago** automáticamente
+(`discountCodes` en la mutación `cartCreate` de la Storefront API, ver `pagar()` en
+`js/store.js`).
 
 Se configura en `js/config.js` → `promoBienvenida`:
 

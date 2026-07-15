@@ -20,7 +20,7 @@
     shopifyStatus: "off",   // off | loading | on | error
     linea: "todas",
     objetivo: "todos",
-    frioOnly: false,
+    objetivosAbierto: false,
     busqueda: "",
     selected: {},    // sku -> índice de variante elegida
     promo: "oculto", // oculto | ofrecido | aceptado
@@ -243,42 +243,43 @@
   }
 
   /* ---------- Promoción de bienvenida (10% en la primera compra) ----------
-     Pedido explícito: barra FIJA en la parte inferior, visible durante toda
-     la navegación — a propósito ya no es descartable para siempre (antes
-     tenía una × que la ocultaba y quedaba oculta por localStorage). Sigue
-     habiendo dos estados: "ofrecido" (invita a registrarse) y "aceptado"
-     (ya se registró, recuerda que el código se aplicará al pagar). */
+     Pedido explícito (revertido en esta sesión): burbuja flotante que se
+     puede cerrar — ya no es una barra fija sin botón de cerrar. Al cerrarla
+     no se vuelve a mostrar (se recuerda en localStorage). Estados:
+     "ofrecido" (invita a registrarse), "aceptado" (ya se registró) o
+     "descartado" (la cerró). */
   function cargarPromo() {
     var v = null; try { v = localStorage.getItem(STORAGE_PROMO); } catch (e) {}
-    state.promo = (v === "aceptado") ? "aceptado" : "ofrecido";
+    state.promo = (v === "aceptado" || v === "descartado") ? v : "ofrecido";
   }
   function guardarPromo() { try { localStorage.setItem(STORAGE_PROMO, state.promo); } catch (e) {} }
   function renderPromoBanner() {
     var cont = $("#promo-banner"); if (!cont) return;
-    if (!(PROMO.activa && PROMO.codigo)) { cont.innerHTML = ""; cont.hidden = true; document.body.classList.remove("has-promo-bar"); return; }
+    if (!(PROMO.activa && PROMO.codigo) || state.promo === "descartado") { cont.innerHTML = ""; cont.hidden = true; return; }
     cont.hidden = false;
-    document.body.classList.add("has-promo-bar");
     if (state.promo === "aceptado") {
       cont.innerHTML =
-        '<div class="wrap promo-banner__inner">' +
-          '<p class="promo-banner__text">🎉 <strong>Descuento de bienvenida activo</strong> — el código <strong>' + esc(PROMO.codigo) + '</strong> se aplicará automáticamente al pagar.</p>' +
+        '<div class="promo-bubble">' +
+          '<button type="button" class="promo-bubble__close" id="promo-cerrar" aria-label="Cerrar aviso de promoción">&times;</button>' +
+          '<p class="promo-bubble__text">🎉 <strong>Descuento activo</strong> — código <strong>' + esc(PROMO.codigo) + '</strong> al pagar.</p>' +
         '</div>';
-      return;
-    }
-    cont.innerHTML =
-      '<div class="wrap promo-banner__inner">' +
-        '<p class="promo-banner__text">🎁 <strong>Regístrate y obtén ' + esc(PROMO.porcentaje || 10) + '% de descuento</strong> en tu primera compra — código <strong>' + esc(PROMO.codigo) + '</strong> al pagar.</p>' +
-        '<div class="promo-banner__actions">' +
+    } else {
+      cont.innerHTML =
+        '<div class="promo-bubble">' +
+          '<button type="button" class="promo-bubble__close" id="promo-cerrar" aria-label="Cerrar aviso de promoción">&times;</button>' +
+          '<p class="promo-bubble__text">🎁 <strong>' + esc(PROMO.porcentaje || 10) + '% de descuento</strong> en tu primera compra — código <strong>' + esc(PROMO.codigo) + '</strong> al pagar.</p>' +
           '<button type="button" class="btn btn--sm" id="promo-registrarse">Crear cuenta y aplicar</button>' +
-        '</div>' +
-      '</div>';
+        '</div>';
+    }
     var rb = $("#promo-registrarse"); if (rb) rb.addEventListener("click", aceptarPromo);
+    var cb = $("#promo-cerrar"); if (cb) cb.addEventListener("click", descartarPromo);
   }
   function aceptarPromo() {
     state.promo = "aceptado"; guardarPromo(); renderPromoBanner(); renderCarrito();
     if (SHOP.dominio) window.open("https://" + SHOP.dominio + "/account/register", "_blank", "noopener,noreferrer");
     flash("Al completar tu registro, el código " + (PROMO.codigo || "") + " se aplica solo al pagar");
   }
+  function descartarPromo() { state.promo = "descartado"; guardarPromo(); renderPromoBanner(); }
 
   /* ---------- Filtros por línea ---------- */
   function lineasPresentes() {
@@ -296,30 +297,31 @@
     $all(".chip", cont).forEach(function (b) { b.addEventListener("click", function(){ state.linea=b.getAttribute("data-l"); renderFiltros(); renderProductos(); }); });
   }
 
-  /* ---------- Filtro por objetivo ---------- */
+  /* ---------- Filtro por objetivo (colapsable) ---------- */
   function objetivosPresentes() {
     var s = {}; state.products.forEach(function(p){ (p.obj||[]).forEach(function(o){ s[o]=true; }); }); return Object.keys(s);
   }
+  function chevronSVG() { return '<svg class="objetivos__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>'; }
   function renderObjetivos() {
     var cont = $("#objetivos"); if (!cont) return;
     var presentes = objetivosPresentes();
     if (!presentes.length) { cont.innerHTML = ""; cont.style.display = "none"; return; }
     cont.style.display = "";
-    var html = ['<span class="tools__label">Objetivo:</span>',
-      '<button type="button" class="chip'+(state.objetivo==="todos"?" chip--on":"")+'" aria-pressed="'+(state.objetivo==="todos"?"true":"false")+'" data-o="todos">Todos</button>'];
+    var abierto = !!state.objetivosAbierto;
+    var etiquetaActiva = state.objetivo !== "todos" ? " — " + esc(OBJETIVOS[state.objetivo] || state.objetivo) : "";
+    var chips = ['<button type="button" class="chip'+(state.objetivo==="todos"?" chip--on":"")+'" aria-pressed="'+(state.objetivo==="todos"?"true":"false")+'" data-o="todos">Todos</button>'];
     presentes.forEach(function (k) {
       var on = state.objetivo===k;
-      html.push('<button type="button" class="chip'+(on?" chip--on":"")+'" aria-pressed="'+(on?"true":"false")+'" data-o="'+esc(k)+'">'+esc(OBJETIVOS[k]||k)+'</button>');
+      chips.push('<button type="button" class="chip'+(on?" chip--on":"")+'" aria-pressed="'+(on?"true":"false")+'" data-o="'+esc(k)+'">'+esc(OBJETIVOS[k]||k)+'</button>');
     });
-    cont.innerHTML = html.join("");
+    cont.innerHTML =
+      '<button type="button" class="objetivos__toggle" id="objetivos-toggle" aria-expanded="'+(abierto?"true":"false")+'" aria-controls="objetivos-chips">' +
+        '<span class="tools__label">Filtrar por objetivo'+etiquetaActiva+'</span>' + chevronSVG() +
+      '</button>' +
+      '<div class="filtros objetivos__chips" id="objetivos-chips"'+(abierto?"":" hidden")+'>' + chips.join("") + '</div>';
+    var toggle = $("#objetivos-toggle", cont);
+    if (toggle) toggle.addEventListener("click", function(){ state.objetivosAbierto = !abierto; renderObjetivos(); });
     $all(".chip", cont).forEach(function (b) { b.addEventListener("click", function(){ state.objetivo=b.getAttribute("data-o"); renderObjetivos(); renderProductos(); }); });
-  }
-
-  /* ---------- Filtro cadena de frío ---------- */
-  function toggleFrio() {
-    state.frioOnly = !state.frioOnly;
-    var b = $("#filtro-frio"); if (b) { b.classList.toggle("chip--on", state.frioOnly); b.setAttribute("aria-pressed", state.frioOnly ? "true" : "false"); }
-    renderProductos();
   }
 
   /* ---------- Grid ---------- */
@@ -330,10 +332,9 @@
       var okL = state.linea==="todas" || p.linea===state.linea;
       var okQ = !q || (p.nombre+" "+(p.descripcion||"")).toLowerCase().indexOf(q)>=0;
       var okO = state.objetivo==="todos" || (p.obj||[]).indexOf(state.objetivo)>=0;
-      var okF = !state.frioOnly || !!p.frio;
-      return okL && okQ && okO && okF;
+      return okL && okQ && okO;
     });
-    if (!lista.length) { grid.innerHTML = '<p class="vacio">No hay productos que coincidan con tu búsqueda. <button type="button" class="btn btn--sm btn--ghost" id="limpiar-filtros">Quitar filtros</button></p>'; var lb=$("#limpiar-filtros"); if(lb) lb.addEventListener("click", function(){ state.linea="todas"; state.objetivo="todos"; state.frioOnly=false; state.busqueda=""; var bi=$("#buscar"); if(bi) bi.value=""; var fb=$("#filtro-frio"); if(fb){ fb.classList.remove("chip--on"); fb.setAttribute("aria-pressed","false"); } renderFiltros(); renderObjetivos(); renderProductos(); }); return; }
+    if (!lista.length) { grid.innerHTML = '<p class="vacio">No hay productos que coincidan con tu búsqueda. <button type="button" class="btn btn--sm btn--ghost" id="limpiar-filtros">Quitar filtros</button></p>'; var lb=$("#limpiar-filtros"); if(lb) lb.addEventListener("click", function(){ state.linea="todas"; state.objetivo="todos"; state.busqueda=""; var bi=$("#buscar"); if(bi) bi.value=""; renderFiltros(); renderObjetivos(); renderProductos(); }); return; }
 
     grid.innerHTML = lista.map(function (p) {
       var li = lineaInfo(p.linea);
@@ -595,13 +596,12 @@
   }
 
   /* ---------- Gate (mayoría de edad + investigación) ----------
-     Pedido explícito: el aviso debe aparecer SIEMPRE al entrar, en cada
-     visita — ya no se salta aunque el visitante lo haya aceptado antes. Se
-     sigue guardando en localStorage (por si en el futuro hace falta un
-     registro de la aceptación), pero ese valor ya no se usa para decidir si
-     se muestra el modal. */
+     Pedido explícito (revertido en esta sesión): aparece una vez y, tras
+     aceptarlo, ya no se vuelve a mostrar — se recuerda en localStorage. */
   function gate() {
+    var ok=false; try{ ok = localStorage.getItem(STORAGE_ACK)==="1"; }catch(e){}
     var m = $("#ack"); if (!m) return;
+    if (ok){ m.remove(); return; }
     document.body.classList.add("no-scroll");
     var ageBox = $("#ack-age"), resBox = $("#ack-research"), yesBtn = $("#ack-yes"), noBtn = $("#ack-no");
     function actualizar() {
@@ -667,7 +667,6 @@
     });
     var mb=$("#menu-btn"); if(mb) mb.addEventListener("click", function(){ setNav(!document.body.classList.contains("nav-open")); });
     var no=$("#nav-overlay"); if(no) no.addEventListener("click", function(){ setNav(false); });
-    var fb=$("#filtro-frio"); if(fb) fb.addEventListener("click", toggleFrio);
     var lb=$("#login-btn"); if(lb) lb.addEventListener("click", iniciarSesion);
     var nl=$("#nav-login"); if(nl) nl.addEventListener("click", function(e){ e.preventDefault(); setNav(false, {returnFocus:false}); iniciarSesion(); });
     $all(".nav a").forEach(function(a){ a.addEventListener("click", function(){ setNav(false, {returnFocus:false}); }); });

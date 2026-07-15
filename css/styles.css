@@ -67,20 +67,17 @@ input::placeholder{color:var(--ink-2);opacity:.7}
 #cart-count{position:absolute;top:-6px;right:-6px;background:var(--turq);color:#fff;font-size:11px;font-weight:800;min-width:20px;height:20px;border-radius:999px;display:none;align-items:center;justify-content:center;padding:0 5px}
 #menu-btn{display:none}
 
-/* ---------- Banner de promoción (10% de bienvenida) ---------- */
-/* Barra fija de promoción: pedido explícito de que quede siempre visible
-   durante toda la navegación (no es descartable) — por eso va anclada abajo
-   con position:fixed y no en el flujo normal de la página. */
-.promo-banner{position:fixed;left:0;right:0;bottom:0;z-index:55;background:linear-gradient(135deg,#0e5c9e,var(--navy));color:#fff;box-shadow:0 -6px 24px rgba(13,36,68,.22)}
-.promo-banner__inner{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;padding:12px 22px;text-align:center}
-.promo-banner__text{margin:0;font-size:14px;font-weight:600;color:#dbeafe}
-.promo-banner__text strong{color:#fff}
-.promo-banner__actions{display:flex;align-items:center;gap:10px;flex:0 0 auto}
-.promo-banner .btn{padding:9px 18px;font-size:13.5px}
-/* Reserva espacio al fondo de la página para que la barra fija no tape el
-   pie de página ni el botón flotante de WhatsApp. */
-body.has-promo-bar{padding-bottom:60px}
-body.has-promo-bar .whatsapp-fab{bottom:76px}
+/* ---------- Burbuja de promoción (10% de bienvenida) ----------
+   Burbuja flotante, esquina inferior izquierda (el botón de WhatsApp ocupa
+   la derecha) — se puede cerrar con la ×, y al cerrarla no se vuelve a
+   mostrar (se recuerda en localStorage, ver cargarPromo/guardarPromo). */
+.promo-banner{position:fixed;left:20px;bottom:20px;z-index:55;max-width:310px}
+.promo-bubble{position:relative;background:linear-gradient(135deg,#0e5c9e,var(--navy));color:#fff;border-radius:16px;padding:16px 32px 16px 18px;box-shadow:0 12px 32px rgba(13,36,68,.32)}
+.promo-bubble__text{margin:0 0 12px;font-size:13.5px;font-weight:600;color:#dbeafe;line-height:1.5}
+.promo-bubble__text strong{color:#fff}
+.promo-bubble .btn{padding:8px 16px;font-size:13px}
+.promo-bubble__close{position:absolute;top:6px;right:8px;background:none;border:0;color:#bfe6f0;font-size:20px;line-height:1;cursor:pointer;padding:4px}
+.promo-bubble__close:hover{color:#fff}
 .cart__note--promo{color:var(--turq-text);font-weight:700}
 
 /* ---------- Hero ---------- */
@@ -114,11 +111,13 @@ body.has-promo-bar .whatsapp-fab{bottom:76px}
 .eyebrow,.section__head .eyebrow{color:var(--turq-text);font-weight:800;font-size:13px;letter-spacing:2px;text-transform:uppercase;margin:0 0 8px}
 
 /* ---------- ¿Cómo funciona? (3 pasos) ---------- */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.step{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:30px 24px;text-align:center;box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease}
-.step:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
-.step__num{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;font-weight:800;font-size:19px;margin-bottom:16px}
-.step h3{margin:0 0 8px;font-size:18px;color:var(--heading)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;position:relative}
+.step{position:relative;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:34px 26px;text-align:center;box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease}
+.step:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.step__badge{position:relative;width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--blue));display:flex;align-items:center;justify-content:center;margin:0 auto 20px;box-shadow:0 10px 26px rgba(20,61,115,.3)}
+.step__ico{width:28px;height:28px;color:#fff}
+.step__num{position:absolute;top:-4px;right:-4px;width:26px;height:26px;border-radius:50%;background:var(--turq);color:#fff;font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(0,0,0,.22);border:2px solid var(--white)}
+.step h3{margin:0 0 8px;font-size:19px;color:var(--heading)}
 .step p{margin:0;font-size:14px;color:var(--ink-2);line-height:1.6}
 
 /* ---------- Líneas de producto (categorías) ----------
@@ -143,13 +142,17 @@ body.has-promo-bar .whatsapp-fab{bottom:76px}
 .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#9aa6b4}
 .filtros{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 .tools__label{font-size:12.5px;font-weight:800;color:var(--ink-2);text-transform:uppercase;letter-spacing:.4px;margin-right:2px}
+/* "Objetivo de investigación": colapsable para no ocupar espacio con sus 10 chips */
+.objetivos__toggle{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:6px 0 10px;margin:0;cursor:pointer;font-family:inherit}
+.objetivos__toggle .tools__label{margin:0}
+.objetivos__chev{width:16px;height:16px;color:var(--ink-2);transition:transform .18s ease;flex:0 0 auto}
+.objetivos__toggle[aria-expanded="true"] .objetivos__chev{transform:rotate(180deg)}
+.objetivos__chips{flex-basis:100%;margin-bottom:0}
 .chip{border:1px solid var(--line);background:var(--white);color:var(--ink-2);border-radius:999px;padding:8px 15px;font-size:14px;font-weight:600;cursor:pointer;transition:all .14s;font-family:inherit;display:inline-flex;align-items:center;gap:7px}
 .chip .ico{width:16px;height:16px;color:var(--c-ui,var(--c),#94a3b8)}
 .chip:hover{border-color:var(--c-ui,var(--c),var(--blue))}
 .chip--on{color:#fff;border-color:transparent;background:var(--c-fill,var(--c,var(--navy)))}
 .chip--on .ico{color:#fff}
-.chip--frio{flex:0 0 auto}
-.chip--frio.chip--on{background:#0369A1}
 
 /* ---------- Grid de productos ---------- */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:24px}
@@ -496,11 +499,9 @@ body.has-promo-bar .whatsapp-fab{bottom:76px}
   .conc__select{padding-top:8px;padding-bottom:8px}
   .cientifico{padding:20px}
   .producto__price{font-size:23px}
-  /* La barra de promoción envuelve a 2 líneas en pantallas chicas: más alto */
-  .promo-banner__inner{padding:10px 16px;gap:8px}
-  .promo-banner__text{font-size:12.5px}
-  body.has-promo-bar{padding-bottom:84px}
-  body.has-promo-bar .whatsapp-fab{bottom:100px}
+  /* Burbuja de promoción: en pantallas chicas ocupa casi todo el ancho */
+  .promo-banner{left:14px;right:14px;bottom:14px;max-width:none}
+  .promo-bubble__text{font-size:12.5px}
   .whatsapp-fab{width:50px;height:50px;right:16px;bottom:16px}
   .whatsapp-fab svg{width:29px;height:29px}
 }

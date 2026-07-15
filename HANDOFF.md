@@ -3,21 +3,30 @@
 Documento de traspaso. Léelo antes de tocar el proyecto si retomas esto en otra sesión,
 otra computadora, o lo pasas a alguien más.
 
-**Última actualización:** 2026-07-14. Dos rondas de cambios en la misma fecha:
+**Última actualización:** 2026-07-14. Tres rondas de cambios en la misma fecha — la
+**3ª ronda revierte dos decisiones de la 2ª** (pasó de "aparece siempre" a "aparece una
+vez", y de "barra fija sin cerrar" a "burbuja que se cierra"). **Si vas a leer solo un
+párrafo, que sea este:** el estado real y actual es el de la ronda 3, no las rondas 1-2.
 
 1. Quitó el modo oscuro, movió "Legal" del menú al pie, agregó un banner de descuento de
    bienvenida (10%) y una ficha de producto por SKU (`producto.html`) con contenido
    científico para los 46 productos.
-2. Rediseño de UX: agregar al carrito directo desde la página principal (clic en la
-   imagen/nombre del producto abre su ficha completa, el resto de la tarjeta ya no
-   navega), el aviso de edad/investigación ahora aparece **siempre** (ya no se recuerda
-   la aceptación), se quitó la tabla de mayoreo por tarjeta (ahora es un texto que invita
-   a WhatsApp), el banner de descuento pasó a ser una **barra fija** en la parte inferior
-   (ya no se puede cerrar para siempre), botón flotante de WhatsApp, miniatura real +
-   recomendación de agua bacteriostática en el carrito, y nuevas secciones (¿Cómo
-   funciona?, Clientes y reseñas, Contacto, productos relacionados en la ficha).
+2. Rediseño de UX: agregar al carrito directo desde la página principal, aviso de edad
+   siempre visible, mayoreo por WhatsApp, banner de descuento como barra fija sin cerrar,
+   botón flotante de WhatsApp, miniatura real + recomendación de agua bacteriostática en
+   el carrito, y nuevas secciones (¿Cómo funciona?, Clientes y reseñas, Contacto,
+   productos relacionados en la ficha).
+3. **Ajustes finos, algunos revierten la ronda 2:** el aviso de edad/investigación vuelve
+   a aparecer **una sola vez** (se recuerda la aceptación, como al principio). El
+   descuento de bienvenida vuelve a ser una **burbuja flotante cerrable** (esquina
+   inferior izquierda, con ×) en vez de la barra fija sin cerrar. El filtro "Objetivo" es
+   ahora **colapsable** (empieza cerrado). Se **quitó el chip/filtro "Cadena de frío"**
+   de la barra de herramientas (el badge ❄️ informativo en cada tarjeta/ficha **se
+   conservó** — ver nota en §4, es contenido de envío, no un filtro). La sección "¿Cómo
+   funciona?" tiene ahora íconos por paso.
 
-Ver §2, §4 y §11/§12 (bugs no obvios). Sigue subido a `origin/master` desde
+Ver §2, §4 y §11/§12 (bugs no obvios de las rondas 1-2; la ronda 3 no encontró bugs
+nuevos, fueron reversiones directas a pedido). Sigue subido a `origin/master` desde
 `371a39a`/`fda2809` (auditoría de preventa anterior); todo lo de este documento ya refleja
 el estado más reciente, no una lista de pendientes.
 
@@ -41,8 +50,11 @@ para vender péptidos de grado investigación en México. El checkout real corre
 ## 2. Estado actual — qué funciona y qué no
 
 **Funciona hoy (verificado extremo a extremo):**
-- Catálogo completo: 46 productos, 92 concentraciones, 8 líneas de color, filtros
-  (línea / objetivo de investigación / cadena de frío), búsqueda con debounce.
+- Catálogo completo: 46 productos, 92 concentraciones, 8 líneas de color, filtros por
+  línea y por objetivo de investigación (este último **colapsable**, empieza cerrado —
+  botón `#objetivos-toggle`), búsqueda con debounce. **Ya no hay filtro de "Cadena de
+  frío"** (se quitó el chip/botón a propósito) — el badge ❄️ informativo por producto
+  (en la tarjeta y en `producto.html`) **sigue ahí**, es contenido de envío, no un filtro.
 - El catálogo mostrado **siempre** es el curado de `js/catalog.js` (nombres, precios en
   MXN, descripciones) — Shopify nunca lo reemplaza. Se pinta de inmediato al cargar la
   página, sin esperar respuesta de Shopify.
@@ -67,12 +79,11 @@ para vender péptidos de grado investigación en México. El checkout real corre
   y si BAC no está ya en el carrito, aparece un aviso arriba de la lista con "Agregar agua
   bacteriostática" / "Ya tengo agua bacteriostática" (`state.bacPromptDismissed`, solo en
   memoria — no persiste entre recargas).
-- **Modal de verificación de edad + investigación:** aparece **siempre**, en cada carga de
-  página, aunque ya se haya aceptado antes — pedido explícito, `gate()` en `store.js` ya
-  no consulta `localStorage` para decidir si mostrarlo (sigue guardando la aceptación por
-  si hace falta un registro, solo que ya no la usa para saltárselo). Tiene **focus-trap**
-  y foco inicial en el primer checkbox — no se puede cerrar salvo con "Confirmo y acepto"
-  o "Salir".
+- **Modal de verificación de edad + investigación:** aparece **una vez** — al aceptarlo se
+  guarda en `localStorage` (`pmx_ack_v1`) y `gate()` en `store.js` ya no lo vuelve a
+  mostrar en visitas siguientes (la ronda 2 de esta misma fecha lo había puesto a mostrar
+  siempre; la ronda 3 revirtió eso a pedido explícito). Tiene **focus-trap** y foco inicial
+  en el primer checkbox — no se puede cerrar salvo con "Confirmo y acepto" o "Salir".
 - Menú móvil y carrito con focus-trap, `inert` cuando están cerrados, y devuelven el foco
   al botón que los abrió.
 - **Solo tema claro** — se quitó el modo oscuro a propósito (ver §4, decisión de esta
@@ -87,22 +98,24 @@ para vender péptidos de grado investigación en México. El checkout real corre
   técnicas, sinergias) — viene del campo `cientifico` de cada producto en `catalog.js`.
   SKU inválido o ausente en la URL → mensaje "Producto no encontrado" con link al catálogo
   (no crashea, no redirige solo).
-- **Banner de bienvenida (10% en la primera compra)** — pedido explícito de esta sesión:
-  ya no es un banner arriba de la página que se puede cerrar para siempre, es una **barra
-  fija (`position:fixed`) en la parte inferior**, visible en las 3 páginas
-  (index/producto/legal) durante toda la navegación — **ya no tiene botón de cerrar**.
-  Invita a crear cuenta en la página de registro de Shopify (`/account/register`, igual
-  que "Iniciar sesión" abre `/account/login`: este sitio no maneja contraseñas propias) y,
-  si se acepta, la barra cambia su texto a "descuento activo" y el sitio envía el código
+- **Banner de bienvenida (10% en la primera compra)** — es una **burbuja flotante**
+  (`.promo-bubble`, esquina inferior izquierda, `position:fixed`) en las 3 páginas
+  (index/producto/legal), con botón de cerrar (×) — al cerrarla no se vuelve a mostrar
+  (`localStorage` → `pmx_promo_v1` = `"descartado"`). (La ronda 2 de esta fecha la había
+  puesto como barra fija de ancho completo sin botón de cerrar; la ronda 3 revirtió eso a
+  pedido explícito — "quiero que sea una burbuja que puedes cerrar".) Invita a crear
+  cuenta en la página de registro de Shopify (`/account/register`, igual que "Iniciar
+  sesión" abre `/account/login`: este sitio no maneja contraseñas propias) y, si se
+  acepta, la burbuja cambia su texto a "descuento activo" y el sitio envía el código
   (`js/config.js` → `promoBienvenida.codigo`, hoy `BIENVENIDA10`) dentro de
   `discountCodes` al crear el carrito de pago. **El código en sí hay que crearlo en el
   Admin de Shopify** con "Limitar a un uso por cliente" — este sitio no tiene backend
   propio para verificar "primera compra" por su cuenta, se apoya en esa restricción de
-  Shopify. Estado (`ofrecido`/`aceptado`, ya no existe `descartado`) en `localStorage`
-  (`pmx_promo_v1`). `body.has-promo-bar` reserva espacio abajo de la página y desplaza el
-  botón flotante de WhatsApp para que no se encimen.
-- **Botón flotante de WhatsApp** — fijo en la esquina inferior derecha, en las 3 páginas
-  (`.whatsapp-fab`), con mensaje prellenado vía `data-wa-text`.
+  Shopify. Estados: `ofrecido` / `aceptado` / `descartado`.
+- **Botón flotante de WhatsApp** — fijo en la esquina inferior **derecha**, en las 3
+  páginas (`.whatsapp-fab`), con mensaje prellenado vía `data-wa-text`. Ya no necesita
+  desplazarse para no encimarse con la burbuja de descuento (esa quedó en la esquina
+  izquierda, `body.has-promo-bar` ya no existe).
 - Calculadora de reconstitución — **solo aritmética de concentración** (mg del vial + mL
   de agua → mg/mL y mcg/mL). Ya NO tiene campos de dosis/frecuencia ni la jeringa animada
   (se quitaron: ver §4, eran una señal de uso humano inyectable).
@@ -259,12 +272,13 @@ peptidos-mx/
   laboratorio, distinto del medicamento aprobado; (4) todo en lenguaje "se ha reportado/
   en modelos in vitro", nunca como beneficio garantizado en personas; (5) las sinergias
   solo pueden mencionar productos/blends que existan de verdad en el catálogo.
-- **Aviso de edad/investigación ahora aparece SIEMPRE, en cada visita** — reversión
-  intencional de la decisión anterior ("se recuerda la aceptación"). Pedido explícito de
-  esta sesión. Si en el futuro se quiere volver a recordar la aceptación, basta con
-  restaurar el `if (ok) { m.remove(); return; }` que se quitó de `gate()` en `store.js`
-  (la clave `pmx_ack_v1` en `localStorage` nunca dejó de guardarse, solo dejó de
-  consultarse para decidir si mostrar el modal).
+- **Aviso de edad/investigación — aparece UNA VEZ (estado final, tras revertir la ronda
+  2):** la ronda 2 de esta fecha lo puso a mostrarse siempre; la ronda 3, a pedido
+  explícito, restauró el `if (ok) { m.remove(); return; }` en `gate()` (`store.js`) —
+  vuelve a recordar la aceptación vía `localStorage` (`pmx_ack_v1`). Si en el futuro se
+  quiere que aparezca siempre otra vez, hay que quitar ese `if` de nuevo — ya pasó de ida
+  y vuelta una vez en la misma fecha, confirma bien cuál es el comportamiento deseado
+  antes de tocarlo por tercera vez.
 - **Clic en la tarjeta del catálogo — se redujo a solo la imagen/nombre:** una versión
   anterior de esta misma sesión hacía que TODA la tarjeta (fuera del selector/botón)
   navegara a `producto.html`. Se corrigió a propósito para que solo la imagen y el nombre
@@ -273,12 +287,24 @@ peptidos-mx/
   ("agregar al carrito directo desde la página principal"). De paso se quitó el "peek"
   táctil (tocar la imagen ya no revela la tarjeta de color, ahora navega directo — mismo
   comportamiento en escritorio y móvil).
-- **Barra de descuento fija, sin botón de cerrar:** pedido explícito ("visible durante
-  toda la navegación"). Antes tenía una × que la ocultaba para siempre vía
-  `localStorage`; ese estado ("descartado") se quitó del todo. Si se quiere volver a
-  permitir cerrarla, hay que decidir si el cierre es solo por esa carga de página o
-  permanente — no reintroducir el estado "descartado" sin pensarlo, ya se decidió quitarlo
-  a propósito.
+- **Descuento de bienvenida — burbuja cerrable (estado final, tras revertir la ronda 2):**
+  la ronda 2 la había puesto como barra fija de ancho completo sin botón de cerrar; la
+  ronda 3, a pedido explícito ("quiero que sea una burbuja que puedes cerrar"), la volvió
+  una burbuja flotante compacta (esquina inferior izquierda) con × que la oculta para
+  siempre (`localStorage` → `pmx_promo_v1` = `"descartado"`, el mismo mecanismo que existía
+  en la ronda 1, reintroducido). El botón flotante de WhatsApp quedó en la esquina
+  derecha — ya no hace falta desplazarlo, no se encima con la burbuja.
+- **Filtro "Objetivo" colapsable, filtro "Cadena de frío" eliminado:** el filtro de
+  objetivo de investigación (10 chips) ahora empieza cerrado, con un botón
+  `#objetivos-toggle` que lo expande/contrae (`state.objetivosAbierto`, no persiste entre
+  recargas). El chip/botón "Cadena de frío" (`#filtro-frio`, `toggleFrio()`,
+  `state.frioOnly`) se quitó por completo de la barra de herramientas del catálogo — a
+  propósito **se conservó** el badge ❄️ informativo que aparece en cada tarjeta y en
+  `producto.html` para los productos con `frio:true`, porque es información real de
+  envío (qué productos necesitan cadena de frío), no una preferencia de filtrado. Si en
+  el futuro se pide "quitar también el badge de cadena de frío", eso es un cambio
+  distinto (afecta `coldBadge`/`.card__cold` en `store.js` y `producto.js`), confírmalo
+  aparte antes de tocarlo.
 - **Testimonios de ejemplo, no reales — ver aviso en §2 "Sigue sin resolverse".** Se
   redactaron genéricos (nombre abreviado + rol/ciudad, sin insignias de "verificado" ni
   conteo de estrellas) para no cruzar la línea de publicidad engañosa que ya causó
@@ -370,10 +396,10 @@ No hay build. Desde la carpeta del proyecto:
 python -m http.server 8000
 ```
 
-y abre `http://127.0.0.1:8000/index.html`. El modal de edad/investigación aparece **en
-cada carga de página** sin importar `localStorage` (ver §4) — para limpiar el resto del
-estado (carrito, banner de bienvenida) durante pruebas: `localStorage.clear()` en la
-consola del navegador. Para probar la ficha de producto:
+y abre `http://127.0.0.1:8000/index.html`. El modal de edad/investigación aparece **una
+vez** — para volver a verlo (o para limpiar carrito/burbuja de descuento) durante
+pruebas: `localStorage.clear()` en la consola del navegador. Para probar la ficha de
+producto:
 `http://127.0.0.1:8000/producto.html?sku=BPC` (cualquier SKU de `catalog.js`).
 
 Claves de `localStorage` usadas: `pmx_cart_v2` (carrito), `pmx_ack_v1` (aceptación del
