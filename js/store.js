@@ -381,15 +381,14 @@
 
     $all("[data-add]", grid).forEach(function (b){ b.addEventListener("click", function(){ agregar(b.getAttribute("data-add")); }); });
     $all("[data-conc]", grid).forEach(function (s){ s.addEventListener("change", function(){ elegirConc(s.getAttribute("data-conc"), parseInt(s.value,10)); }); });
-    // La imagen del producto abre su ficha completa (mismo destino que el
-    // nombre, que ya es un <a> real) — en escritorio y en táctil por igual.
-    // A propósito NO se navega al hacer clic en cualquier otra parte de la
-    // tarjeta (selector de concentración, botón Agregar, descripción...):
-    // agregar al carrito debe poder hacerse sin salir de la página principal.
-    $all(".card__img", grid).forEach(function (el){
-      el.addEventListener("click", function(){
-        var card = el.closest(".card");
-        var sku = card && card.getAttribute("data-sku");
+    // La imagen Y el resto de la tarjeta (nombre, descripción, precio) abren
+    // la ficha completa del producto — solo el selector de concentración y
+    // el botón "Agregar" quedan fuera, para poder agregar al carrito sin
+    // salir de la página principal.
+    $all(".card", grid).forEach(function (card){
+      card.addEventListener("click", function (e){
+        if (e.target.closest("[data-add],.conc__select")) return;
+        var sku = card.getAttribute("data-sku");
         if (sku) window.location.href = "producto.html?sku=" + encodeURIComponent(sku);
       });
     });

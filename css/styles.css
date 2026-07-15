@@ -148,6 +148,12 @@ input::placeholder{color:var(--ink-2);opacity:.7}
 .objetivos__chev{width:16px;height:16px;color:var(--ink-2);transition:transform .18s ease;flex:0 0 auto}
 .objetivos__toggle[aria-expanded="true"] .objetivos__chev{transform:rotate(180deg)}
 .objetivos__chips{flex-basis:100%;margin-bottom:0}
+/* .filtros ya pone display:flex en este mismo elemento — misma especificidad
+   que la regla nativa [hidden]{display:none} del navegador, y como .filtros
+   viene del CSS del autor (que gana empates de especificidad contra la hoja
+   de estilo del navegador), [hidden] solo NUNCA ocultaba nada. Se sube la
+   especificidad a propósito para que si de verdad gane. */
+.objetivos__chips[hidden]{display:none}
 .chip{border:1px solid var(--line);background:var(--white);color:var(--ink-2);border-radius:999px;padding:8px 15px;font-size:14px;font-weight:600;cursor:pointer;transition:all .14s;font-family:inherit;display:inline-flex;align-items:center;gap:7px}
 .chip .ico{width:16px;height:16px;color:var(--c-ui,var(--c),#94a3b8)}
 .chip:hover{border-color:var(--c-ui,var(--c),var(--blue))}
@@ -156,7 +162,7 @@ input::placeholder{color:var(--ink-2);opacity:.7}
 
 /* ---------- Grid de productos ---------- */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:24px}
-.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;position:relative;transition:transform .16s,box-shadow .16s;border-top:3px solid var(--c-ui,var(--c),var(--turq))}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;position:relative;transition:transform .16s,box-shadow .16s;border-top:3px solid var(--c-ui,var(--c),var(--turq));cursor:pointer}
 .card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
 .card__line{position:absolute;top:12px;right:12px;z-index:3;font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:999px;color:#fff;background:var(--c-fill,var(--c));display:inline-flex;align-items:center;gap:4px;transition:opacity .25s ease}
 .card__line .ico{width:13px;height:13px;color:#fff}

@@ -24,9 +24,13 @@ párrafo, que sea este:** el estado real y actual es el de la ronda 3, no las ro
    de la barra de herramientas (el badge ❄️ informativo en cada tarjeta/ficha **se
    conservó** — ver nota en §4, es contenido de envío, no un filtro). La sección "¿Cómo
    funciona?" tiene ahora íconos por paso.
+4. **Correcciones sobre la ronda 3:** el clic en la tarjeta del catálogo ahora navega a la
+   ficha del producto desde la imagen **y** desde el resto de la tarjeta (nombre,
+   descripción, precio) — solo el selector y el botón "Agregar" quedan fuera. Y se
+   corrigió un bug real: el filtro "Objetivo" **no colapsaba de verdad** pese a "probarlo"
+   en la ronda 3 — ver §13, un bug de especificidad CSS idéntico en naturaleza al de §10.
 
-Ver §2, §4 y §11/§12 (bugs no obvios de las rondas 1-2; la ronda 3 no encontró bugs
-nuevos, fueron reversiones directas a pedido). Sigue subido a `origin/master` desde
+Ver §2, §4 y §11/§12/§13 (bugs no obvios). Sigue subido a `origin/master` desde
 `371a39a`/`fda2809` (auditoría de preventa anterior); todo lo de este documento ya refleja
 el estado más reciente, no una lista de pendientes.
 
@@ -279,14 +283,16 @@ peptidos-mx/
   quiere que aparezca siempre otra vez, hay que quitar ese `if` de nuevo — ya pasó de ida
   y vuelta una vez en la misma fecha, confirma bien cuál es el comportamiento deseado
   antes de tocarlo por tercera vez.
-- **Clic en la tarjeta del catálogo — se redujo a solo la imagen/nombre:** una versión
-  anterior de esta misma sesión hacía que TODA la tarjeta (fuera del selector/botón)
-  navegara a `producto.html`. Se corrigió a propósito para que solo la imagen y el nombre
-  abran la ficha completa — el resto de la tarjeta (descripción, selector, botón Agregar)
-  debe poder usarse sin salir de la página principal, que es exactamente lo que se pidió
-  ("agregar al carrito directo desde la página principal"). De paso se quitó el "peek"
-  táctil (tocar la imagen ya no revela la tarjeta de color, ahora navega directo — mismo
-  comportamiento en escritorio y móvil).
+- **Clic en la tarjeta del catálogo (estado final, tras ida y vuelta):** primero se
+  implementó que TODA la tarjeta navegara a `producto.html`; luego se redujo a solo la
+  imagen/nombre para no "forzar" la salida de la página; el pedido explícito final fue
+  que la imagen **y** el resto de la tarjeta (nombre, descripción, precio) naveguen — solo
+  el selector de concentración y el botón "Agregar" quedan fuera (`[data-add],.conc__select`
+  en el `if` de exclusión, ver `renderProductos()` en `store.js`). Si en el futuro alguien
+  pide "que no navegue toda la tarjeta", ya se intentó dos veces en sentidos opuestos — no
+  lo cambies sin confirmar bien cuál de los dos comportamientos se quiere. De paso se quitó
+  el "peek" táctil (tocar la imagen ya no revela la tarjeta de color, ahora navega directo
+  — mismo comportamiento en escritorio y móvil).
 - **Descuento de bienvenida — burbuja cerrable (estado final, tras revertir la ronda 2):**
   la ronda 2 la había puesto como barra fija de ancho completo sin botón de cerrar; la
   ronda 3, a pedido explícito ("quiero que sea una burbuja que puedes cerrar"), la volvió
@@ -509,3 +515,29 @@ un borrador a verificar, no como trabajo terminado.
 Ninguno de los dos se habría detectado sin releer el archivo/probar cada página por
 separado después de escribir el código — la ficha de producto comparte casi todo el HTML
 con `index.html`/`legal.html`, pero "casi todo" no es "todo".
+
+## 13. Bug real: el filtro "Objetivo" nunca colapsaba de verdad (2026-07-14)
+
+Al hacerlo colapsable (§4) se usó el atributo nativo `hidden` en `#objetivos-chips` para
+ocultar los chips. **Nunca funcionó**, y no tiraba ningún error: `#objetivos-chips` tiene
+`class="filtros objetivos__chips"`, y `.filtros{display:flex}` en `styles.css` tiene la
+**misma especificidad** (0-1-0, un selector de clase) que la regla nativa del navegador
+`[hidden]{display:none}` (0-1-0, un selector de atributo) — en un empate de especificidad
+gana la hoja de estilo del **autor** sobre la del navegador, así que `.filtros` ganaba
+siempre y los chips se veían aunque tuvieran `hidden`. Es exactamente el mismo tipo de bug
+que el punto 1 de §10 ("Especificidad CSS silenciosa") — ya había pasado antes en este
+proyecto y volvió a pasar, esta vez con `[hidden]` en vez de una clase de color.
+
+Se detectó porque el usuario reportó "la sección de objetivo no es colapsable" después de
+que yo la diera por probada — al verificar con `getComputedStyle` en vez de solo mirar el
+atributo `hidden` en el HTML, quedó claro que el `display` calculado real era `flex`, no
+`none`. Se corrigió subiendo la especificidad a propósito: `.objetivos__chips[hidden]{display:none}`
+(0-2-0, le gana a `.filtros` sin depender del orden de la cascada).
+
+**Lección (ya van dos veces con el mismo tipo de bug en este proyecto):** cuando un
+elemento tiene una clase que fija `display` (`.filtros`, o cualquier clase de layout) y
+también necesitas ocultarlo condicionalmente (con `hidden`, o con una clase tipo
+`.oculto`), verifica el `display` **calculado** de verdad en el navegador — nunca asumas
+que "agregué el atributo/clase que oculta" es lo mismo que "ya no se ve". Si vas a ocultar
+un elemento que ya tiene una clase de layout, sube la especificidad de la regla que oculta
+a propósito, no confíes en el orden de la cascada.

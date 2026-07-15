@@ -28,8 +28,8 @@ también funcionaría igual en Netlify, Vercel, o dentro de una página de Shopi
   ya no tiene un filtro dedicado en la barra de herramientas (se quitó a propósito).
 - **Agregar al carrito directo desde la página principal** — cada tarjeta tiene su propio
   selector de concentración y botón "Agregar"; no hace falta salir de la página para
-  comprar. Clic en la **imagen** del producto (o en su nombre) abre su ficha completa en
-  una pestaña/página aparte.
+  comprar. Clic en la imagen, el nombre o cualquier otra parte de la tarjeta (salvo el
+  selector y el botón "Agregar") abre la ficha completa del producto.
 - **Ficha de producto** (`producto.html?sku=XX`) — imagen, selector de concentración,
   botón "Agregar al carrito", sección "Información científica y técnica" (área de
   investigación, mecanismo de acción, especificaciones técnicas y sinergias) y
