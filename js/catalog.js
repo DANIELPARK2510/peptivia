@@ -291,7 +291,7 @@ window.CATALOGO = [
         "En estudios sobre metabolismo celular se compara con 5-Amino-1MQ para explorar rutas relacionadas con NAD+ y SAM."
       ]
     },
-    variantes:[ {mg:"10 mg",vials:10,precio:1550},{mg:"20 mg",vials:10,precio:1200},{mg:"40 mg",vials:10,precio:3100} ] },
+    variantes:[ {mg:"10 mg",vials:10,precio:1550},{mg:"20 mg",vials:10,precio:2350},{mg:"40 mg",vials:10,precio:3100} ] },
 
   /* ===================== RECUPERACIÓN ===================== */
   { sku:"BPC", nombre:"BPC-157", initials:"BP", linea:"recuperacion", frio:true,
